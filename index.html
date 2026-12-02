@@ -311,6 +311,12 @@
     caret-color: var(--accent);
     text-align: right;
   }
+  input[type="time"] {
+    color-scheme: dark;
+    direction: ltr;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
   input:focus, select:focus, textarea:focus {
     border-color: var(--accent);
   }
@@ -345,7 +351,7 @@
     gap: 6px;
   }
 
-  /* مبالغ سریع */
+  /* مبالغ سریع و دکمه‌های +۱۰ و -۱۰ */
   .quick-chips {
     display: flex;
     gap: 4px;
@@ -370,11 +376,30 @@
     background-color: var(--accent);
     color: var(--white);
   }
+  .chip-plus {
+    background-color: rgba(38, 173, 115, 0.18);
+    border-color: rgba(38, 173, 115, 0.5);
+    color: #4ade80;
+  }
+  .chip-plus:active {
+    background-color: var(--green);
+    color: var(--white);
+  }
+  .chip-minus {
+    background-color: rgba(255, 115, 115, 0.16);
+    border-color: rgba(255, 115, 115, 0.45);
+    color: #fca5a5;
+  }
+  .chip-minus:active {
+    background-color: var(--red-btn);
+    color: var(--white);
+  }
   .chip-clear {
-    background-color: rgba(255, 115, 115, 0.14);
-    border-color: rgba(255, 115, 115, 0.35);
-    color: var(--red);
+    background-color: rgba(148, 163, 184, 0.15);
+    border-color: rgba(148, 163, 184, 0.35);
+    color: var(--muted);
     flex: 0 0 auto;
+    padding: 3px 14px;
   }
 
   /* دکمه‌ها */
@@ -472,7 +497,7 @@
   .t-row {
     display: flex;
     align-items: center;
-    min-height: 38px;
+    min-height: 40px;
     border-radius: 8px;
     cursor: pointer;
     flex-shrink: 0;
@@ -493,6 +518,12 @@
   .td-num {
     direction: ltr;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .td-time-sub {
+    font-size: 9.5px;
+    color: #7c8aa3;
+    line-height: 1.2;
+    margin-top: 1px;
   }
 
   .badge-type {
@@ -519,6 +550,20 @@
   .detail-btn:active {
     background-color: var(--gold);
     color: #000;
+  }
+
+  .row-del-btn {
+    background-color: rgba(204, 71, 82, 0.2);
+    border: 1px solid rgba(255, 115, 115, 0.4);
+    color: var(--red);
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .row-del-btn:active {
+    background-color: var(--red-btn);
+    color: var(--white);
   }
 
   .empty-msg {
@@ -571,17 +616,21 @@
     z-index: 999;
     padding: 14px;
   }
+  #confirmModal {
+    z-index: 1100;
+  }
   .modal-box {
     background-color: var(--card);
     border: 1px solid var(--gray);
     border-radius: 16px;
     width: 100%;
     max-width: 375px;
-    max-height: 85vh;
+    max-height: 86vh;
     padding: 14px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    overflow-y: auto;
   }
   .modal-title {
     font-size: 15px;
@@ -618,12 +667,23 @@
     height: 38px;
   }
 
+  /* کادر مخفی ویرایش ساعت */
+  .secret-time-box {
+    display: none;
+    background-color: var(--row-b);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 8px;
+    gap: 6px;
+    align-items: center;
+  }
+
   .monthly-list {
     overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    max-height: 45vh;
+    max-height: 34vh;
   }
   .month-card {
     background-color: var(--row-a);
@@ -638,6 +698,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 6px;
   }
   .month-name { font-size: 13px; font-weight: bold; }
   .month-total { font-size: 14px; font-weight: bold; color: var(--green); }
@@ -649,6 +710,21 @@
     border-top: 1px solid rgba(255,255,255,0.06);
     padding-top: 4px;
   }
+  .month-del-btn {
+    background-color: rgba(204, 71, 82, 0.2);
+    border: 1px solid rgba(255, 115, 115, 0.45);
+    color: var(--red);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .month-del-btn:active {
+    background-color: var(--red-btn);
+    color: var(--white);
+  }
 
   .backup-section {
     background-color: var(--row-b);
@@ -659,11 +735,43 @@
     gap: 6px;
     border: 1px dashed var(--gray);
   }
+  .delete-section {
+    background-color: rgba(204, 71, 82, 0.08);
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 1px dashed rgba(255, 115, 115, 0.45);
+  }
   .backup-title {
     font-size: 12px;
     color: var(--gold);
     font-weight: bold;
     text-align: center;
+  }
+  .delete-title {
+    font-size: 12px;
+    color: var(--red);
+    font-weight: bold;
+    text-align: center;
+  }
+  .del-control-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .del-control-row select {
+    flex: 1;
+    height: 34px;
+    font-size: 11px;
+    padding: 2px 8px 2px 24px;
+  }
+  .del-control-row .btn {
+    width: 82px;
+    height: 34px;
+    font-size: 11px;
+    flex-shrink: 0;
   }
 </style>
 </head>
@@ -699,15 +807,21 @@
 
     <div class="row-inputs">
       <input type="text" id="dateInput" class="num-input" inputmode="numeric" placeholder="تاریخ (1405/08/23)" style="width: 52%;">
-      <input type="text" id="invoiceInput" class="num-input" placeholder="شماره فاکتور" style="width: 48%;">
+      <input type="text" id="invoiceInput" class="num-input" inputmode="numeric" pattern="[0-9]*" placeholder="شماره فاکتور" style="width: 48%;">
     </div>
 
-    <!-- دکمه‌های مبلغ سریع برای راحتی بیشتر -->
+    <!-- دکمه‌های مبلغ سریع -->
     <div class="quick-chips">
-      <button type="button" class="chip" onclick="addQuickCost(50000)">+۵۰ هزار</button>
-      <button type="button" class="chip" onclick="addQuickCost(100000)">+۱۰۰ هزار</button>
-      <button type="button" class="chip" onclick="addQuickCost(150000)">+۱۵۰ هزار</button>
-      <button type="button" class="chip" onclick="addQuickCost(200000)">+۲۰۰ هزار</button>
+      <button type="button" class="chip" onclick="adjustCost(50000)">+۵۰ هزار</button>
+      <button type="button" class="chip" onclick="adjustCost(100000)">+۱۰۰ هزار</button>
+      <button type="button" class="chip" onclick="adjustCost(150000)">+۱۵۰ هزار</button>
+      <button type="button" class="chip" onclick="adjustCost(200000)">+۲۰۰ هزار</button>
+    </div>
+
+    <!-- دکمه‌های افزایش و کاهش ۱۰ هزار تومانی + پاک -->
+    <div class="quick-chips">
+      <button type="button" class="chip chip-plus" onclick="adjustCost(10000)">+ ۱۰,۰۰۰</button>
+      <button type="button" class="chip chip-minus" onclick="adjustCost(-10000)">− ۱۰,۰۰۰</button>
       <button type="button" class="chip chip-clear" onclick="clearCost()">پاک</button>
     </div>
 
@@ -762,6 +876,13 @@
       </div>
       <div id="detailsViewBox" class="dup-details"></div>
 
+      <!-- کادر مخفی ویرایش ساعت (با دو بار ضربه روی ساعت باز می‌شود) -->
+      <div id="secretTimeEditor" class="secret-time-box">
+        <input type="time" id="secretTimeInput" style="flex: 1; height: 34px;">
+        <button type="button" class="btn btn-green" style="height: 34px; padding: 0 12px; font-size: 12px;" onclick="saveSecretTime()">ثبت</button>
+        <button type="button" class="btn btn-gray" style="height: 34px; padding: 0 10px; font-size: 12px;" onclick="closeSecretTimeEdit()">لغو</button>
+      </div>
+
       <!-- بخش ویرایش در صورت زدن دکمه ویرایش -->
       <div id="detailsEditBox" style="display: none; flex-direction: column; gap: 7px;">
         <input type="text" id="editName" placeholder="نام راننده">
@@ -798,7 +919,7 @@
       <div class="modal-text" id="confirmText">آیا سفرهای انتخاب‌شده حذف شوند؟</div>
       <div class="modal-buttons">
         <button class="btn btn-gray" onclick="closeModal()">انصراف</button>
-        <button class="btn btn-red" onclick="deleteSelected()">حذف</button>
+        <button class="btn btn-red" onclick="executePendingDelete()">حذف</button>
       </div>
     </div>
   </div>
@@ -816,13 +937,26 @@
     </div>
   </div>
 
-  <!-- پنجره بیشتر (آمار ماهانه + پشتیبان‌گیری) -->
+  <!-- پنجره بیشتر (آمار ماهانه + حذف روز/ماه + پشتیبان‌گیری) -->
   <div class="modal-overlay" id="moreModal">
     <div class="modal-box">
       <div class="modal-title">
         <span>📊 گزارش ماهانه و امکانات</span>
       </div>
       <div class="monthly-list" id="monthlyContainer"></div>
+
+      <!-- بخش حذف گروهی یک روز کامل یا یک ماه کامل -->
+      <div class="delete-section">
+        <div class="delete-title">🗑 حذف کامل یک روز یا یک ماه</div>
+        <div class="del-control-row">
+          <select id="deleteMonthSelect"></select>
+          <button type="button" class="btn btn-red" onclick="askDeleteMonthFromSelect()">حذف ماه</button>
+        </div>
+        <div class="del-control-row">
+          <select id="deleteDaySelect"></select>
+          <button type="button" class="btn btn-red" onclick="askDeleteDayFromSelect()">حذف روز</button>
+        </div>
+      </div>
 
       <div class="backup-section">
         <div class="backup-title">💾 پشتیبان‌گیری و حفظ اطلاعات</div>
@@ -860,11 +994,21 @@
 
   let currentFilter = "همه";
   let pendingTrip = null;
+  let pendingDeleteAction = null; // { type: 'selected' | 'day' | 'month', value?: string }
   let trips = [];
   let selectedIndices = new Set();
   let viewDate = null;
   let currentMode = 'trips';
   let activeDetailIndex = null;
+  let lastSecretTimeTap = 0;
+
+  // گرفتن ساعت فعلی سیستم به فرمت HH:MM
+  function getCurrentTime() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    return `${hh}:${mm}`;
+  }
 
   // تبدیل تاریخ میلادی به شمسی
   function gregorianToJalali(gy, gm, gd) {
@@ -910,7 +1054,21 @@
     return `${jy}/${String(jm).padStart(2, '0')}/${String(jd).padStart(2, '0')}`;
   }
 
-  // نمایش یا مخفی کردن فیلد توضیحات مغازه
+  // تنظیم نوع کیبورد شماره فاکتور (فقط در حالت اسنپ، کیبورد عددی)
+  function updateInvoiceKeyboard(selectId, inputId) {
+    const val = document.getElementById(selectId).value;
+    const invInput = document.getElementById(inputId);
+    if (val === 'اسنپ') {
+      invInput.setAttribute('inputmode', 'numeric');
+      invInput.setAttribute('pattern', '[0-9]*');
+      invInput.value = toEnglishDigits(invInput.value).replace(/[^0-9]/g, '');
+    } else {
+      invInput.setAttribute('inputmode', 'text');
+      invInput.removeAttribute('pattern');
+    }
+  }
+
+  // نمایش یا مخفی کردن فیلد توضیحات مغازه + تنظیم کیبورد شماره فاکتور
   function onSourceChange() {
     const val = document.getElementById('sourceSelect').value;
     const descBox = document.getElementById('shopDescContainer');
@@ -920,14 +1078,20 @@
       descBox.style.display = 'none';
       document.getElementById('shopDescInput').value = '';
     }
+    updateInvoiceKeyboard('sourceSelect', 'invoiceInput');
   }
 
-  // دکمه‌های مبلغ سریع
-  function addQuickCost(amount) {
+  // دکمه‌های مبلغ سریع و افزایش/کاهش ۱۰ هزار تومانی
+  function adjustCost(delta) {
     const el = document.getElementById('costInput');
     let raw = toEnglishDigits(el.value).replace(/[^0-9]/g, '');
     let current = raw ? parseInt(raw, 10) : 0;
-    el.value = money(current + amount);
+    let next = current + delta;
+    if (next <= 0) {
+      el.value = '';
+    } else {
+      el.value = money(next);
+    }
   }
 
   function clearCost() {
@@ -1005,7 +1169,19 @@
   setupMoneyInput(document.getElementById('editCost'));
 
   document.getElementById('invoiceInput').addEventListener('input', function() {
-    this.value = toEnglishDigits(this.value);
+    let val = toEnglishDigits(this.value);
+    if (document.getElementById('sourceSelect').value === 'اسنپ') {
+      val = val.replace(/[^0-9]/g, '');
+    }
+    this.value = val;
+  });
+
+  document.getElementById('editInvoice').addEventListener('input', function() {
+    let val = toEnglishDigits(this.value);
+    if (document.getElementById('editSource').value === 'اسنپ') {
+      val = val.replace(/[^0-9]/g, '');
+    }
+    this.value = val;
   });
 
   document.getElementById('nameInput').addEventListener('input', function() {
@@ -1066,12 +1242,12 @@
   const TRIP_COLS = [
     ["راننده", 0.19],
     ["نوع", 0.16],
-    ["تاریخ", 0.21],
+    ["تاریخ/ساعت", 0.21],
     ["فاکتور", 0.14],
     ["هزینه", 0.18],
     ["جزئیات", 0.12]
   ];
-  const DAY_COLS = [["تاریخ", 0.36], ["تعداد فیش", 0.24], ["جمع کل روز", 0.40]];
+  const DAY_COLS = [["تاریخ", 0.32], ["تعداد فیش", 0.22], ["جمع کل روز", 0.34], ["حذف", 0.12]];
 
   function showTable(items) {
     currentMode = 'trips';
@@ -1095,12 +1271,16 @@
     items.forEach((item, i) => {
       const src = item.trip.source || 'اسنپ';
       const hasDesc = item.trip.desc && item.trip.desc.trim() !== '';
+      const timeDisplay = item.trip.time ? toEnglishDigits(item.trip.time) : '--:--';
       const row = document.createElement('div');
       row.className = 't-row ' + (i % 2 === 0 ? 'row-a' : 'row-b');
       row.innerHTML = `
         <div class="td" style="width:19%; color:var(--white);">${item.trip.name}</div>
         <div class="td" style="width:16%;"><span class="badge-type ${getBadgeClass(src)}">${src}${hasDesc ? ' *' : ''}</span></div>
-        <div class="td td-num" style="width:21%; color:var(--muted); font-size:11px;">${toEnglishDigits(item.trip.date)}</div>
+        <div class="td td-num" style="width:21%; color:var(--muted); font-size:10.5px; line-height:1.25;">
+          <div>${toEnglishDigits(item.trip.date)}</div>
+          <div class="td-time-sub">${timeDisplay}</div>
+        </div>
         <div class="td td-num" style="width:14%; color:var(--muted);">${toEnglishDigits(item.trip.invoice || '')}</div>
         <div class="td td-num" style="width:18%; color:var(--green); font-weight:bold;">${money(item.trip.cost)}</div>
         <div class="td" style="width:12%;">
@@ -1121,33 +1301,87 @@
     });
   }
 
+  // رندر محتوای باکس جزئیات فیش + کلید مخفی دو بار ضربه روی ساعت
+  function renderDetailsViewBox(t) {
+    const src = t.source || 'اسنپ';
+    const timeText = t.time ? toEnglishDigits(t.time) : '--:--';
+    const descHtml = (t.desc && t.desc.trim() !== '')
+      ? `<br>• توضیحات: <b style="color:var(--gold);">${t.desc}</b>`
+      : `<br>• توضیحات: <span style="color:var(--muted);">ثبت نشده</span>`;
+
+    const viewBox = document.getElementById('detailsViewBox');
+    viewBox.innerHTML = `
+      • نام راننده: <b>${t.name}</b><br>
+      • نوع سرویس: <b>${src}</b><br>
+      • تاریخ ثبت: <b class="td-num">${normDate(t.date)}</b><br>
+      • ساعت ثبت: <b id="secretTimeTrigger" class="td-num" style="padding: 2px 4px;">${timeText}</b><br>
+      • شماره فاکتور: <b class="td-num">${toEnglishDigits(t.invoice)}</b><br>
+      • مبلغ کرایه: <b class="td-num" style="color:#4ade80;">${money(t.cost)} تومان</b>
+      ${descHtml}
+    `;
+
+    // کلید مخفی: دو بار ضربه پشت‌سرهم روی ساعت برای باز کردن ویرایش ساعت
+    const trigger = document.getElementById('secretTimeTrigger');
+    if (trigger) {
+      trigger.addEventListener('click', function(ev) {
+        ev.stopPropagation();
+        const now = Date.now();
+        if (lastSecretTimeTap > 0 && (now - lastSecretTimeTap) < 400) {
+          lastSecretTimeTap = 0;
+          openSecretTimeEdit();
+        } else {
+          lastSecretTimeTap = now;
+        }
+      });
+    }
+  }
+
+  function openSecretTimeEdit() {
+    if (activeDetailIndex === null) return;
+    const t = trips[activeDetailIndex];
+    const input = document.getElementById('secretTimeInput');
+    input.value = (t && t.time && /^\d{2}:\d{2}$/.test(t.time)) ? t.time : getCurrentTime();
+    document.getElementById('secretTimeEditor').style.display = 'flex';
+    input.focus();
+  }
+
+  function closeSecretTimeEdit() {
+    document.getElementById('secretTimeEditor').style.display = 'none';
+  }
+
+  function saveSecretTime() {
+    if (activeDetailIndex === null) return;
+    const newTime = document.getElementById('secretTimeInput').value.trim();
+    if (!newTime) {
+      closeSecretTimeEdit();
+      return;
+    }
+    trips[activeDetailIndex].time = toEnglishDigits(newTime);
+    saveTrips();
+    closeSecretTimeEdit();
+    renderDetailsViewBox(trips[activeDetailIndex]);
+    refreshCurrentView();
+    setMessage("ساعت ثبت فیش ویرایش شد");
+  }
+
   // پنجره جزئیات و ویرایش
   function openDetailsModal(e, index) {
     e.stopPropagation();
     const t = trips[index];
     if (!t) return;
     activeDetailIndex = index;
+    lastSecretTimeTap = 0;
 
-    const src = t.source || 'اسنپ';
-    const descHtml = (t.desc && t.desc.trim() !== '')
-      ? `<br>• توضیحات: <b style="color:var(--gold);">${t.desc}</b>`
-      : `<br>• توضیحات: <span style="color:var(--muted);">ثبت نشده</span>`;
-
-    document.getElementById('detailsViewBox').innerHTML = `
-      • نام راننده: <b>${t.name}</b><br>
-      • نوع سرویس: <b>${src}</b><br>
-      • تاریخ ثبت: <b class="td-num">${normDate(t.date)}</b><br>
-      • شماره فاکتور: <b class="td-num">${toEnglishDigits(t.invoice)}</b><br>
-      • مبلغ کرایه: <b class="td-num" style="color:#4ade80;">${money(t.cost)} تومان</b>
-      ${descHtml}
-    `;
-
+    renderDetailsViewBox(t);
+    closeSecretTimeEdit();
     cancelEditTrip();
     document.getElementById('detailsModal').style.display = 'flex';
   }
 
   function closeDetailsModal() {
     activeDetailIndex = null;
+    lastSecretTimeTap = 0;
+    closeSecretTimeEdit();
     document.getElementById('detailsModal').style.display = 'none';
   }
 
@@ -1155,10 +1389,12 @@
     const val = document.getElementById('editSource').value;
     const descEl = document.getElementById('editDesc');
     descEl.style.display = (val === 'مغازه') ? 'block' : 'none';
+    updateInvoiceKeyboard('editSource', 'editInvoice');
   }
 
   function enableEditTrip() {
     if (activeDetailIndex === null) return;
+    closeSecretTimeEdit();
     const t = trips[activeDetailIndex];
     document.getElementById('editName').value = t.name;
     document.getElementById('editSource').value = t.source || 'اسنپ';
@@ -1195,11 +1431,13 @@
       return;
     }
 
+    const preservedTime = trips[activeDetailIndex].time || '';
     trips[activeDetailIndex] = {
       name,
       source,
       invoice,
       date,
+      time: preservedTime,
       cost: parseInt(costRaw, 10),
       desc
     };
@@ -1210,7 +1448,7 @@
     setMessage("تغییرات فیش با موفقیت ذخیره شد");
   }
 
-  // نمایش جمع روزها (با قابلیت کلیک برای باز شدن همان روز)
+  // نمایش جمع روزها (با دکمه حذف کل هر روز)
   function showDaily() {
     currentMode = 'daily';
     const days = {};
@@ -1246,9 +1484,12 @@
       const row = document.createElement('div');
       row.className = 't-row ' + (i % 2 === 0 ? 'row-a' : 'row-b');
       row.innerHTML = `
-        <div class="td td-num" style="width:36%; color:var(--gold); font-weight:bold;">${d}</div>
-        <div class="td td-num" style="width:24%; font-size:13px; color:var(--white);">${count} فیش</div>
-        <div class="td td-num" style="width:40%; font-size:13px; color:var(--green); font-weight:bold;">${money(total)}</div>
+        <div class="td td-num" style="width:32%; color:var(--gold); font-weight:bold;">${d}</div>
+        <div class="td td-num" style="width:22%; font-size:13px; color:var(--white);">${count} فیش</div>
+        <div class="td td-num" style="width:34%; font-size:13px; color:var(--green); font-weight:bold;">${money(total)}</div>
+        <div class="td" style="width:12%;">
+          <button type="button" class="row-del-btn" onclick="askDeleteDay(event, '${d}')">🗑</button>
+        </div>
       `;
       row.onclick = () => {
         showDate(d);
@@ -1256,7 +1497,7 @@
       container.appendChild(row);
     });
 
-    setMessage(`جمع ${filterTitle}: ${money(grand)} (${sortedDates.length} روز) - روی روز دلخواه بزنید`);
+    setMessage(`جمع ${filterTitle}: ${money(grand)} (${sortedDates.length} روز)`);
   }
 
   function addTrip() {
@@ -1281,19 +1522,21 @@
       source: source,
       desc: desc,
       date: date,
+      time: getCurrentTime(),
       invoice: invoice,
       cost: parseInt(costText, 10)
     };
 
-    // مرحله ۱: بررسی تکراری بودن شماره فاکتور *فقط در همان تاریخ*
+    // بررسی تکراری بودن شماره فاکتور *فقط در همان تاریخ*
     const existingSameDayTrip = trips.find(
       t => normDate(t.date) === date && toEnglishDigits(String(t.invoice)).trim() === invoice
     );
 
     if (existingSameDayTrip) {
       pendingTrip = newTrip;
+      const existTime = existingSameDayTrip.time ? ` | ساعت: ${toEnglishDigits(existingSameDayTrip.time)}` : '';
       document.getElementById('duplicateInfo').innerHTML = `
-        <b>مشخصات فیش ثبت‌شده در تاریخ ${date}:</b><br>
+        <b>مشخصات فیش ثبت‌شده در تاریخ ${date}${existTime}:</b><br>
         • شماره فاکتور: <b class="td-num">${invoice}</b><br>
         • راننده: ${existingSameDayTrip.name} | نوع: ${existingSameDayTrip.source || 'اسنپ'}<br>
         • هزینه: <span class="td-num" style="color:#4ade80;">${money(existingSameDayTrip.cost)}</span>
@@ -1338,7 +1581,6 @@
       document.getElementById('filterSelect').value = "همه";
     }
 
-    // مرحله ۲: نمایش فقط فیش‌های همان روز ثبت‌شده
     showDate(tripObj.date);
   }
 
@@ -1364,13 +1606,11 @@
       return;
     }
 
-    // اگر فرمت تاریخ کامل بود
     if (/^\d{4}[\/\-]\d{2}[\/\-]\d{2}$/.test(q)) {
       showDate(normDate(q));
       return;
     }
 
-    // جستجو بر اساس شماره فاکتور یا توضیحات یا نام
     viewDate = null;
     const found = [];
     let total = 0;
@@ -1437,37 +1677,92 @@
     renderAllTrips();
   }
 
+  // مدیریت یکپارچه حذف (ردیف انتخابی، کل یک روز، یا کل یک ماه)
   function askDelete() {
     const n = selectedIndices.size;
     if (n === 0) {
       setMessage("ابتدا روی یک ردیف بزنید تا برای حذف انتخاب شود", true);
       return;
     }
+    pendingDeleteAction = { type: 'selected' };
     document.getElementById('confirmText').textContent = `آیا ${n} فیش انتخاب‌شده حذف شود؟`;
     document.getElementById('confirmModal').style.display = 'flex';
   }
 
+  function askDeleteDay(e, dateStr) {
+    if (e) e.stopPropagation();
+    const count = trips.filter(t => normDate(t.date) === dateStr).length;
+    if (count === 0) return;
+    pendingDeleteAction = { type: 'day', value: dateStr };
+    document.getElementById('confirmText').innerHTML = `آیا تمام اطلاعات تاریخ <b class="td-num">${dateStr}</b> (${count} فیش) برای همیشه حذف شود؟`;
+    document.getElementById('confirmModal').style.display = 'flex';
+  }
+
+  function askDeleteMonth(ym) {
+    const count = trips.filter(t => normDate(t.date).slice(0, 7) === ym).length;
+    if (count === 0) return;
+    pendingDeleteAction = { type: 'month', value: ym };
+    document.getElementById('confirmText').innerHTML = `آیا تمام اطلاعات ماه <b>${getMonthLabel(ym)}</b> (${count} فیش) برای همیشه حذف شود؟`;
+    document.getElementById('confirmModal').style.display = 'flex';
+  }
+
+  function askDeleteMonthFromSelect() {
+    const ym = document.getElementById('deleteMonthSelect').value;
+    if (!ym) return;
+    askDeleteMonth(ym);
+  }
+
+  function askDeleteDayFromSelect() {
+    const d = document.getElementById('deleteDaySelect').value;
+    if (!d) return;
+    askDeleteDay(null, d);
+  }
+
   function closeModal() {
+    pendingDeleteAction = null;
     document.getElementById('confirmModal').style.display = 'none';
   }
 
-  function deleteSelected() {
-    const count = selectedIndices.size;
-    trips = trips.filter((_, idx) => !selectedIndices.has(idx));
-    closeModal();
+  function executePendingDelete() {
+    if (!pendingDeleteAction) return;
+    const action = pendingDeleteAction;
+    let deletedCount = 0;
+    let successMsg = "";
 
+    if (action.type === 'selected') {
+      deletedCount = selectedIndices.size;
+      trips = trips.filter((_, idx) => !selectedIndices.has(idx));
+      successMsg = `${deletedCount} فیش حذف شد`;
+    } else if (action.type === 'day') {
+      const before = trips.length;
+      trips = trips.filter(t => normDate(t.date) !== action.value);
+      deletedCount = before - trips.length;
+      successMsg = `تمام فیش‌های تاریخ ${action.value} (${deletedCount} مورد) حذف شد`;
+    } else if (action.type === 'month') {
+      const before = trips.length;
+      trips = trips.filter(t => normDate(t.date).slice(0, 7) !== action.value);
+      deletedCount = before - trips.length;
+      successMsg = `تمام فیش‌های ${getMonthLabel(action.value)} (${deletedCount} مورد) حذف شد`;
+    }
+
+    closeModal();
     const saved = saveTrips();
     updateCount();
     refreshCurrentView();
 
+    // اگر منوی بیشتر باز بود، لیست ماه‌ها و کشویی‌های حذف را به‌روزرسانی کن
+    if (document.getElementById('moreModal').style.display === 'flex') {
+      renderMoreModalContent();
+    }
+
     if (saved) {
-      setMessage(`${count} فیش حذف شد`);
+      setMessage(successMsg);
     } else {
       setMessage("خطا در ذخیره‌سازی اطلاعات", true);
     }
   }
 
-  // گزارش ماهانه
+  // گزارش ماهانه و پر کردن کشویی‌های حذف روز/ماه
   function getMonthlyData() {
     const months = {};
     trips.forEach(t => {
@@ -1486,14 +1781,20 @@
     return months;
   }
 
-  function openMoreModal() {
+  function renderMoreModalContent() {
     const container = document.getElementById('monthlyContainer');
+    const monthSelect = document.getElementById('deleteMonthSelect');
+    const daySelect = document.getElementById('deleteDaySelect');
     container.innerHTML = '';
+    monthSelect.innerHTML = '';
+    daySelect.innerHTML = '';
+
     const months = getMonthlyData();
     const sortedMonths = Object.keys(months).sort().reverse();
 
     if (sortedMonths.length === 0) {
       container.innerHTML = '<div class="empty-msg">هنوز سفری ثبت نشده است</div>';
+      monthSelect.innerHTML = '<option value="">ماهی ثبت نشده</option>';
     } else {
       sortedMonths.forEach(ym => {
         const m = months[ym];
@@ -1502,7 +1803,10 @@
         card.innerHTML = `
           <div class="month-top">
             <span class="month-name">${getMonthLabel(ym)} <span style="color:var(--muted); font-size:11px;">(${m.count} فیش)</span></span>
-            <span class="month-total td-num">${money(m.total)}</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="month-total td-num">${money(m.total)}</span>
+              <button type="button" class="month-del-btn" onclick="askDeleteMonth('${ym}')">حذف ماه</button>
+            </div>
           </div>
           <div class="month-sub">
             <span>اسنپ: <b class="td-num" style="color:#4ade80;">${money(m.snapp)}</b></span>
@@ -1511,8 +1815,35 @@
           </div>
         `;
         container.appendChild(card);
+
+        const opt = document.createElement('option');
+        opt.value = ym;
+        opt.textContent = `${getMonthLabel(ym)} (${m.count} فیش)`;
+        monthSelect.appendChild(opt);
       });
     }
+
+    // پر کردن لیست روزهای موجود برای حذف تکی روز
+    const dayCounts = {};
+    trips.forEach(t => {
+      const d = normDate(t.date);
+      dayCounts[d] = (dayCounts[d] || 0) + 1;
+    });
+    const sortedDays = Object.keys(dayCounts).sort().reverse();
+    if (sortedDays.length === 0) {
+      daySelect.innerHTML = '<option value="">روزی ثبت نشده</option>';
+    } else {
+      sortedDays.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = `${d} (${dayCounts[d]} فیش)`;
+        daySelect.appendChild(opt);
+      });
+    }
+  }
+
+  function openMoreModal() {
+    renderMoreModalContent();
     document.getElementById('moreModal').style.display = 'flex';
   }
 
@@ -1527,7 +1858,7 @@
       return;
     }
     const backupObj = {
-      version: 2,
+      version: 3,
       date: getTodayJalali(),
       driverName: document.getElementById('nameInput').value,
       trips: trips
@@ -1669,7 +2000,8 @@
         total += t.cost;
         const src = t.source || "اسنپ";
         const descPart = (t.desc && t.desc.trim() !== '') ? ` | توضیحات: ${t.desc}` : '';
-        text += `${i + 1}. راننده: ${t.name} | نوع: ${src}${descPart} | تاریخ: ${normDate(t.date)} | فاکتور: ${toEnglishDigits(t.invoice)} | هزینه: ${money(t.cost)}\n`;
+        const timePart = t.time ? ` | ساعت: ${toEnglishDigits(t.time)}` : '';
+        text += `${i + 1}. راننده: ${t.name} | نوع: ${src}${descPart} | تاریخ: ${normDate(t.date)}${timePart} | فاکتور: ${toEnglishDigits(t.invoice)} | هزینه: ${money(t.cost)}\n`;
       });
       text += "━━━━━━━━━━━━━━━\n";
       text += `💰 جمع کل هزینه: ${money(total)}`;
@@ -1678,9 +2010,10 @@
     await shareOrCopyText(text, "گزارش سفرها");
   }
 
-  // راه‌اندازی اولیه: تنظیم تاریخ امروز و نمایش فقط فیش‌های امروز
+  // راه‌اندازی اولیه: تنظیم تاریخ امروز، کیبورد شماره فاکتور و نمایش فقط فیش‌های امروز
   const todayDate = getTodayJalali();
   document.getElementById('dateInput').value = todayDate;
+  updateInvoiceKeyboard('sourceSelect', 'invoiceInput');
   loadTrips();
   updateCount();
   showDate(todayDate);
