@@ -1,106 +1,393 @@
-name: Build iOS IPA
+name: Build IPA for ESign
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
+    inputs:
+      bundle_id:
+        description: "Bundle ID (مثلاً com.yourname.safarmanager)"
+        required: true
+        default: "com.example.safarmanager"
 
 jobs:
   build:
     runs-on: macos-latest
+    timeout-minutes: 20
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Create iOS App Source
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Create iOS Project & Updated HTML
+        env:
+          BUNDLE_ID: ${{ inputs.bundle_id }}
         run: |
-          mkdir -p AppBuild
-          cat << 'EOF' > AppBuild/App.swift
-          import SwiftUI
-          import WebKit
+          mkdir -p ios-app/www
 
-          struct WebView: UIViewRepresentable {
-              func makeUIView(context: Context) -> WKWebView {
-                  let config = WKWebViewConfiguration()
-                  config.websiteDataStore = .default()
-                  let webView = WKWebView(frame: .zero, configuration: config)
-                  webView.isOpaque = false
-                  webView.backgroundColor = UIColor(red: 0.06, green: 0.08, blue: 0.12, alpha: 1.0)
-                  webView.scrollView.backgroundColor = UIColor(red: 0.06, green: 0.08, blue: 0.12, alpha: 1.0)
-                  webView.scrollView.bounces = false
-                  if let url = Bundle.main.url(forResource: "index", withExtension: "html") {
-                      webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
-                  }
-                  return webView
-              }
-              func updateUIView(_ uiView: WKWebView, context: Context) {}
-          }
+          cat << 'EOF' > ios-app/www/index.html
+          <!DOCTYPE html>
+          <html lang="fa" dir="rtl">
+          <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+          <meta name="apple-mobile-web-app-capable" content="yes">
+          <meta name="mobile-web-app-capable" content="yes">
+          <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+          <meta name="apple-mobile-web-app-title" content="مدیریت سفرها">
+          <meta name="theme-color" content="#0f141f">
+          <title>مدیریت هوشمند سفرها</title>
+          <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+          <style>
+            :root { --bg:#0f141f; --card:#1c2433; --input-bg:#293045; --accent:#4085f5; --purple:#7c4dff; --green:#26ad73; --gray:#4d576e; --row-a:#242b3d; --row-b:#1f2636; --white:#ffffff; --muted:#9eabbf; --red:#ff7373; --gold:#ffd159; --selected:#8c3847; --red-btn:#cc4752; }
+            * { box-sizing:border-box; margin:0; padding:0; font-family:'Vazirmatn',-apple-system,BlinkMacSystemFont,Tahoma,sans-serif; -webkit-tap-highlight-color:transparent; user-select:none; }
+            html,body { width:100%; height:100%; background:var(--bg); color:var(--white); overflow:hidden; direction:rtl; }
+            body { display:flex; flex-direction:column; padding:calc(env(safe-area-inset-top,20px) + 6px) 10px calc(env(safe-area-inset-bottom,10px) + 6px); gap:6px; }
+            .btn,.chip,.nav-btn,.more-btn,.detail-btn,.row-del-btn,.month-del-btn,.mode-pill,.mini-icon-btn { position:relative; overflow:hidden; transition:transform .14s cubic-bezier(.22,1,.36,1),filter .14s ease; }
+            .btn:active,.chip:active,.nav-btn:active,.more-btn:active,.detail-btn:active,.row-del-btn:active,.month-del-btn:active,.mini-icon-btn:active { transform:scale(.93); filter:brightness(.88); }
+            .ripple-wave { position:absolute; border-radius:50%; transform:scale(0); animation:rippleAnim .48s cubic-bezier(.22,1,.36,1) forwards; background:radial-gradient(circle,rgba(255,255,255,.48) 0%,rgba(255,255,255,.08) 65%,transparent 100%); pointer-events:none; z-index:2; }
+            @keyframes rippleAnim { to { transform:scale(2.8); opacity:0; } }
+            .header { min-height:42px; display:flex; align-items:center; justify-content:space-between; gap:6px; flex-shrink:0; }
+            .header-titles { display:flex; flex-direction:column; align-items:center; flex:1; min-width:0; }
+            .header h1 { font-size:15px; font-weight:bold; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+            .header p { font-size:11px; color:var(--muted); }
+            .more-btn,.mini-icon-btn { background:var(--input-bg); border:1px solid var(--accent); color:var(--white); border-radius:10px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer; height:34px; display:flex; align-items:center; gap:4px; }
+            .card { background:var(--card); border-radius:13px; padding:8px 10px; display:flex; flex-direction:column; gap:6px; }
+            input,select,textarea { background:var(--input-bg); border:1px solid transparent; outline:none; color:var(--white); font-size:13px; padding:6px 10px; height:36px; width:100%; border-radius:8px; user-select:text; text-align:right; }
+            input:focus,select:focus,textarea:focus { border-color:var(--accent); }
+            .num-input { direction:ltr; text-align:right; }
+            .row-inputs { display:flex; gap:6px; align-items:center; }
+            .quick-chips { display:flex; gap:4px; overflow-x:auto; }
+            .chip { background:rgba(64,133,245,.14); border:1px solid rgba(64,133,245,.35); color:#93c5fd; border-radius:7px; padding:3px 8px; font-size:11px; font-weight:bold; cursor:pointer; flex:1; text-align:center; white-space:nowrap; }
+            .chip-plus { background:rgba(38,173,115,.18); border-color:rgba(38,173,115,.5); color:#4ade80; }
+            .chip-minus { background:rgba(255,115,115,.16); border-color:rgba(255,115,115,.45); color:#fca5a5; }
+            .chip-edit { background:rgba(255,209,89,.16); border-color:rgba(255,209,89,.45); color:var(--gold); flex:0 0 auto; }
+            .chip-clear { background:rgba(148,163,184,.15); border-color:rgba(148,163,184,.35); color:var(--muted); flex:0 0 auto; }
+            .btn { border:none; border-radius:10px; color:var(--white); font-size:13px; font-weight:bold; height:36px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+            .btn-green{background:var(--green)} .btn-accent{background:var(--accent)} .btn-purple{background:var(--purple)} .btn-gray{background:var(--gray)} .btn-red{background:var(--red-btn)} .btn-gold{background:#d99b26}
+            .site-customer-box { background:rgba(64,133,245,.08); border:1px solid rgba(64,133,245,.28); border-radius:10px; padding:6px; display:none; flex-direction:column; gap:5px; position:relative; }
+            .site-suggestions { position:absolute; top:42px; left:6px; right:6px; background:#161d2b; border:1px solid var(--accent); border-radius:9px; max-height:140px; overflow-y:auto; z-index:50; display:none; }
+            .site-sug-item { padding:7px 10px; border-bottom:1px solid rgba(255,255,255,.06); cursor:pointer; font-size:11.5px; }
+            .table-card { flex:1; min-height:0; }
+            .table-head { display:flex; height:24px; align-items:center; }
+            .th { color:var(--gold); font-size:11px; font-weight:bold; text-align:center; }
+            .scroll-area { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:4px; }
+            .t-row { display:flex; align-items:center; min-height:40px; border-radius:8px; cursor:pointer; }
+            .row-a{background:var(--row-a)} .row-b{background:var(--row-b)} .row-selected{background:var(--selected)!important}
+            .td { text-align:center; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 3px; }
+            .total-card { background:var(--input-bg); height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; padding:0 10px; font-size:13px; font-weight:bold; }
+            .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.78); display:none; align-items:center; justify-content:center; z-index:999; padding:14px; }
+            .modal-box { background:var(--card); border:1px solid var(--gray); border-radius:16px; width:100%; max-width:390px; max-height:88vh; padding:14px; display:flex; flex-direction:column; gap:10px; overflow-y:auto; }
+            .modal-title { font-size:15px; font-weight:bold; color:var(--gold); border-bottom:1px solid var(--gray); padding-bottom:8px; }
+            .modal-buttons { display:flex; gap:8px; }
+            .modal-buttons .btn { flex:1; height:38px; }
+            .cust-card { background:var(--row-a); border-radius:10px; padding:8px 10px; border-right:3px solid var(--green); font-size:12px; cursor:pointer; }
+          </style>
+          </head>
+          <body>
+            <div class="header">
+              <button class="more-btn" onclick="openCustomersModal()">👥 مشتریان</button>
+              <div class="header-titles"><h1>مدیریت سفرهای راننده</h1><p id="countLabel">کل سفرهای ثبت‌شده: 0</p></div>
+              <button class="more-btn" onclick="openQuickPricesModal()">✏️ قیمت</button>
+            </div>
+            <div class="card">
+              <div class="row-inputs">
+                <input type="text" id="nameInput" placeholder="نام راننده" style="width:48%">
+                <select id="sourceSelect" onchange="onSourceChange()" style="width:52%">
+                  <option value="اسنپ">نوع سفر: اسنپ</option>
+                  <option value="سایت">نوع سفر: سایت</option>
+                  <option value="مغازه">نوع سفر: مغازه</option>
+                </select>
+              </div>
+              <div id="shopDescContainer" style="display:none"><input type="text" id="shopDescInput" placeholder="توضیحات مغازه"></div>
+              <div id="siteCustomerContainer" class="site-customer-box">
+                <input type="text" id="siteCustNameInput" placeholder="نام یا شماره مشتری سایت..." oninput="onSiteCustSearch()" onfocus="onSiteCustSearch()" autocomplete="off">
+                <div id="siteSuggestions" class="site-suggestions"></div>
+                <input type="text" id="siteCustAddrInput" placeholder="آدرس مشتری سایت">
+              </div>
+              <div class="row-inputs">
+                <input type="text" id="dateInput" class="num-input" inputmode="numeric" placeholder="1405/08/23" style="width:52%">
+                <input type="text" id="invoiceInput" class="num-input" placeholder="شماره فاکتور" style="width:48%">
+              </div>
+              <div class="quick-chips" id="quickChipsRow"></div>
+              <div class="quick-chips">
+                <button type="button" class="chip chip-plus" id="stepPlusBtn" onclick="adjustCost(quickPrices.step)">+ 10,000</button>
+                <button type="button" class="chip chip-minus" id="stepMinusBtn" onclick="adjustCost(-quickPrices.step)">− 10,000</button>
+                <button type="button" class="chip chip-edit" onclick="openQuickPricesModal()">ویرایش</button>
+                <button type="button" class="chip chip-clear" onclick="document.getElementById('costInput').value=''">پاک</button>
+              </div>
+              <div class="row-inputs">
+                <input type="text" id="costInput" class="num-input" inputmode="numeric" placeholder="هزینه ارسال" style="width:62%">
+                <button class="btn btn-green" onclick="addTrip()" style="width:38%">+ ثبت فیش</button>
+              </div>
+            </div>
+            <div class="card table-card">
+              <div class="table-head">
+                <div class="th" style="width:24%">راننده</div><div class="th" style="width:18%">نوع</div>
+                <div class="th" style="width:20%">فاکتور</div><div class="th" style="width:24%">هزینه</div><div class="th" style="width:14%">حذف</div>
+              </div>
+              <div class="scroll-area" id="rowsContainer"></div>
+            </div>
+            <div class="total-card" id="totalLabel">آماده ثبت</div>
 
-          @main
-          struct DriverTripsApp: App {
-              var body: some Scene {
-                  WindowGroup {
-                      WebView()
-                          .ignoresSafeArea(.all, edges: .bottom)
-                          .preferredColorScheme(.dark)
-                  }
+            <div class="modal-overlay" id="quickPricesModal">
+              <div class="modal-box">
+                <div class="modal-title">✏️ قیمت‌های آماده</div>
+                <div class="row-inputs"><input id="qp1" class="num-input"><input id="qp2" class="num-input"></div>
+                <div class="row-inputs"><input id="qp3" class="num-input"><input id="qp4" class="num-input"></div>
+                <input id="qpStep" class="num-input" placeholder="گام + و -">
+                <div class="modal-buttons"><button class="btn btn-green" onclick="saveQuickPrices()">ذخیره</button><button class="btn btn-gray" onclick="closeModal('quickPricesModal')">بستن</button></div>
+              </div>
+            </div>
+
+            <div class="modal-overlay" id="customersModal">
+              <div class="modal-box">
+                <div class="modal-title">👥 مشتریان سایت</div>
+                <input id="newCustName" placeholder="نام مشتری *">
+                <input id="newCustAddr" placeholder="آدرس مشتری *">
+                <button class="btn btn-green" onclick="saveCustomer()">+ ذخیره مشتری</button>
+                <div id="customersListContainer" style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto"></div>
+                <button class="btn btn-gray" onclick="closeModal('customersModal')">بستن</button>
+              </div>
+            </div>
+
+            <div class="modal-overlay" id="siteConfirmModal">
+              <div class="modal-box">
+                <div class="modal-title">🌐 تایید مشتری سایت</div>
+                <div id="siteConfirmText" style="font-size:13px;line-height:1.7"></div>
+                <div class="modal-buttons" id="siteConfirmButtons"></div>
+              </div>
+            </div>
+
+            <script>
+              document.addEventListener('pointerdown', e => {
+                const t = e.target.closest('.btn,.chip,.more-btn,.mini-icon-btn');
+                if (!t) return;
+                const r = t.getBoundingClientRect(), s = Math.max(r.width, r.height);
+                const w = document.createElement('span'); w.className = 'ripple-wave';
+                w.style.width = w.style.height = s+'px'; w.style.left = (e.clientX-r.left-s/2)+'px'; w.style.top = (e.clientY-r.top-s/2)+'px';
+                t.appendChild(w); setTimeout(() => w.remove(), 500);
+              });
+              const DIGITS = {'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
+              const toEn = s => String(s||'').replace(/[۰-۹]/g,d=>DIGITS[d]);
+              const money = n => Number(n||0).toLocaleString('en-US');
+              let trips = JSON.parse(localStorage.getItem('driver_trips_data')||'[]');
+              let customers = JSON.parse(localStorage.getItem('site_customers_data')||'[]');
+              let quickPrices = JSON.parse(localStorage.getItem('quick_prices_config')||'{"presets":[50000,100000,150000,200000],"step":10000}');
+              document.getElementById('nameInput').value = localStorage.getItem('saved_driver_name')||'';
+              const now = new Date();
+              document.getElementById('dateInput').value = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')}`;
+
+              function renderQuickPrices(){
+                const row = document.getElementById('quickChipsRow'); row.innerHTML='';
+                quickPrices.presets.forEach(p=>{
+                  const b=document.createElement('button'); b.type='button'; b.className='chip';
+                  b.textContent = p%1000===0 ? `+${p/1000} هزار` : `+${money(p)}`;
+                  b.onclick = ()=>adjustCost(p); row.appendChild(b);
+                });
+                document.getElementById('stepPlusBtn').textContent = `+ ${money(quickPrices.step)}`;
+                document.getElementById('stepMinusBtn').textContent = `− ${money(quickPrices.step)}`;
               }
-          }
+              function adjustCost(d){
+                const el=document.getElementById('costInput');
+                const v=(parseInt(toEn(el.value).replace(/[^0-9]/g,''),10)||0)+d;
+                el.value = v>0 ? money(v) : '';
+              }
+              function openQuickPricesModal(){
+                ['qp1','qp2','qp3','qp4'].forEach((id,i)=>document.getElementById(id).value=money(quickPrices.presets[i]||0));
+                document.getElementById('qpStep').value=money(quickPrices.step||10000);
+                document.getElementById('quickPricesModal').style.display='flex';
+              }
+              function saveQuickPrices(){
+                quickPrices={presets:['qp1','qp2','qp3','qp4'].map(id=>parseInt(toEn(document.getElementById(id).value).replace(/[^0-9]/g,''),10)||0),step:parseInt(toEn(document.getElementById('qpStep').value).replace(/[^0-9]/g,''),10)||10000};
+                localStorage.setItem('quick_prices_config',JSON.stringify(quickPrices));
+                renderQuickPrices(); closeModal('quickPricesModal');
+              }
+              function onSourceChange(){
+                const v=document.getElementById('sourceSelect').value;
+                document.getElementById('shopDescContainer').style.display = v==='مغازه'?'block':'none';
+                document.getElementById('siteCustomerContainer').style.display = v==='سایت'?'flex':'none';
+              }
+              function onSiteCustSearch(){
+                const q=toEn(document.getElementById('siteCustNameInput').value).trim().toLowerCase();
+                const box=document.getElementById('siteSuggestions');
+                const matches=customers.filter(c=>!q||(c.name||'').toLowerCase().includes(q)||(c.address||'').toLowerCase().includes(q)).slice(0,5);
+                if(!matches.length){ box.style.display='none'; return; }
+                box.innerHTML='';
+                matches.forEach(c=>{
+                  const d=document.createElement('div'); d.className='site-sug-item';
+                  d.innerHTML=`<b>${c.name}</b><div style="color:var(--muted)">📍 ${c.address}</div>`;
+                  d.onclick=()=>{ document.getElementById('siteCustNameInput').value=c.name; document.getElementById('siteCustAddrInput').value=c.address; box.style.display='none'; };
+                  box.appendChild(d);
+                });
+                box.style.display='block';
+              }
+              function openCustomersModal(){ renderCustomers(); document.getElementById('customersModal').style.display='flex'; }
+              function renderCustomers(){
+                const box=document.getElementById('customersListContainer'); box.innerHTML='';
+                customers.forEach((c,i)=>{
+                  const d=document.createElement('div'); d.className='cust-card';
+                  d.innerHTML=`<b>${c.name}</b><div style="color:var(--muted)">📍 ${c.address}</div>`;
+                  d.onclick=()=>{ document.getElementById('sourceSelect').value='سایت'; onSourceChange(); document.getElementById('siteCustNameInput').value=c.name; document.getElementById('siteCustAddrInput').value=c.address; closeModal('customersModal'); };
+                  box.appendChild(d);
+                });
+              }
+              function saveCustomer(){
+                const name=document.getElementById('newCustName').value.trim(), address=document.getElementById('newCustAddr').value.trim();
+                if(!name||!address) return;
+                customers.unshift({name,address}); localStorage.setItem('site_customers_data',JSON.stringify(customers));
+                document.getElementById('newCustName').value=''; document.getElementById('newCustAddr').value=''; renderCustomers();
+              }
+              function closeModal(id){ document.getElementById(id).style.display='none'; }
+              function addTrip(){
+                const name=document.getElementById('nameInput').value.trim(), source=document.getElementById('sourceSelect').value;
+                const custName=document.getElementById('siteCustNameInput').value.trim(), custAddr=document.getElementById('siteCustAddrInput').value.trim();
+                const date=toEn(document.getElementById('dateInput').value).trim(), invoice=toEn(document.getElementById('invoiceInput').value).trim();
+                const cost=parseInt(toEn(document.getElementById('costInput').value).replace(/[^0-9]/g,''),10)||0;
+                if(!name||!invoice||!cost) return;
+                const trip={name,source,date,invoice,cost,desc:source==='سایت'?`${custName} - ${custAddr}`:document.getElementById('shopDescInput').value.trim()};
+                const existing=customers.find(c=>custName && c.name.trim()===custName);
+                if(source==='سایت' && (custName||custAddr)){
+                  const btns=document.getElementById('siteConfirmButtons'); btns.innerHTML='';
+                  const addBtn=(txt,cls,fn)=>{const b=document.createElement('button');b.className='btn '+cls;b.textContent=txt;b.onclick=()=>{closeModal('siteConfirmModal');fn();};btns.appendChild(b);};
+                  document.getElementById('siteConfirmText').innerHTML = existing
+                    ? `مشتری <b>${existing.name}</b> در لیست سایت پیدا شد. ثبت سفر انجام شود؟`
+                    : `مشتری جدید <b>${custName||'-'}</b> ذخیره و سفر ثبت شود؟`;
+                  if(!existing && custName && custAddr){
+                    addBtn('ذخیره و ثبت','btn-green',()=>{customers.unshift({name:custName,address:custAddr});localStorage.setItem('site_customers_data',JSON.stringify(customers));commitTrip(trip);});
+                  }
+                  addBtn('فقط ثبت سفر','btn-accent',()=>commitTrip(trip));
+                  addBtn('لغو','btn-gray',()=>{});
+                  document.getElementById('siteConfirmModal').style.display='flex';
+                  return;
+                }
+                commitTrip(trip);
+              }
+              function commitTrip(trip){
+                localStorage.setItem('saved_driver_name',trip.name);
+                trips.unshift(trip); localStorage.setItem('driver_trips_data',JSON.stringify(trips));
+                document.getElementById('invoiceInput').value=''; document.getElementById('costInput').value='';
+                document.getElementById('siteCustNameInput').value=''; document.getElementById('siteCustAddrInput').value='';
+                renderTrips();
+              }
+              function renderTrips(){
+                const box=document.getElementById('rowsContainer'); box.innerHTML='';
+                let sum=0;
+                trips.forEach((t,i)=>{
+                  sum+=t.cost;
+                  const r=document.createElement('div'); r.className='t-row '+(i%2?'row-b':'row-a');
+                  r.innerHTML=`<div class="td" style="width:24%">${t.name}</div><div class="td" style="width:18%">${t.source}</div><div class="td" style="width:20%">${t.invoice}</div><div class="td" style="width:24%;color:var(--green)">${money(t.cost)}</div><div class="td" style="width:14%"><button class="row-del-btn" onclick="delTrip(${i})">🗑</button></div>`;
+                  box.appendChild(r);
+                });
+                document.getElementById('countLabel').textContent='کل سفرهای ثبت‌شده: '+trips.length;
+                document.getElementById('totalLabel').textContent='جمع کل: '+money(sum)+' تومان';
+              }
+              function delTrip(i){ trips.splice(i,1); localStorage.setItem('driver_trips_data',JSON.stringify(trips)); renderTrips(); }
+              renderQuickPrices(); renderTrips();
+            </script>
+          </body>
+          </html>
           EOF
 
-          cat << 'EOF' > AppBuild/Info.plist
+          cat << 'EOF' > ios-app/Info.plist
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0">
           <dict>
-              <key>CFBundleExecutable</key>
-              <string>DriverTrips</string>
-              <key>CFBundleIdentifier</key>
-              <string>com.drivertrips.app</string>
-              <key>CFBundleName</key>
-              <string>مدیریت سفرها</string>
-              <key>CFBundleDisplayName</key>
-              <string>مدیریت سفرها</string>
-              <key>CFBundleVersion</key>
-              <string>1.0</string>
-              <key>CFBundleShortVersionString</key>
-              <string>1.0</string>
-              <key>CFBundlePackageType</key>
-              <string>APPL</string>
-              <key>LSRequiresIPhoneOS</key>
-              <true/>
-              <key>UIDeviceFamily</key>
-              <array>
-                  <integer>1</integer>
-              </array>
-              <key>UILaunchScreen</key>
-              <dict/>
-              <key>UISupportedInterfaceOrientations</key>
-              <array>
-                  <string>UIInterfaceOrientationPortrait</string>
-              </array>
+            <key>CFBundleDevelopmentRegion</key><string>fa</string>
+            <key>CFBundleDisplayName</key><string>مدیریت سفرها</string>
+            <key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
+            <key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleShortVersionString</key><string>1.0</string>
+            <key>CFBundleVersion</key><string>1</string>
+            <key>LSRequiresIPhoneOS</key><true/>
+            <key>UILaunchScreen</key><dict/>
+            <key>UISupportedInterfaceOrientations</key>
+            <array><string>UIInterfaceOrientationPortrait</string></array>
           </dict>
           </plist>
           EOF
 
-      - name: Compile and Package IPA
+          cat << 'EOF' > ios-app/AppDelegate.swift
+          import UIKit
+          @main
+          class AppDelegate: UIResponder, UIApplicationDelegate {
+            var window: UIWindow?
+            func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+              window = UIWindow(frame: UIScreen.main.bounds)
+              window?.rootViewController = ViewController()
+              window?.makeKeyAndVisible()
+              return true
+            }
+          }
+          EOF
+
+          cat << 'EOF' > ios-app/ViewController.swift
+          import UIKit
+          import WebKit
+          class ViewController: UIViewController {
+            private var webView: WKWebView!
+            override func viewDidLoad() {
+              super.viewDidLoad()
+              view.backgroundColor = UIColor(red: 0.06, green: 0.08, blue: 0.12, alpha: 1.0)
+              let config = WKWebViewConfiguration()
+              webView = WKWebView(frame: view.bounds, configuration: config)
+              webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+              webView.scrollView.bounces = false
+              view.addSubview(webView)
+              if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "www") ?? Bundle.main.url(forResource: "index", withExtension: "html") {
+                webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+              }
+            }
+          }
+          EOF
+
+          cat << 'EOF' > ios-app/project.yml
+          name: SafarManager
+          options:
+            deploymentTarget:
+              iOS: "15.0"
+          targets:
+            SafarManager:
+              type: application
+              platform: iOS
+              sources:
+                - path: AppDelegate.swift
+                - path: ViewController.swift
+                - path: www
+                  buildPhase: resources
+              settings:
+                base:
+                  PRODUCT_BUNDLE_IDENTIFIER: ${BUNDLE_ID}
+                  INFOPLIST_FILE: Info.plist
+                  CODE_SIGN_STYLE: Manual
+                  CODE_SIGNING_ALLOWED: "NO"
+                  CODE_SIGNING_REQUIRED: "NO"
+                  CODE_SIGN_IDENTITY: ""
+          EOF
+
+          cd ios-app && xcodegen generate
+
+      - name: Build & Package IPA for ESign
         run: |
-          SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
-          mkdir -p Payload/DriverTrips.app
-          
-          xcrun -sdk iphoneos swiftc -parse-as-library AppBuild/App.swift \
-            -target arm64-apple-ios15.0 \
-            -sdk "$SDK_PATH" \
-            -o Payload/DriverTrips.app/DriverTrips
-            
-          cp AppBuild/Info.plist Payload/DriverTrips.app/Info.plist
-          cp index.html Payload/DriverTrips.app/index.html
-          
-          codesign --force --sign - --timestamp=none Payload/DriverTrips.app
-          zip -r DriverTrips.ipa Payload
+          xcodebuild archive \
+            -project ios-app/SafarManager.xcodeproj \
+            -scheme SafarManager \
+            -configuration Release \
+            -archivePath "$RUNNER_TEMP/SafarManager.xcarchive" \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+          rm -rf Payload SafarManager-ESign.ipa
+          mkdir -p Payload
+          cp -R "$RUNNER_TEMP/SafarManager.xcarchive/Products/Applications/SafarManager.app" Payload/
+          zip -qry SafarManager-ESign.ipa Payload
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: DriverTrips-IPA
-          path: DriverTrips.ipa
+          name: SafarManager-ESign-IPA
+          path: SafarManager-ESign.ipa
+          if-no-files-found: error
