@@ -44,13 +44,6 @@
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, 180, 180);
 
-    ctx.fillStyle = 'rgba(64, 133, 245, 0.55)';
-    roundRect(14, 72, 28, 4, 2); ctx.fill();
-    ctx.fillStyle = 'rgba(124, 77, 255, 0.55)';
-    roundRect(8, 88, 22, 4, 2); ctx.fill();
-    ctx.fillStyle = 'rgba(38, 173, 115, 0.55)';
-    roundRect(18, 104, 20, 4, 2); ctx.fill();
-
     ctx.fillStyle = '#293045';
     roundRect(24, 145, 132, 4, 2); ctx.fill();
 
@@ -77,15 +70,6 @@
     drawWheel(56, 123, '#26ad73');
     drawWheel(130, 123, '#4085f5');
 
-    ctx.fillStyle = '#64748b';
-    ctx.beginPath();
-    ctx.moveTo(35, 115);
-    ctx.lineTo(68, 120);
-    ctx.lineTo(68, 126);
-    ctx.lineTo(35, 122);
-    ctx.closePath();
-    ctx.fill();
-
     const bikeGrad = ctx.createLinearGradient(45, 65, 140, 125);
     bikeGrad.addColorStop(0, '#34d399');
     bikeGrad.addColorStop(1, '#059669');
@@ -101,77 +85,17 @@
     ctx.closePath();
     ctx.fill();
 
-    ctx.fillStyle = '#047857';
-    ctx.beginPath();
-    ctx.moveTo(116, 102);
-    ctx.quadraticCurveTo(136, 97, 147, 113);
-    ctx.lineTo(128, 117);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = '#1e293b';
-    ctx.beginPath();
-    ctx.moveTo(55, 86);
-    ctx.quadraticCurveTo(75, 83, 86, 96);
-    ctx.lineTo(60, 96);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 5;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(111, 59);
-    ctx.lineTo(127, 70);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(109, 58, 4, 0, Math.PI * 2);
-    ctx.fillStyle = '#ffffff';
-    ctx.fill();
-
-    ctx.fillStyle = 'rgba(253, 224, 71, 0.28)';
-    ctx.beginPath();
-    ctx.moveTo(139, 73);
-    ctx.lineTo(172, 60);
-    ctx.lineTo(172, 94);
-    ctx.lineTo(139, 84);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = '#fde047';
-    ctx.beginPath();
-    ctx.arc(136, 78, 5, 0, Math.PI * 2);
-    ctx.fill();
-
     const boxGrad = ctx.createLinearGradient(36, 46, 76, 84);
     boxGrad.addColorStop(0, '#60a5fa');
     boxGrad.addColorStop(1, '#2563eb');
     ctx.fillStyle = boxGrad;
     roundRect(36, 46, 39, 36, 8);
     ctx.fill();
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = '#93c5fd';
-    ctx.stroke();
-
-    ctx.fillStyle = '#1d4ed8';
-    roundRect(35, 60, 41, 4.5, 2);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.arc(55.5, 57, 5.5, 0, Math.PI * 2);
-    ctx.fillStyle = '#ffd159';
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(55.5, 57, 2, 0, Math.PI * 2);
-    ctx.fillStyle = '#1e293b';
-    ctx.fill();
 
     const pngDataUrl = canvas.toDataURL('image/png');
     document.getElementById('appleTouchIcon').href = pngDataUrl;
     document.getElementById('applePrecomposedIcon').href = pngDataUrl;
     document.getElementById('favIcon').href = pngDataUrl;
-
     window.APP_ICON_DATA = pngDataUrl;
   } catch (err) {
     console.error(err);
@@ -221,19 +145,18 @@
     display: flex;
     flex-direction: column;
     padding-top: calc(env(safe-area-inset-top, 20px) + 6px);
-    padding-bottom: calc(env(safe-area-inset-bottom, 10px) + 6px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 10px) + 74px);
     padding-left: 10px;
     padding-right: 10px;
     gap: 6px;
   }
 
-  /* انیمیشن گرافیکی موج و فنری برای همه دکمه‌ها */
-  .btn, .chip, .nav-btn, .more-btn, .detail-btn, .row-del-btn, .month-del-btn, .mode-pill, .mini-icon-btn {
+  .btn, .chip, .nav-btn, .more-btn, .detail-btn, .row-del-btn, .month-del-btn, .mode-pill, .mini-icon-btn, .dock-toggle-btn {
     position: relative;
     overflow: hidden;
     transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease, box-shadow 0.18s ease;
   }
-  .btn:active, .chip:active, .nav-btn:active, .more-btn:active, .detail-btn:active, .row-del-btn:active, .month-del-btn:active, .mini-icon-btn:active {
+  .btn:active, .chip:active, .nav-btn:active, .more-btn:active, .detail-btn:active, .row-del-btn:active, .month-del-btn:active, .mini-icon-btn:active, .dock-toggle-btn:active {
     transform: scale(0.93);
     filter: brightness(0.88);
   }
@@ -247,19 +170,15 @@
     z-index: 2;
   }
   @keyframes rippleAnim {
-    to {
-      transform: scale(2.8);
-      opacity: 0;
-    }
+    to { transform: scale(2.8); opacity: 0; }
   }
   @keyframes popIn {
     0% { transform: scale(0.92); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
   }
 
-  /* سرصفحه */
   .header {
-    min-height: 42px;
+    min-height: 40px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -274,18 +193,8 @@
     flex: 1;
     min-width: 0;
   }
-  .header h1 {
-    font-size: 15px;
-    font-weight: bold;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .header p {
-    font-size: 11px;
-    color: var(--muted);
-    white-space: nowrap;
-  }
+  .header h1 { font-size: 15px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .header p { font-size: 11px; color: var(--muted); white-space: nowrap; }
   .more-btn {
     background-color: var(--input-bg);
     border: 1px solid var(--accent);
@@ -301,21 +210,9 @@
     gap: 4px;
     flex-shrink: 0;
   }
-  .app-logo-box {
-    width: 58px;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    flex-shrink: 0;
-  }
-  .app-logo-box img {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    border: 1px solid rgba(255,255,255,0.12);
-  }
+  .app-logo-box { width: 58px; display: flex; justify-content: flex-end; align-items: center; flex-shrink: 0; }
+  .app-logo-box img { width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.12); }
 
-  /* کارت‌ها */
   .card {
     background-color: var(--card);
     border-radius: 13px;
@@ -325,7 +222,6 @@
     gap: 6px;
   }
 
-  /* ورودی‌ها و سلکت */
   input, select, textarea {
     background-color: var(--input-bg);
     border: 1px solid transparent;
@@ -340,24 +236,11 @@
     caret-color: var(--accent);
     text-align: right;
   }
-  textarea {
-    height: auto;
-    resize: none;
-    line-height: 1.5;
-  }
-  input[type="time"] {
-    color-scheme: dark;
-    direction: ltr;
-    text-align: center;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-  input:focus, select:focus, textarea:focus {
-    border-color: var(--accent);
-  }
-  input::placeholder, textarea::placeholder {
-    color: var(--muted);
-    text-align: right;
-  }
+  textarea { height: auto; resize: none; line-height: 1.5; }
+  input[type="time"] { color-scheme: dark; direction: ltr; text-align: center; }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  input::placeholder, textarea::placeholder { color: var(--muted); text-align: right; }
+
   select {
     appearance: none;
     -webkit-appearance: none;
@@ -369,30 +252,17 @@
     font-weight: bold;
     cursor: pointer;
   }
-  select option {
-    background-color: var(--card);
-    color: var(--white);
-  }
+  select option { background-color: var(--card); color: var(--white); }
 
-  .num-input {
-    direction: ltr;
-    text-align: right;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
+  .num-input { direction: ltr; text-align: right; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .row-inputs { display: flex; gap: 6px; align-items: center; }
 
-  .row-inputs {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-  }
-
-  /* بخش مشتریان سایت و پیشنهاد خودکار */
   .site-customer-box {
     background-color: rgba(64, 133, 245, 0.08);
     border: 1px solid rgba(64, 133, 245, 0.28);
     border-radius: 10px;
     padding: 6px;
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: 5px;
     position: relative;
@@ -411,32 +281,12 @@
     box-shadow: 0 8px 20px rgba(0,0,0,0.45);
     display: none;
   }
-  .site-sug-item {
-    padding: 7px 10px;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
+  .site-sug-item { padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
   .site-sug-item:last-child { border-bottom: none; }
-  .site-sug-item:active, .site-sug-item:hover {
-    background-color: rgba(64, 133, 245, 0.2);
-  }
-  .site-sug-name {
-    font-size: 12px;
-    font-weight: bold;
-    color: var(--white);
-    display: flex;
-    justify-content: space-between;
-  }
-  .site-sug-addr {
-    font-size: 10.5px;
-    color: var(--muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .site-sug-item:hover { background-color: rgba(64, 133, 245, 0.2); }
+  .site-sug-name { font-size: 12px; font-weight: bold; color: var(--white); display: flex; justify-content: space-between; }
+  .site-sug-addr { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
   .mini-icon-btn {
     background-color: rgba(64, 133, 245, 0.18);
     border: 1px solid rgba(64, 133, 245, 0.45);
@@ -455,13 +305,7 @@
     gap: 3px;
   }
 
-  /* مبالغ سریع و دکمه‌های +۱۰ و -۱۰ */
-  .quick-chips {
-    display: flex;
-    gap: 4px;
-    overflow-x: auto;
-    padding-bottom: 1px;
-  }
+  .quick-chips { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 1px; }
   .quick-chips::-webkit-scrollbar { display: none; }
   .chip {
     background-color: rgba(64, 133, 245, 0.14);
@@ -476,58 +320,12 @@
     flex: 1;
     text-align: center;
   }
-  .chip:active {
-    background-color: var(--accent);
-    color: var(--white);
-  }
-  .chip-plus {
-    background-color: rgba(38, 173, 115, 0.18);
-    border-color: rgba(38, 173, 115, 0.5);
-    color: #4ade80;
-  }
-  .chip-plus:active {
-    background-color: var(--green);
-    color: var(--white);
-  }
-  .chip-minus {
-    background-color: rgba(255, 115, 115, 0.16);
-    border-color: rgba(255, 115, 115, 0.45);
-    color: #fca5a5;
-  }
-  .chip-minus:active {
-    background-color: var(--red-btn);
-    color: var(--white);
-  }
-  .chip-clear {
-    background-color: rgba(148, 163, 184, 0.15);
-    border-color: rgba(148, 163, 184, 0.35);
-    color: var(--muted);
-    flex: 0 0 auto;
-    padding: 3px 12px;
-  }
-  .chip-edit {
-    background-color: rgba(255, 209, 89, 0.16);
-    border-color: rgba(255, 209, 89, 0.45);
-    color: var(--gold);
-    flex: 0 0 auto;
-    padding: 3px 10px;
-  }
+  .chip-plus { background-color: rgba(38, 173, 115, 0.18); border-color: rgba(38, 173, 115, 0.5); color: #4ade80; }
+  .chip-minus { background-color: rgba(255, 115, 115, 0.16); border-color: rgba(255, 115, 115, 0.45); color: #fca5a5; }
+  .chip-clear { background-color: rgba(148, 163, 184, 0.15); border-color: rgba(148, 163, 184, 0.35); color: var(--muted); flex: 0 0 auto; padding: 3px 12px; }
+  .chip-edit { background-color: rgba(255, 209, 89, 0.16); border-color: rgba(255, 209, 89, 0.45); color: var(--gold); flex: 0 0 auto; padding: 3px 10px; }
 
-  /* دکمه‌ها */
-  .btn {
-    border: none;
-    outline: none;
-    border-radius: 10px;
-    color: var(--white);
-    font-size: 13px;
-    font-weight: bold;
-    height: 36px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-  }
+  .btn { border: none; outline: none; border-radius: 10px; color: var(--white); font-size: 13px; font-weight: bold; height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; }
   .btn-green { background-color: var(--green); }
   .btn-accent { background-color: var(--accent); }
   .btn-purple { background-color: var(--purple); }
@@ -535,380 +333,192 @@
   .btn-red { background-color: var(--red-btn); }
   .btn-gold { background-color: #d99b26; }
 
-  /* بخش جستجو و ناوبری روزانه */
-  .search-card {
-    padding: 7px 10px;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-  .search-row {
-    display: flex;
-    gap: 5px;
-    align-items: center;
-  }
+  .search-card { padding: 7px 10px; gap: 6px; flex-shrink: 0; }
+  .search-row { display: flex; gap: 5px; align-items: center; }
   .search-row input { flex: 1; height: 34px; font-size: 12px; }
   .search-row .btn { padding: 0 10px; height: 34px; font-size: 12px; flex-shrink: 0; }
 
-  .day-nav-bar {
-    display: flex;
-    gap: 5px;
+  .day-nav-bar { display: flex; gap: 5px; align-items: center; }
+  .nav-btn { background-color: var(--input-bg); border: 1px solid rgba(255,255,255,0.08); color: var(--white); border-radius: 7px; height: 30px; padding: 0 8px; font-size: 11px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .nav-btn.today-active { background-color: rgba(38, 173, 115, 0.2); border-color: var(--green); color: #4ade80; }
+
+  /* نمودار دایره‌ای دسته‌بندی */
+  .chart-card {
+    padding: 7px 10px;
+    flex-shrink: 0;
+    flex-direction: row;
     align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
-  .nav-btn {
-    background-color: var(--input-bg);
-    border: 1px solid rgba(255,255,255,0.08);
-    color: var(--white);
-    border-radius: 7px;
-    height: 30px;
-    padding: 0 8px;
-    font-size: 11px;
-    font-weight: bold;
-    cursor: pointer;
+  .donut-wrap {
+    width: 68px;
+    height: 68px;
+    position: relative;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .nav-btn:active { background-color: var(--accent); }
-  .nav-btn.today-active {
-    background-color: rgba(38, 173, 115, 0.2);
-    border-color: var(--green);
-    color: #4ade80;
-  }
-
-  /* کارت جدول */
-  .table-card {
-    flex: 1;
-    min-height: 0;
-    padding: 8px 10px;
-    gap: 5px;
-  }
-  .table-head {
-    display: flex;
-    height: 24px;
-    align-items: center;
-    flex-shrink: 0;
-  }
-  .th {
-    color: var(--gold);
-    font-size: 11px;
+  .donut-center {
+    position: absolute;
+    font-size: 10px;
     font-weight: bold;
+    color: var(--gold);
     text-align: center;
+    line-height: 1.15;
   }
-
-  .scroll-area {
+  .chart-legend {
     flex: 1;
-    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 4px;
+    min-width: 0;
   }
-
-  .t-row {
+  .legend-row {
     display: flex;
     align-items: center;
-    min-height: 40px;
-    border-radius: 8px;
-    cursor: pointer;
-    flex-shrink: 0;
-    padding: 2px 0;
-    transition: background-color 0.15s ease, transform 0.12s ease;
+    justify-content: space-between;
+    font-size: 11px;
+    gap: 6px;
   }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-left: 5px; flex-shrink: 0; }
+  .legend-label { display: flex; align-items: center; color: var(--muted); white-space: nowrap; }
+  .legend-val { font-weight: bold; direction: ltr; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+  .table-card { flex: 1; min-height: 0; padding: 8px 10px; gap: 5px; }
+  .table-head { display: flex; height: 24px; align-items: center; flex-shrink: 0; }
+  .th { color: var(--gold); font-size: 11px; font-weight: bold; text-align: center; }
+
+  .scroll-area { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+  .t-row { display: flex; align-items: center; min-height: 40px; border-radius: 8px; cursor: pointer; flex-shrink: 0; padding: 2px 0; transition: background-color 0.15s ease, transform 0.12s ease; }
   .t-row:active { transform: scale(0.985); }
   .row-a { background-color: var(--row-a); }
   .row-b { background-color: var(--row-b); }
   .row-selected { background-color: var(--selected) !important; }
 
-  .td {
-    text-align: center;
-    font-size: 12px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    padding: 0 3px;
-  }
-  .td-num {
-    direction: ltr;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-  .td-time-sub {
-    font-size: 9.5px;
-    color: #7c8aa3;
-    line-height: 1.2;
-    margin-top: 1px;
-  }
+  .td { text-align: center; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 3px; }
+  .td-num { direction: ltr; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .td-time-sub { font-size: 9.5px; color: #7c8aa3; line-height: 1.2; margin-top: 1px; }
 
-  .badge-type {
-    display: inline-block;
-    padding: 2px 5px;
-    border-radius: 6px;
-    font-size: 10px;
-    font-weight: bold;
-  }
+  .badge-type { display: inline-block; padding: 2px 6px; border-radius: 6px; font-size: 10.5px; font-weight: bold; }
   .badge-snapp { background: rgba(38, 173, 115, 0.2); color: #4ade80; }
   .badge-site { background: rgba(64, 133, 245, 0.2); color: #60a5fa; }
   .badge-shop { background: rgba(255, 209, 89, 0.2); color: #fcd34d; }
 
-  .detail-btn {
-    background-color: var(--input-bg);
-    border: 1px solid rgba(255, 209, 89, 0.4);
-    color: var(--gold);
-    border-radius: 6px;
-    padding: 3px 6px;
-    font-size: 10px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-  .row-del-btn {
-    background-color: rgba(204, 71, 82, 0.2);
-    border: 1px solid rgba(255, 115, 115, 0.4);
-    color: var(--red);
-    border-radius: 6px;
-    padding: 3px 7px;
-    font-size: 11px;
-    cursor: pointer;
-  }
+  .detail-btn { background-color: var(--input-bg); border: 1px solid rgba(255, 209, 89, 0.4); color: var(--gold); border-radius: 6px; padding: 3px 6px; font-size: 10px; font-weight: bold; cursor: pointer; }
+  .row-del-btn { background-color: rgba(204, 71, 82, 0.2); border: 1px solid rgba(255, 115, 115, 0.4); color: var(--red); border-radius: 6px; padding: 3px 7px; font-size: 11px; cursor: pointer; }
+  .empty-msg { color: var(--muted); text-align: center; height: 44px; line-height: 44px; font-size: 13px; }
 
-  .empty-msg {
-    color: var(--muted);
-    text-align: center;
-    height: 44px;
-    line-height: 44px;
-    font-size: 13px;
-  }
-
-  .bottom-actions {
+  /* فیلد خوشگل شناور و جمع‌شونده در پایین */
+  .floating-dock {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(env(safe-area-inset-bottom, 10px) + 6px);
+    z-index: 400;
+    background: rgba(22, 30, 46, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    border-radius: 16px;
+    padding: 7px 9px;
     display: flex;
-    gap: 5px;
-    height: 36px;
-    flex-shrink: 0;
+    flex-direction: column;
+    gap: 7px;
+    transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .bottom-actions .btn {
-    height: 36px;
-    font-size: 12px;
+  .floating-dock.collapsed {
+    width: fit-content;
+    max-width: calc(100% - 20px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    padding: 6px 12px;
+    gap: 0;
   }
-
-  /* کارت جمع کل */
-  .total-card {
-    background-color: var(--input-bg);
-    height: 38px;
-    border-radius: 12px;
+  .dock-top-bar {
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    padding: 0 10px;
+    justify-content: space-between;
+    gap: 8px;
   }
-  .total-label {
-    font-size: 13px;
+  .dock-total-text {
+    font-size: 12.5px;
     font-weight: bold;
-    text-align: center;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    flex: 1;
+    text-align: center;
+  }
+  .dock-toggle-btn {
+    background: var(--input-bg);
+    border: 1px solid rgba(255, 209, 89, 0.35);
+    color: var(--gold);
+    border-radius: 999px;
+    height: 28px;
+    padding: 0 10px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .dock-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .floating-dock.collapsed .dock-actions {
+    display: none;
+  }
+  .dock-actions .btn {
+    height: 34px;
+    font-size: 11px;
+    border-radius: 10px;
+    padding: 0 4px;
   }
 
   /* مودال‌ها */
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.78);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 999;
-    padding: 14px;
-  }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); display: none; align-items: center; justify-content: center; z-index: 999; padding: 14px; }
   #confirmModal { z-index: 1150; }
   #siteConfirmModal { z-index: 1100; }
   #noteRestoreModal { z-index: 1050; }
-  .modal-box {
-    background-color: var(--card);
-    border: 1px solid var(--gray);
-    border-radius: 16px;
-    width: 100%;
-    max-width: 390px;
-    max-height: 88vh;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    overflow-y: auto;
-    animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .modal-title {
-    font-size: 15px;
-    font-weight: bold;
-    color: var(--gold);
-    border-bottom: 1px solid var(--gray);
-    padding-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .modal-text {
-    font-size: 13px;
-    text-align: center;
-    padding: 4px 0;
-    line-height: 1.6;
-  }
-  .dup-details {
-    background-color: var(--row-a);
-    border-radius: 10px;
-    padding: 10px;
-    font-size: 13px;
-    color: var(--white);
-    text-align: right;
-    border-right: 3px solid var(--gold);
-    line-height: 1.8;
-  }
-  .modal-buttons {
-    display: flex;
-    gap: 8px;
-  }
-  .modal-buttons .btn {
-    flex: 1;
-    height: 38px;
-  }
+  .modal-box { background-color: var(--card); border: 1px solid var(--gray); border-radius: 16px; width: 100%; max-width: 390px; max-height: 88vh; padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  .modal-title { font-size: 15px; font-weight: bold; color: var(--gold); border-bottom: 1px solid var(--gray); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .modal-text { font-size: 13px; text-align: center; padding: 4px 0; line-height: 1.6; }
+  .dup-details { background-color: var(--row-a); border-radius: 10px; padding: 10px; font-size: 13px; color: var(--white); text-align: right; border-right: 3px solid var(--gold); line-height: 1.8; }
+  .modal-buttons { display: flex; gap: 8px; }
+  .modal-buttons .btn { flex: 1; height: 38px; }
+  .secret-time-box { display: none; background-color: var(--row-b); border: 1px solid var(--accent); border-radius: 10px; padding: 8px; gap: 6px; align-items: center; }
 
-  /* کادر مخفی ویرایش ساعت */
-  .secret-time-box {
-    display: none;
-    background-color: var(--row-b);
-    border: 1px solid var(--accent);
-    border-radius: 10px;
-    padding: 8px;
-    gap: 6px;
-    align-items: center;
-  }
-
-  .monthly-list, .customer-list {
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    max-height: 30vh;
-  }
-  .month-card, .cust-card {
-    background-color: var(--row-a);
-    border-radius: 10px;
-    padding: 8px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    border-right: 3px solid var(--accent);
-  }
+  .monthly-list, .customer-list { overflow-y: auto; display: flex; flex-direction: column; gap: 7px; max-height: 30vh; }
+  .month-card, .cust-card { background-color: var(--row-a); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; border-right: 3px solid var(--accent); }
   .cust-card { border-right-color: var(--green); }
-  .month-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-  }
+  .month-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
   .month-name { font-size: 13px; font-weight: bold; }
   .month-total { font-size: 14px; font-weight: bold; color: var(--green); }
-  .month-sub {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: var(--muted);
-    border-top: 1px solid rgba(255,255,255,0.06);
-    padding-top: 4px;
-  }
-  .month-del-btn {
-    background-color: rgba(204, 71, 82, 0.2);
-    border: 1px solid rgba(255, 115, 115, 0.45);
-    color: var(--red);
-    border-radius: 6px;
-    padding: 2px 7px;
-    font-size: 10px;
-    font-weight: bold;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
+  .month-sub { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); border-top: 1px solid rgba(255,255,255,0.06); padding-top: 4px; }
+  .month-del-btn { background-color: rgba(204, 71, 82, 0.2); border: 1px solid rgba(255, 115, 115, 0.45); color: var(--red); border-radius: 6px; padding: 2px 7px; font-size: 10px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
 
-  .backup-section {
-    background-color: var(--row-b);
-    border-radius: 10px;
-    padding: 9px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    border: 1px dashed var(--accent);
-  }
-  .backup-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-  }
-  .backup-grid .btn {
-    font-size: 11.5px;
-    height: 36px;
-    padding: 0 6px;
-  }
-  .delete-section {
-    background-color: rgba(204, 71, 82, 0.08);
-    border-radius: 10px;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    border: 1px dashed rgba(255, 115, 115, 0.45);
-  }
-  .backup-title {
-    font-size: 12px;
-    color: var(--gold);
-    font-weight: bold;
-    text-align: center;
-  }
-  .delete-title {
-    font-size: 12px;
-    color: var(--red);
-    font-weight: bold;
-    text-align: center;
-  }
-  .del-control-row {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-  }
-  .del-control-row select {
-    flex: 1;
-    height: 34px;
-    font-size: 11px;
-    padding: 2px 8px 2px 24px;
-  }
-  .del-control-row .btn {
-    width: 82px;
-    height: 34px;
-    font-size: 11px;
-    flex-shrink: 0;
-  }
+  .backup-section { background-color: var(--row-b); border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 7px; border: 1px dashed var(--accent); }
+  .backup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .backup-grid .btn { font-size: 11.5px; height: 36px; padding: 0 6px; }
+  .delete-section { background-color: rgba(204, 71, 82, 0.08); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px; border: 1px dashed rgba(255, 115, 115, 0.45); }
+  .backup-title { font-size: 12px; color: var(--gold); font-weight: bold; text-align: center; }
+  .delete-title { font-size: 12px; color: var(--red); font-weight: bold; text-align: center; }
+  .del-control-row { display: flex; gap: 6px; align-items: center; }
+  .del-control-row select { flex: 1; height: 34px; font-size: 11px; padding: 2px 8px 2px 24px; }
+  .del-control-row .btn { width: 82px; height: 34px; font-size: 11px; flex-shrink: 0; }
 
-  /* حالت ادغام یا جایگزینی در بازیابی */
-  .restore-mode-row {
-    display: flex;
-    gap: 6px;
-    background-color: var(--row-b);
-    padding: 6px;
-    border-radius: 9px;
-    border: 1px solid rgba(255,255,255,0.08);
-  }
-  .mode-pill {
-    flex: 1;
-    padding: 6px;
-    border-radius: 7px;
-    font-size: 11.5px;
-    font-weight: bold;
-    text-align: center;
-    cursor: pointer;
-    border: 1px solid transparent;
-    color: var(--muted);
-  }
-  .mode-pill.active {
-    background-color: rgba(64, 133, 245, 0.22);
-    border-color: var(--accent);
-    color: var(--white);
-  }
+  .restore-mode-row { display: flex; gap: 6px; background-color: var(--row-b); padding: 6px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.08); }
+  .mode-pill { flex: 1; padding: 6px; border-radius: 7px; font-size: 11.5px; font-weight: bold; text-align: center; cursor: pointer; border: 1px solid transparent; color: var(--muted); }
+  .mode-pill.active { background-color: rgba(64, 133, 245, 0.22); border-color: var(--accent); color: var(--white); }
 </style>
 </head>
 <body>
@@ -917,7 +527,7 @@
   <div class="header">
     <button class="more-btn" onclick="openMoreModal()">☰ بیشتر</button>
     <div class="header-titles">
-      <h1>مدیریت سفرهای راننده</h1>
+      <h1>مدیریت سفرها</h1>
       <p id="countLabel">کل سفرهای ثبت‌شده: 0</p>
     </div>
     <div class="app-logo-box">
@@ -925,24 +535,22 @@
     </div>
   </div>
 
-  <!-- کارت ثبت سفر -->
+  <!-- کارت ثبت سفر (بدون نام راننده) -->
   <div class="card" style="flex-shrink: 0;">
     <div class="row-inputs">
-      <input type="text" id="nameInput" placeholder="نام راننده" style="width: 48%;">
-      <select id="sourceSelect" onchange="onSourceChange()" style="width: 52%;">
-        <option value="اسنپ">نوع سفر: اسنپ</option>
-        <option value="سایت">نوع سفر: سایت</option>
-        <option value="مغازه">نوع سفر: مغازه</option>
+      <select id="sourceSelect" onchange="onSourceChange()" style="width: 46%;">
+        <option value="اسنپ">نوع: اسنپ</option>
+        <option value="سایت">نوع: سایت</option>
+        <option value="مغازه">نوع: مغازه</option>
       </select>
+      <input type="text" id="dateInput" class="num-input" inputmode="numeric" placeholder="تاریخ (1405/08/23)" style="width: 54%;">
     </div>
 
-    <!-- فیلد توضیحات مخصوص گزینه مغازه -->
     <div id="shopDescContainer" style="display: none;">
       <input type="text" id="shopDescInput" placeholder="توضیحات مغازه (نام مغازه، کالا، مقصد یا...)">
     </div>
 
-    <!-- فیلد مشتری و آدرس مخصوص گزینه سایت -->
-    <div id="siteCustomerContainer" class="site-customer-box" style="display: none;">
+    <div id="siteCustomerContainer" class="site-customer-box">
       <div class="row-inputs">
         <input type="text" id="siteCustNameInput" placeholder="نام یا شماره مشتری سایت..." oninput="onSiteCustSearch()" onfocus="onSiteCustSearch()" autocomplete="off" style="flex:1; height:34px;">
         <button type="button" class="mini-icon-btn" style="height:34px;" onclick="openCustomersModal()">👥 مشتریان</button>
@@ -951,15 +559,8 @@
       <input type="text" id="siteCustAddrInput" placeholder="آدرس مشتری سایت (برای ذخیره و نمایش)" style="height:34px;">
     </div>
 
-    <div class="row-inputs">
-      <input type="text" id="dateInput" class="num-input" inputmode="numeric" placeholder="تاریخ (1405/08/23)" style="width: 52%;">
-      <input type="text" id="invoiceInput" class="num-input" inputmode="numeric" pattern="[0-9]*" placeholder="شماره فاکتور" style="width: 48%;">
-    </div>
-
-    <!-- دکمه‌های مبلغ سریع (قابل ویرایش) -->
     <div class="quick-chips" id="quickChipsRow"></div>
 
-    <!-- دکمه‌های افزایش و کاهش + پاک + ویرایش قیمت‌های آماده -->
     <div class="quick-chips">
       <button type="button" class="chip chip-plus" id="stepPlusBtn" onclick="adjustCost(quickPrices.step)">+ ۱۰,۰۰۰</button>
       <button type="button" class="chip chip-minus" id="stepMinusBtn" onclick="adjustCost(-quickPrices.step)">− ۱۰,۰۰۰</button>
@@ -968,19 +569,20 @@
     </div>
 
     <div class="row-inputs">
-      <input type="text" id="costInput" class="num-input" inputmode="numeric" placeholder="هزینه ارسال / کرایه" style="width: 62%;">
-      <button class="btn btn-green" onclick="addTrip()" style="width: 38%;">+ ثبت فیش</button>
+      <input type="text" id="invoiceInput" class="num-input" inputmode="numeric" pattern="[0-9]*" placeholder="شماره فاکتور" style="width: 34%;">
+      <input type="text" id="costInput" class="num-input" inputmode="numeric" placeholder="هزینه ارسال" style="width: 36%;">
+      <button class="btn btn-green" onclick="addTrip()" style="width: 30%;">+ ثبت</button>
     </div>
   </div>
 
-  <!-- کارت ناوبری روزها، فیلتر و جستجو -->
+  <!-- ناوبری روزها و فیلتر -->
   <div class="card search-card">
     <div class="day-nav-bar">
-      <button type="button" class="nav-btn" onclick="shiftViewDate(-1)">◀ روز قبل</button>
+      <button type="button" class="nav-btn" onclick="shiftViewDate(-1)">◀ قبل</button>
       <button type="button" class="nav-btn today-active" id="todayBtn" onclick="goToToday()">امروز</button>
-      <button type="button" class="nav-btn" onclick="shiftViewDate(1)">روز بعد ▶</button>
+      <button type="button" class="nav-btn" onclick="shiftViewDate(1)">بعد ▶</button>
       <select id="filterSelect" onchange="setFilter(this.value)" style="height: 30px; font-size: 11px; flex: 1; padding: 2px 8px 2px 24px;">
-        <option value="همه">فیلتر: همه نوع</option>
+        <option value="همه">فیلتر: همه</option>
         <option value="اسنپ">فقط اسنپ</option>
         <option value="سایت">فقط سایت</option>
         <option value="مغازه">فقط مغازه</option>
@@ -990,44 +592,68 @@
     <div class="search-row">
       <input type="text" id="searchInput" placeholder="جستجوی تاریخ، فاکتور، مشتری یا آدرس...">
       <button class="btn btn-accent" onclick="smartSearch()">بیاب</button>
-      <button class="btn btn-gray" onclick="showAll()">همه روزها</button>
+      <button class="btn btn-gray" onclick="showAll()">همه</button>
     </div>
   </div>
 
-  <!-- کارت جدول -->
+  <!-- نمودار دایره‌ای دسته‌بندی -->
+  <div class="card chart-card">
+    <div class="donut-wrap">
+      <svg id="categoryDonut" width="68" height="68" viewBox="0 0 68 68" style="transform: rotate(-90deg);">
+        <circle cx="34" cy="34" r="24" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="9"></circle>
+        <circle id="donutSnapp" cx="34" cy="34" r="24" fill="none" stroke="#26ad73" stroke-width="9" stroke-dasharray="0 151" stroke-linecap="butt"></circle>
+        <circle id="donutSite" cx="34" cy="34" r="24" fill="none" stroke="#4085f5" stroke-width="9" stroke-dasharray="0 151" stroke-linecap="butt"></circle>
+        <circle id="donutShop" cx="34" cy="34" r="24" fill="none" stroke="#ffd159" stroke-width="9" stroke-dasharray="0 151" stroke-linecap="butt"></circle>
+      </svg>
+      <div class="donut-center" id="donutCenterText">0%</div>
+    </div>
+    <div class="chart-legend">
+      <div class="legend-row">
+        <span class="legend-label"><i class="legend-dot" style="background:#26ad73;"></i>اسنپ</span>
+        <span class="legend-val" id="legendSnapp" style="color:#4ade80;">0</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-label"><i class="legend-dot" style="background:#4085f5;"></i>سایت</span>
+        <span class="legend-val" id="legendSite" style="color:#60a5fa;">0</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-label"><i class="legend-dot" style="background:#ffd159;"></i>مغازه</span>
+        <span class="legend-val" id="legendShop" style="color:#fcd34d;">0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- جدول -->
   <div class="card table-card">
     <div class="table-head" id="tableHead"></div>
     <div class="scroll-area" id="rowsContainer"></div>
-    <div class="bottom-actions">
-      <button class="btn btn-accent" style="width: 32%;" onclick="showDaily()">📅 جمع روزها</button>
-      <button class="btn btn-purple" style="width: 34%;" onclick="exportToNotes()">📋 خروجی نوت</button>
-      <button class="btn btn-red" id="deleteBtn" style="width: 34%;" onclick="askDelete()">حذف انتخابی</button>
+  </div>
+
+  <!-- فیلد خوشگل شناور و جمع‌شونده در پایین -->
+  <div class="floating-dock" id="floatingDock">
+    <div class="dock-top-bar">
+      <span class="dock-total-text" id="totalLabel">سفرهای امروز</span>
+      <button type="button" class="dock-toggle-btn" id="dockToggleBtn" onclick="toggleDock()">▾ جمع‌کردن</button>
+    </div>
+    <div class="dock-actions">
+      <button class="btn btn-accent" onclick="showDaily()">📅 روزها</button>
+      <button class="btn btn-purple" onclick="exportToNotes()">📋 نوت</button>
+      <button class="btn btn-red" id="deleteBtn" onclick="askDelete()">حذف</button>
+      <button class="btn btn-gold" onclick="openMoreModal()">⚙️ بیشتر</button>
     </div>
   </div>
 
-  <!-- کارت جمع هزینه -->
-  <div class="total-card">
-    <span class="total-label" id="totalLabel">سفرهای امروز</span>
-  </div>
-
-  <!-- پنجره جزئیات و ویرایش فیش -->
+  <!-- مودال جزئیات و ویرایش -->
   <div class="modal-overlay" id="detailsModal">
     <div class="modal-box">
-      <div class="modal-title">
-        <span>📄 جزئیات کامل فیش</span>
-      </div>
+      <div class="modal-title"><span>📄 جزئیات کامل فیش</span></div>
       <div id="detailsViewBox" class="dup-details"></div>
-
-      <!-- کادر مخفی ویرایش ساعت -->
       <div id="secretTimeEditor" class="secret-time-box">
         <input type="time" id="secretTimeInput" style="flex: 1; height: 34px;">
         <button type="button" class="btn btn-green" style="height: 34px; padding: 0 12px; font-size: 12px;" onclick="saveSecretTime()">ثبت</button>
         <button type="button" class="btn btn-gray" style="height: 34px; padding: 0 10px; font-size: 12px;" onclick="closeSecretTimeEdit()">لغو</button>
       </div>
-
-      <!-- بخش ویرایش -->
       <div id="detailsEditBox" style="display: none; flex-direction: column; gap: 7px;">
-        <input type="text" id="editName" placeholder="نام راننده">
         <div class="row-inputs">
           <select id="editSource" onchange="onEditSourceChange()" style="width: 50%;">
             <option value="اسنپ">اسنپ</option>
@@ -1042,27 +668,21 @@
           <input type="text" id="editCost" class="num-input" inputmode="numeric" placeholder="هزینه" style="width: 50%;">
         </div>
       </div>
-
       <div class="modal-buttons" id="detailsFooterBtns">
-        <button class="btn btn-accent" onclick="enableEditTrip()">✏️ ویرایش فیش</button>
+        <button class="btn btn-accent" onclick="enableEditTrip()">✏️ ویرایش</button>
         <button class="btn btn-gray" onclick="closeDetailsModal()">بستن</button>
       </div>
       <div class="modal-buttons" id="editFooterBtns" style="display: none;">
-        <button class="btn btn-green" onclick="saveEditedTrip()">ذخیره تغییرات</button>
+        <button class="btn btn-green" onclick="saveEditedTrip()">ذخیره</button>
         <button class="btn btn-gray" onclick="cancelEditTrip()">انصراف</button>
       </div>
     </div>
   </div>
 
-  <!-- پنجره ویرایش قیمت‌های آماده -->
+  <!-- مودال قیمت‌های آماده -->
   <div class="modal-overlay" id="quickPricesModal">
     <div class="modal-box">
-      <div class="modal-title">
-        <span>✏️ ویرایش قیمت‌های آماده (تومان)</span>
-      </div>
-      <div style="font-size: 12px; color: var(--muted); line-height: 1.5;">
-        مبلغ هر ۴ دکمه سریع و گام افزایش/کاهش را به دلخواه تغییر دهید:
-      </div>
+      <div class="modal-title"><span>✏️ ویرایش قیمت‌های آماده</span></div>
       <div class="row-inputs">
         <input type="text" id="qp1" class="num-input" inputmode="numeric" placeholder="دکمه ۱">
         <input type="text" id="qp2" class="num-input" inputmode="numeric" placeholder="دکمه ۲">
@@ -1073,21 +693,19 @@
       </div>
       <div>
         <div style="font-size: 11px; color: var(--gold); margin-bottom: 4px;">گام دکمه‌های + و − :</div>
-        <input type="text" id="qpStep" class="num-input" inputmode="numeric" placeholder="مثلاً 10,000">
+        <input type="text" id="qpStep" class="num-input" inputmode="numeric" placeholder="10,000">
       </div>
       <div class="modal-buttons">
-        <button class="btn btn-green" onclick="saveQuickPrices()">ذخیره قیمت‌ها</button>
+        <button class="btn btn-green" onclick="saveQuickPrices()">ذخیره</button>
         <button class="btn btn-gray" onclick="closeQuickPricesModal()">انصراف</button>
       </div>
     </div>
   </div>
 
-  <!-- پنجره مدیریت مشتریان سایت -->
+  <!-- مودال مشتریان سایت -->
   <div class="modal-overlay" id="customersModal">
     <div class="modal-box">
-      <div class="modal-title">
-        <span>👥 مشتریان و آدرس‌های سایت</span>
-      </div>
+      <div class="modal-title"><span>👥 مشتریان و آدرس‌های سایت</span></div>
       <div class="backup-section" style="border-color: var(--green);">
         <input type="text" id="newCustName" placeholder="نام مشتری *">
         <div class="row-inputs">
@@ -1097,14 +715,12 @@
         <input type="text" id="newCustAddr" placeholder="آدرس کامل مشتری *">
         <button type="button" class="btn btn-green" onclick="saveSiteCustomerFromModal()">+ ذخیره مشتری</button>
       </div>
-
       <div class="customer-list" id="customersListContainer"></div>
-
       <button class="btn btn-gray" onclick="closeCustomersModal()">بستن</button>
     </div>
   </div>
 
-  <!-- پنجره پیشنهاد خودکار ثبت سفر / ذخیره مشتری سایت -->
+  <!-- مودال تایید مشتری سایت -->
   <div class="modal-overlay" id="siteConfirmModal">
     <div class="modal-box">
       <div class="modal-title">🌐 مشتری سفارش سایت</div>
@@ -1114,11 +730,11 @@
     </div>
   </div>
 
-  <!-- پنجره تایید حذف -->
+  <!-- مودال تایید حذف -->
   <div class="modal-overlay" id="confirmModal">
     <div class="modal-box">
       <div class="modal-title">تأیید حذف</div>
-      <div class="modal-text" id="confirmText">آیا سفرهای انتخاب‌شده حذف شوند؟</div>
+      <div class="modal-text" id="confirmText">آیا موارد انتخاب‌شده حذف شوند؟</div>
       <div class="modal-buttons">
         <button class="btn btn-gray" onclick="closeModal()">انصراف</button>
         <button class="btn btn-red" onclick="executePendingDelete()">حذف</button>
@@ -1126,11 +742,11 @@
     </div>
   </div>
 
-  <!-- پنجره هشدار شماره فاکتور تکراری در همان روز -->
+  <!-- مودال تکراری -->
   <div class="modal-overlay" id="duplicateModal">
     <div class="modal-box">
       <div class="modal-title">⚠️ فیش تکراری در همین تاریخ!</div>
-      <div class="modal-text">این شماره فاکتور قبلاً در <b>همین روز</b> ثبت شده است. آیا مطمئنید می‌خواهید دوباره ثبت شود؟</div>
+      <div class="modal-text">این شماره فاکتور قبلاً در <b>همین روز</b> ثبت شده است. دوباره ثبت شود؟</div>
       <div class="dup-details" id="duplicateInfo"></div>
       <div class="modal-buttons">
         <button class="btn btn-gray" onclick="closeDuplicateModal()">انصراف</button>
@@ -1139,60 +755,44 @@
     </div>
   </div>
 
-  <!-- پنجره بازیابی از نوت / متن -->
+  <!-- مودال بازیابی از نوت -->
   <div class="modal-overlay" id="noteRestoreModal">
     <div class="modal-box">
-      <div class="modal-title">
-        <span>📝 بازیابی از نوت (Notes)</span>
-      </div>
-      <div style="font-size: 12px; color: var(--muted); line-height: 1.6; text-align: right;">
-        متن پشتیبان را از برنامه Notes کپی کرده و در کادر زیر <b>Paste</b> کنید:
-      </div>
-
+      <div class="modal-title"><span>📝 بازیابی از نوت</span></div>
       <div class="restore-mode-row">
-        <div class="mode-pill active" id="modeMergeBtn" onclick="setRestoreMode('merge')">➕ افزودن به فعلی‌ها</div>
-        <div class="mode-pill" id="modeReplaceBtn" onclick="setRestoreMode('replace')">♻️ جایگزینی کامل</div>
+        <div class="mode-pill active" id="modeMergeBtn" onclick="setRestoreMode('merge')">➕ افزودن</div>
+        <div class="mode-pill" id="modeReplaceBtn" onclick="setRestoreMode('replace')">♻️ جایگزینی</div>
       </div>
-
-      <textarea id="notePasteTextarea" rows="6" placeholder="اینجا بزنید و Paste را انتخاب کنید..."></textarea>
-
+      <textarea id="notePasteTextarea" rows="6" placeholder="متن پشتیبان را Paste کنید..."></textarea>
       <div class="modal-buttons">
-        <button class="btn btn-purple" style="flex: 0.9;" onclick="pasteFromClipboardToBox()">📋 چسباندن</button>
-        <button class="btn btn-green" style="flex: 1.1;" onclick="processNoteRestore()">✅ بازیابی اطلاعات</button>
+        <button class="btn btn-purple" onclick="pasteFromClipboardToBox()">📋 چسباندن</button>
+        <button class="btn btn-green" onclick="processNoteRestore()">✅ بازیابی</button>
       </div>
-      <button class="btn btn-gray" style="height: 36px;" onclick="closeNoteRestoreModal()">انصراف و بستن</button>
+      <button class="btn btn-gray" onclick="closeNoteRestoreModal()">بستن</button>
     </div>
   </div>
 
-  <!-- پنجره بیشتر -->
+  <!-- مودال بیشتر -->
   <div class="modal-overlay" id="moreModal">
     <div class="modal-box">
-      <div class="modal-title">
-        <span>📊 گزارش ماهانه و تنظیمات</span>
-      </div>
+      <div class="modal-title"><span>📊 گزارش ماهانه و تنظیمات</span></div>
       <div class="monthly-list" id="monthlyContainer"></div>
-
-      <!-- میانبر مدیریت مشتریان سایت و قیمت‌ها -->
       <div class="backup-grid">
         <button type="button" class="btn btn-accent" onclick="closeMoreModal(); openCustomersModal();">👥 مشتریان سایت</button>
         <button type="button" class="btn btn-gold" onclick="closeMoreModal(); openQuickPricesModal();">✏️ قیمت‌های آماده</button>
       </div>
-
-      <!-- بخش پشتیبان‌گیری و بازیابی -->
       <div class="backup-section">
-        <div class="backup-title">💾 پشتیبان‌گیری و بازیابی (فایل‌ها و نوت)</div>
+        <div class="backup-title">💾 پشتیبان‌گیری و بازیابی</div>
         <div class="backup-grid">
           <button type="button" class="btn btn-green" onclick="saveBackupToFiles()">📁 ذخیره در فایل‌ها</button>
-          <button type="button" class="btn btn-accent" onclick="document.getElementById('restoreFileInput').click()">📂 بازیابی از فایل‌ها</button>
+          <button type="button" class="btn btn-accent" onclick="document.getElementById('restoreFileInput').click()">📂 بازیابی از فایل</button>
           <button type="button" class="btn btn-purple" onclick="backupToNotes()">📝 پشتیبان در نوت</button>
           <button type="button" class="btn btn-gold" onclick="openNoteRestoreModal()">📥 بازیابی از نوت</button>
         </div>
         <input type="file" id="restoreFileInput" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="restoreBackupFromFile(event)">
       </div>
-
-      <!-- بخش حذف گروهی -->
       <div class="delete-section">
-        <div class="delete-title">🗑 حذف کامل یک روز یا یک ماه</div>
+        <div class="delete-title">🗑 حذف کامل یک روز یا ماه</div>
         <div class="del-control-row">
           <select id="deleteMonthSelect"></select>
           <button type="button" class="btn btn-red" onclick="askDeleteMonthFromSelect()">حذف ماه</button>
@@ -1202,24 +802,18 @@
           <button type="button" class="btn btn-red" onclick="askDeleteDayFromSelect()">حذف روز</button>
         </div>
       </div>
-
       <div class="modal-buttons">
-        <button class="btn btn-purple" onclick="exportMonthlyToNotes()">خروجی آمار ماهانه</button>
+        <button class="btn btn-purple" onclick="exportMonthlyToNotes()">خروجی ماهانه</button>
         <button class="btn btn-gray" onclick="closeMoreModal()">بستن</button>
       </div>
     </div>
   </div>
 
 <script>
-  if (window.APP_ICON_DATA) {
-    document.getElementById('appHeaderLogo').src = window.APP_ICON_DATA;
-  }
+  if (window.APP_ICON_DATA) document.getElementById('appHeaderLogo').src = window.APP_ICON_DATA;
 
-  // ==========================================
-  // انیمیشن موج لمسی (Ripple) برای تمام دکمه‌ها
-  // ==========================================
   document.addEventListener('pointerdown', function(e) {
-    const target = e.target.closest('.btn, .chip, .nav-btn, .more-btn, .detail-btn, .row-del-btn, .month-del-btn, .mode-pill, .mini-icon-btn');
+    const target = e.target.closest('.btn, .chip, .nav-btn, .more-btn, .detail-btn, .row-del-btn, .month-del-btn, .mode-pill, .mini-icon-btn, .dock-toggle-btn');
     if (!target) return;
     const rect = target.getBoundingClientRect();
     const size = Math.max(rect.width, rect.height);
@@ -1233,23 +827,14 @@
   });
 
   const THOUSAND_SEP = ",";
-  const DIGITS_MAP = {
-    '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9',
-    '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'
-  };
-
-  const PERSIAN_MONTHS = {
-    "01": "فروردین", "02": "اردیبهشت", "03": "خرداد",
-    "04": "تیر", "05": "مرداد", "06": "شهریور",
-    "07": "مهر", "08": "آبان", "09": "آذر",
-    "10": "دی", "11": "بهمن", "12": "اسفند"
-  };
+  const DIGITS_MAP = { '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9' };
+  const PERSIAN_MONTHS = { "01":"فروردین","02":"اردیبهشت","03":"خرداد","04":"تیر","05":"مرداد","06":"شهریور","07":"مهر","08":"آبان","09":"آذر","10":"دی","11":"بهمن","12":"اسفند" };
 
   let currentFilter = "همه";
   let pendingTrip = null;
   let pendingDeleteAction = null;
   let trips = [];
-  let siteCustomers = []; // { id, name, phone, address, defaultCost }
+  let siteCustomers = [];
   let quickPrices = { presets: [50000, 100000, 150000, 200000], step: 10000 };
   let selectedIndices = new Set();
   let viewDate = null;
@@ -1257,6 +842,15 @@
   let activeDetailIndex = null;
   let lastSecretTimeTap = 0;
   let restoreMode = 'merge';
+  let isDockCollapsed = false;
+
+  function toggleDock() {
+    isDockCollapsed = !isDockCollapsed;
+    const dock = document.getElementById('floatingDock');
+    const btn = document.getElementById('dockToggleBtn');
+    dock.classList.toggle('collapsed', isDockCollapsed);
+    btn.textContent = isDockCollapsed ? '▴ منو' : '▾ جمع‌کردن';
+  }
 
   function getCurrentTime() {
     const now = new Date();
@@ -1271,10 +865,7 @@
     days %= 12053;
     jy += 4 * Math.floor(days / 1461);
     days %= 1461;
-    if (days > 365) {
-      jy += Math.floor((days - 1) / 365);
-      days = (days - 1) % 365;
-    }
+    if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
     let jm = (days < 186) ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
     let jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
     return `${jy}/${String(jm).padStart(2, '0')}/${String(jd).padStart(2, '0')}`;
@@ -1290,49 +881,22 @@
     if (parts.length !== 3 || isNaN(parts[0])) return getTodayJalali();
     let [jy, jm, jd] = parts;
     jd += delta;
-    while (jd < 1) {
-      jm -= 1;
-      if (jm < 1) { jm = 12; jy -= 1; }
-      jd += (jm <= 6) ? 31 : (jm <= 11 ? 30 : 29);
-    }
-    while (true) {
-      const maxD = (jm <= 6) ? 31 : (jm <= 11 ? 30 : 29);
-      if (jd <= maxD) break;
-      jd -= maxD;
-      jm += 1;
-      if (jm > 12) { jm = 1; jy += 1; }
-    }
+    while (jd < 1) { jm -= 1; if (jm < 1) { jm = 12; jy -= 1; } jd += (jm <= 6) ? 31 : (jm <= 11 ? 30 : 29); }
+    while (true) { const maxD = (jm <= 6) ? 31 : (jm <= 11 ? 30 : 29); if (jd <= maxD) break; jd -= maxD; jm += 1; if (jm > 12) { jm = 1; jy += 1; } }
     return `${jy}/${String(jm).padStart(2, '0')}/${String(jd).padStart(2, '0')}`;
   }
 
-  function toEnglishDigits(str) {
-    return String(str || '').replace(/[۰-۹٠-٩]/g, d => DIGITS_MAP[d]);
-  }
-
-  function normDate(text) {
-    return toEnglishDigits(text).trim().replace(/-/g, "/");
-  }
-
-  function money(n) {
-    return Number(n || 0).toLocaleString('en-US').replace(/,/g, THOUSAND_SEP);
-  }
-
-  function formatShortPrice(n) {
-    const num = Number(n || 0);
-    if (num >= 1000 && num % 1000 === 0) {
-      return `+${(num / 1000)} هزار`;
-    }
-    return `+${money(num)}`;
-  }
+  function toEnglishDigits(str) { return String(str || '').replace(/[۰-۹٠-٩]/g, d => DIGITS_MAP[d]); }
+  function normDate(text) { return toEnglishDigits(text).trim().replace(/-/g, "/"); }
+  function money(n) { return Number(n || 0).toLocaleString('en-US').replace(/,/g, THOUSAND_SEP); }
+  function formatShortPrice(n) { const num = Number(n || 0); return (num >= 1000 && num % 1000 === 0) ? `+${num / 1000} هزار` : `+${money(num)}`; }
 
   function renderQuickPrices() {
     const row = document.getElementById('quickChipsRow');
     row.innerHTML = '';
     quickPrices.presets.forEach(p => {
       const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'chip';
-      btn.textContent = formatShortPrice(p);
+      btn.type = 'button'; btn.className = 'chip'; btn.textContent = formatShortPrice(p);
       btn.onclick = () => adjustCost(p);
       row.appendChild(btn);
     });
@@ -1348,109 +912,51 @@
     document.getElementById('qpStep').value = money(quickPrices.step || 10000);
     document.getElementById('quickPricesModal').style.display = 'flex';
   }
-
-  function closeQuickPricesModal() {
-    document.getElementById('quickPricesModal').style.display = 'none';
-  }
-
-  function parseMoneyInput(id, fallback) {
-    const raw = toEnglishDigits(document.getElementById(id).value).replace(/[^0-9]/g, '');
-    return raw ? parseInt(raw, 10) : fallback;
-  }
+  function closeQuickPricesModal() { document.getElementById('quickPricesModal').style.display = 'none'; }
+  function parseMoneyInput(id, fallback) { const raw = toEnglishDigits(document.getElementById(id).value).replace(/[^0-9]/g, ''); return raw ? parseInt(raw, 10) : fallback; }
 
   function saveQuickPrices() {
     quickPrices = {
-      presets: [
-        parseMoneyInput('qp1', 50000),
-        parseMoneyInput('qp2', 100000),
-        parseMoneyInput('qp3', 150000),
-        parseMoneyInput('qp4', 200000)
-      ],
+      presets: [parseMoneyInput('qp1',50000), parseMoneyInput('qp2',100000), parseMoneyInput('qp3',150000), parseMoneyInput('qp4',200000)],
       step: parseMoneyInput('qpStep', 10000)
     };
     try { localStorage.setItem('quick_prices_config', JSON.stringify(quickPrices)); } catch (e) {}
-    renderQuickPrices();
-    closeQuickPricesModal();
-    setMessage("قیمت‌های آماده ذخیره شد");
+    renderQuickPrices(); closeQuickPricesModal(); setMessage("قیمت‌های آماده ذخیره شد");
   }
 
   function updateInvoiceKeyboard(selectId, inputId) {
     const val = document.getElementById(selectId).value;
     const invInput = document.getElementById(inputId);
-    if (val === 'اسنپ') {
-      invInput.setAttribute('inputmode', 'numeric');
-      invInput.setAttribute('pattern', '[0-9]*');
-      invInput.value = toEnglishDigits(invInput.value).replace(/[^0-9]/g, '');
-    } else {
-      invInput.setAttribute('inputmode', 'text');
-      invInput.removeAttribute('pattern');
-    }
+    if (val === 'اسنپ') { invInput.setAttribute('inputmode', 'numeric'); invInput.setAttribute('pattern', '[0-9]*'); invInput.value = toEnglishDigits(invInput.value).replace(/[^0-9]/g, ''); }
+    else { invInput.removeAttribute('inputmode'); invInput.removeAttribute('pattern'); }
   }
 
   function onSourceChange() {
     const val = document.getElementById('sourceSelect').value;
-    const descBox = document.getElementById('shopDescContainer');
-    const siteBox = document.getElementById('siteCustomerContainer');
-    if (val === 'مغازه') {
-      descBox.style.display = 'block';
-      siteBox.style.display = 'none';
-    } else if (val === 'سایت') {
-      descBox.style.display = 'none';
-      document.getElementById('shopDescInput').value = '';
-      siteBox.style.display = 'flex';
-    } else {
-      descBox.style.display = 'none';
-      document.getElementById('shopDescInput').value = '';
-      siteBox.style.display = 'none';
-      document.getElementById('siteSuggestions').style.display = 'none';
-    }
+    document.getElementById('shopDescContainer').style.display = val === 'مغازه' ? 'block' : 'none';
+    document.getElementById('siteCustomerContainer').style.display = val === 'سایت' ? 'flex' : 'none';
+    if (val !== 'مغازه') document.getElementById('shopDescInput').value = '';
+    if (val !== 'سایت') document.getElementById('siteSuggestions').style.display = 'none';
     updateInvoiceKeyboard('sourceSelect', 'invoiceInput');
   }
 
-  // ==========================================
-  // مدیریت مشتریان سایت و پیشنهاد خودکار
-  // ==========================================
-  function saveCustomersStorage() {
-    try { localStorage.setItem('site_customers_data', JSON.stringify(siteCustomers)); } catch (e) {}
-  }
+  function saveCustomersStorage() { try { localStorage.setItem('site_customers_data', JSON.stringify(siteCustomers)); } catch (e) {} }
 
   function onSiteCustSearch() {
     const q = toEnglishDigits(document.getElementById('siteCustNameInput').value).trim().toLowerCase();
     const sugBox = document.getElementById('siteSuggestions');
-    if (siteCustomers.length === 0) {
-      sugBox.style.display = 'none';
-      return;
-    }
-
-    const matches = siteCustomers.filter(c => {
-      if (!q) return true;
-      return (c.name || '').toLowerCase().includes(q) ||
-             toEnglishDigits(c.phone || '').includes(q) ||
-             (c.address || '').toLowerCase().includes(q);
-    }).slice(0, 6);
-
-    if (matches.length === 0) {
-      sugBox.style.display = 'none';
-      return;
-    }
-
+    if (!siteCustomers.length) { sugBox.style.display = 'none'; return; }
+    const matches = siteCustomers.filter(c => !q || (c.name||'').toLowerCase().includes(q) || toEnglishDigits(c.phone||'').includes(q) || (c.address||'').toLowerCase().includes(q)).slice(0, 6);
+    if (!matches.length) { sugBox.style.display = 'none'; return; }
     sugBox.innerHTML = '';
     matches.forEach(c => {
       const item = document.createElement('div');
       item.className = 'site-sug-item';
-      item.innerHTML = `
-        <div class="site-sug-name">
-          <span>${c.name} ${c.phone ? `(${c.phone})` : ''}</span>
-          ${c.defaultCost ? `<span class="td-num" style="color:var(--green); font-size:11px;">${money(c.defaultCost)}</span>` : ''}
-        </div>
-        <div class="site-sug-addr">📍 ${c.address}</div>
-      `;
+      item.innerHTML = `<div class="site-sug-name"><span>${c.name} ${c.phone ? `(${c.phone})` : ''}</span>${c.defaultCost ? `<span class="td-num" style="color:var(--green);">${money(c.defaultCost)}</span>` : ''}</div><div class="site-sug-addr">📍 ${c.address}</div>`;
       item.onclick = () => {
         document.getElementById('siteCustNameInput').value = c.name;
         document.getElementById('siteCustAddrInput').value = c.address;
-        if (c.defaultCost && !document.getElementById('costInput').value.trim()) {
-          document.getElementById('costInput').value = money(c.defaultCost);
-        }
+        if (c.defaultCost && !document.getElementById('costInput').value.trim()) document.getElementById('costInput').value = money(c.defaultCost);
         sugBox.style.display = 'none';
       };
       sugBox.appendChild(item);
@@ -1458,51 +964,23 @@
     sugBox.style.display = 'block';
   }
 
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('#siteCustomerContainer')) {
-      const sug = document.getElementById('siteSuggestions');
-      if (sug) sug.style.display = 'none';
-    }
-  });
-
-  function openCustomersModal() {
-    renderCustomersList();
-    document.getElementById('customersModal').style.display = 'flex';
-  }
-
-  function closeCustomersModal() {
-    document.getElementById('customersModal').style.display = 'none';
-  }
+  document.addEventListener('click', e => { if (!e.target.closest('#siteCustomerContainer')) { const sug = document.getElementById('siteSuggestions'); if (sug) sug.style.display = 'none'; } });
+  function openCustomersModal() { renderCustomersList(); document.getElementById('customersModal').style.display = 'flex'; }
+  function closeCustomersModal() { document.getElementById('customersModal').style.display = 'none'; }
 
   function renderCustomersList() {
-    const container = document.getElementById('customersListContainer');
-    container.innerHTML = '';
-    if (siteCustomers.length === 0) {
-      container.innerHTML = '<div class="empty-msg">هنوز مشتری سایتی ذخیره نشده</div>';
-      return;
-    }
+    const container = document.getElementById('customersListContainer'); container.innerHTML = '';
+    if (!siteCustomers.length) { container.innerHTML = '<div class="empty-msg">هنوز مشتری سایتی ذخیره نشده</div>'; return; }
     siteCustomers.forEach((c, idx) => {
-      const card = document.createElement('div');
-      card.className = 'cust-card';
-      card.innerHTML = `
-        <div class="month-top">
-          <span class="month-name">${c.name} ${c.phone ? `<span style="color:var(--muted); font-size:11px;">(${c.phone})</span>` : ''}</span>
-          <div style="display:flex; gap:4px; align-items:center;">
-            ${c.defaultCost ? `<span class="td-num" style="color:var(--green); font-size:11px; font-weight:bold;">${money(c.defaultCost)}</span>` : ''}
-            <button type="button" class="month-del-btn" onclick="deleteSiteCustomer(${idx})">حذف</button>
-          </div>
-        </div>
-        <div style="font-size:11px; color:var(--muted); line-height:1.4;">📍 ${c.address}</div>
-      `;
-      card.onclick = (e) => {
+      const card = document.createElement('div'); card.className = 'cust-card';
+      card.innerHTML = `<div class="month-top"><span class="month-name">${c.name} ${c.phone ? `<span style="color:var(--muted);font-size:11px;">(${c.phone})</span>` : ''}</span><div style="display:flex;gap:4px;align-items:center;">${c.defaultCost ? `<span class="td-num" style="color:var(--green);font-size:11px;">${money(c.defaultCost)}</span>` : ''}<button type="button" class="month-del-btn" onclick="deleteSiteCustomer(${idx})">حذف</button></div></div><div style="font-size:11px;color:var(--muted);">📍 ${c.address}</div>`;
+      card.onclick = e => {
         if (e.target.closest('button')) return;
-        document.getElementById('sourceSelect').value = 'سایت';
-        onSourceChange();
+        document.getElementById('sourceSelect').value = 'سایت'; onSourceChange();
         document.getElementById('siteCustNameInput').value = c.name;
         document.getElementById('siteCustAddrInput').value = c.address;
         if (c.defaultCost) document.getElementById('costInput').value = money(c.defaultCost);
-        closeCustomersModal();
-        setMessage(`مشتری «${c.name}» انتخاب شد`);
+        closeCustomersModal(); setMessage(`مشتری «${c.name}» انتخاب شد`);
       };
       container.appendChild(card);
     });
@@ -1513,48 +991,22 @@
     const phone = toEnglishDigits(document.getElementById('newCustPhone').value.trim());
     const address = document.getElementById('newCustAddr').value.trim();
     const costRaw = toEnglishDigits(document.getElementById('newCustCost').value).replace(/[^0-9]/g, '');
-
-    if (!name || !address) {
-      setMessage("نام و آدرس مشتری سایت الزامی است", true);
-      return;
-    }
-
-    siteCustomers.unshift({
-      id: Date.now(),
-      name,
-      phone,
-      address,
-      defaultCost: costRaw ? parseInt(costRaw, 10) : 0
-    });
+    if (!name || !address) { setMessage("نام و آدرس مشتری الزامی است", true); return; }
+    siteCustomers.unshift({ id: Date.now(), name, phone, address, defaultCost: costRaw ? parseInt(costRaw, 10) : 0 });
     saveCustomersStorage();
-    document.getElementById('newCustName').value = '';
-    document.getElementById('newCustPhone').value = '';
-    document.getElementById('newCustAddr').value = '';
-    document.getElementById('newCustCost').value = '';
-    renderCustomersList();
-    setMessage(`مشتری «${name}» ذخیره شد`);
+    ['newCustName','newCustPhone','newCustAddr','newCustCost'].forEach(id => document.getElementById(id).value = '');
+    renderCustomersList(); setMessage(`مشتری «${name}» ذخیره شد`);
   }
 
-  function deleteSiteCustomer(idx) {
-    siteCustomers.splice(idx, 1);
-    saveCustomersStorage();
-    renderCustomersList();
-  }
+  function deleteSiteCustomer(idx) { siteCustomers.splice(idx, 1); saveCustomersStorage(); renderCustomersList(); }
 
   function showSiteConfirm(textHtml, detailsHtml, buttons) {
     document.getElementById('siteConfirmText').innerHTML = textHtml;
     document.getElementById('siteConfirmDetails').innerHTML = detailsHtml;
-    const btnRow = document.getElementById('siteConfirmButtons');
-    btnRow.innerHTML = '';
+    const btnRow = document.getElementById('siteConfirmButtons'); btnRow.innerHTML = '';
     buttons.forEach(b => {
-      const el = document.createElement('button');
-      el.type = 'button';
-      el.className = `btn ${b.cls}`;
-      el.textContent = b.label;
-      el.onclick = () => {
-        document.getElementById('siteConfirmModal').style.display = 'none';
-        if (b.onClick) b.onClick();
-      };
+      const el = document.createElement('button'); el.type = 'button'; el.className = `btn ${b.cls}`; el.textContent = b.label;
+      el.onclick = () => { document.getElementById('siteConfirmModal').style.display = 'none'; if (b.onClick) b.onClick(); };
       btnRow.appendChild(el);
     });
     document.getElementById('siteConfirmModal').style.display = 'flex';
@@ -1562,70 +1014,27 @@
 
   function adjustCost(delta) {
     const el = document.getElementById('costInput');
-    let raw = toEnglishDigits(el.value).replace(/[^0-9]/g, '');
-    let current = raw ? parseInt(raw, 10) : 0;
-    let next = current + delta;
-    if (next <= 0) {
-      el.value = '';
-    } else {
-      el.value = money(next);
-    }
+    const next = (parseInt(toEnglishDigits(el.value).replace(/[^0-9]/g, ''), 10) || 0) + delta;
+    el.value = next <= 0 ? '' : money(next);
   }
-
-  function clearCost() {
-    document.getElementById('costInput').value = '';
-  }
-
-  function matchFilter(trip) {
-    const src = trip.source || "اسنپ";
-    return currentFilter === "همه" || src === currentFilter;
-  }
-
-  function setFilter(filterVal) {
-    currentFilter = filterVal;
-    refreshCurrentView();
-  }
-
-  function refreshCurrentView() {
-    if (currentMode === 'daily') {
-      showDaily();
-    } else if (viewDate !== null) {
-      showDate(viewDate);
-    } else {
-      renderAllTrips();
-    }
-  }
-
-  function getMonthLabel(ym) {
-    const parts = ym.split('/');
-    if (parts.length === 2 && PERSIAN_MONTHS[parts[1]]) {
-      return `${PERSIAN_MONTHS[parts[1]]} ${parts[0]}`;
-    }
-    return ym;
-  }
-
-  function getBadgeClass(source) {
-    if (source === 'سایت') return 'badge-site';
-    if (source === 'مغازه') return 'badge-shop';
-    return 'badge-snapp';
-  }
+  function clearCost() { document.getElementById('costInput').value = ''; }
+  function matchFilter(trip) { const src = trip.source || "اسنپ"; return currentFilter === "همه" || src === currentFilter; }
+  function setFilter(v) { currentFilter = v; refreshCurrentView(); }
+  function refreshCurrentView() { if (currentMode === 'daily') showDaily(); else if (viewDate !== null) showDate(viewDate); else renderAllTrips(); }
+  function getMonthLabel(ym) { const p = ym.split('/'); return (p.length === 2 && PERSIAN_MONTHS[p[1]]) ? `${PERSIAN_MONTHS[p[1]]} ${p[0]}` : ym; }
+  function getBadgeClass(s) { return s === 'سایت' ? 'badge-site' : (s === 'مغازه' ? 'badge-shop' : 'badge-snapp'); }
 
   function setupDateInput(el) {
     el.addEventListener('input', function() {
-      let raw = toEnglishDigits(this.value);
-      let digits = raw.replace(/[^0-9]/g, '').slice(0, 8);
-      let formatted = digits.slice(0, 4);
-      if (digits.length > 4) formatted += '/' + digits.slice(4, 6);
-      if (digits.length > 6) formatted += '/' + digits.slice(6, 8);
-      this.value = formatted;
+      const d = toEnglishDigits(this.value).replace(/[^0-9]/g, '').slice(0, 8);
+      let f = d.slice(0, 4); if (d.length > 4) f += '/' + d.slice(4, 6); if (d.length > 6) f += '/' + d.slice(6, 8);
+      this.value = f;
     });
   }
-
   function setupMoneyInput(el) {
     el.addEventListener('input', function() {
-      let raw = toEnglishDigits(this.value);
-      let digits = raw.replace(/[^0-9]/g, '').slice(0, 12);
-      this.value = digits === "" ? "" : money(parseInt(digits, 10));
+      const d = toEnglishDigits(this.value).replace(/[^0-9]/g, '').slice(0, 12);
+      this.value = d === "" ? "" : money(parseInt(d, 10));
     });
   }
 
@@ -1637,134 +1046,90 @@
   ['qp1','qp2','qp3','qp4','qpStep'].forEach(id => setupMoneyInput(document.getElementById(id)));
 
   document.getElementById('invoiceInput').addEventListener('input', function() {
-    let val = toEnglishDigits(this.value);
-    if (document.getElementById('sourceSelect').value === 'اسنپ') {
-      val = val.replace(/[^0-9]/g, '');
-    }
-    this.value = val;
-  });
-
-  document.getElementById('editInvoice').addEventListener('input', function() {
-    let val = toEnglishDigits(this.value);
-    if (document.getElementById('editSource').value === 'اسنپ') {
-      val = val.replace(/[^0-9]/g, '');
-    }
-    this.value = val;
-  });
-
-  document.getElementById('nameInput').addEventListener('input', function() {
-    try { localStorage.setItem('saved_driver_name', this.value); } catch (e) {}
+    let v = toEnglishDigits(this.value);
+    if (document.getElementById('sourceSelect').value === 'اسنپ') v = v.replace(/[^0-9]/g, '');
+    this.value = v;
   });
 
   function loadAllData() {
     try {
-      const data = localStorage.getItem('driver_trips_data');
-      if (data) trips = JSON.parse(data);
-
-      const custs = localStorage.getItem('site_customers_data');
-      if (custs) siteCustomers = JSON.parse(custs);
-
-      const qp = localStorage.getItem('quick_prices_config');
-      if (qp) quickPrices = JSON.parse(qp);
-
-      const savedName = localStorage.getItem('saved_driver_name');
-      if (savedName) document.getElementById('nameInput').value = savedName;
+      const d = localStorage.getItem('driver_trips_data'); if (d) trips = JSON.parse(d);
+      const c = localStorage.getItem('site_customers_data'); if (c) siteCustomers = JSON.parse(c);
+      const q = localStorage.getItem('quick_prices_config'); if (q) quickPrices = JSON.parse(q);
     } catch (e) {}
   }
+  function saveTrips() { try { localStorage.setItem('driver_trips_data', JSON.stringify(trips)); return true; } catch (e) { return false; } }
+  function updateCount() { document.getElementById('countLabel').textContent = "کل سفرهای ثبت‌شده: " + trips.length; }
+  function setMessage(text, isError = false) { const lbl = document.getElementById('totalLabel'); lbl.textContent = text; lbl.style.color = isError ? 'var(--red)' : 'var(--white)'; }
+  function setHeader(cols) { const head = document.getElementById('tableHead'); head.innerHTML = ''; cols.forEach(([t, w]) => { const d = document.createElement('div'); d.className = 'th'; d.style.width = (w*100)+'%'; d.textContent = t; head.appendChild(d); }); }
+  function updateDeleteButton() { const n = selectedIndices.size; document.getElementById('deleteBtn').textContent = n === 0 ? "حذف" : `حذف (${n})`; }
 
-  function saveTrips() {
-    try {
-      localStorage.setItem('driver_trips_data', JSON.stringify(trips));
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function updateCount() {
-    document.getElementById('countLabel').textContent = "کل سفرهای ثبت‌شده: " + trips.length;
-  }
-
-  function setMessage(text, isError = false) {
-    const lbl = document.getElementById('totalLabel');
-    lbl.textContent = text;
-    lbl.style.color = isError ? 'var(--red)' : 'var(--white)';
-  }
-
-  function setHeader(cols) {
-    const head = document.getElementById('tableHead');
-    head.innerHTML = '';
-    cols.forEach(([title, weight]) => {
-      const div = document.createElement('div');
-      div.className = 'th';
-      div.style.width = (weight * 100) + '%';
-      div.textContent = title;
-      head.appendChild(div);
+  function updateDonutChart(list) {
+    let snapp = 0, site = 0, shop = 0;
+    list.forEach(t => {
+      const s = t.source || 'اسنپ';
+      if (s === 'سایت') site += Number(t.cost || 0);
+      else if (s === 'مغازه') shop += Number(t.cost || 0);
+      else snapp += Number(t.cost || 0);
     });
+    const total = snapp + site + shop;
+    const C = 2 * Math.PI * 24;
+    const snappLen = total ? (snapp / total) * C : 0;
+    const siteLen = total ? (site / total) * C : 0;
+    const shopLen = total ? (shop / total) * C : 0;
+
+    const elSnapp = document.getElementById('donutSnapp');
+    const elSite = document.getElementById('donutSite');
+    const elShop = document.getElementById('donutShop');
+
+    elSnapp.setAttribute('stroke-dasharray', `${snappLen} ${C}`);
+    elSnapp.setAttribute('stroke-dashoffset', 0);
+
+    elSite.setAttribute('stroke-dasharray', `${siteLen} ${C}`);
+    elSite.setAttribute('stroke-dashoffset', -snappLen);
+
+    elShop.setAttribute('stroke-dasharray', `${shopLen} ${C}`);
+    elShop.setAttribute('stroke-dashoffset', -(snappLen + siteLen));
+
+    const topPct = total ? Math.round((Math.max(snapp, site, shop) / total) * 100) : 0;
+    document.getElementById('donutCenterText').textContent = total ? `${topPct}%\nبیشترین` : '0%';
+    document.getElementById('legendSnapp').textContent = money(snapp);
+    document.getElementById('legendSite').textContent = money(site);
+    document.getElementById('legendShop').textContent = money(shop);
   }
 
-  function updateDeleteButton() {
-    const n = selectedIndices.size;
-    const btn = document.getElementById('deleteBtn');
-    btn.textContent = n === 0 ? "حذف انتخابی" : `حذف (${n})`;
-  }
-
-  const TRIP_COLS = [
-    ["راننده", 0.19],
-    ["نوع", 0.16],
-    ["تاریخ/ساعت", 0.21],
-    ["فاکتور", 0.14],
-    ["هزینه", 0.18],
-    ["جزئیات", 0.12]
-  ];
-  const DAY_COLS = [["تاریخ", 0.32], ["تعداد فیش", 0.22], ["جمع کل روز", 0.34], ["حذف", 0.12]];
+  const TRIP_COLS = [["نوع", 0.21], ["تاریخ/ساعت", 0.24], ["فاکتور", 0.17], ["هزینه", 0.23], ["جزئیات", 0.15]];
+  const DAY_COLS = [["تاریخ", 0.34], ["تعداد", 0.20], ["جمع کل روز", 0.34], ["حذف", 0.12]];
 
   function showTable(items) {
     currentMode = 'trips';
-    const container = document.getElementById('rowsContainer');
-    container.innerHTML = '';
-    selectedIndices.clear();
-    updateDeleteButton();
-    setHeader(TRIP_COLS);
+    const container = document.getElementById('rowsContainer'); container.innerHTML = '';
+    selectedIndices.clear(); updateDeleteButton(); setHeader(TRIP_COLS);
+    updateDonutChart(items.map(x => x.trip));
 
     const today = getTodayJalali();
     document.getElementById('todayBtn').classList.toggle('today-active', viewDate === today);
 
-    if (items.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'empty-msg';
-      empty.textContent = viewDate ? `در تاریخ ${viewDate} فیشی ثبت نشده است` : "موردی برای نمایش وجود ندارد";
-      container.appendChild(empty);
+    if (!items.length) {
+      container.innerHTML = `<div class="empty-msg">${viewDate ? `در تاریخ ${viewDate} فیشی ثبت نشده` : "موردی برای نمایش وجود ندارد"}</div>`;
       return;
     }
 
     items.forEach((item, i) => {
       const src = item.trip.source || 'اسنپ';
       const hasDesc = item.trip.desc && item.trip.desc.trim() !== '';
-      const timeDisplay = item.trip.time ? toEnglishDigits(item.trip.time) : '--:--';
       const row = document.createElement('div');
       row.className = 't-row ' + (i % 2 === 0 ? 'row-a' : 'row-b');
       row.innerHTML = `
-        <div class="td" style="width:19%; color:var(--white);">${item.trip.name}</div>
-        <div class="td" style="width:16%;"><span class="badge-type ${getBadgeClass(src)}">${src}${hasDesc ? ' *' : ''}</span></div>
-        <div class="td td-num" style="width:21%; color:var(--muted); font-size:10.5px; line-height:1.25;">
-          <div>${toEnglishDigits(item.trip.date)}</div>
-          <div class="td-time-sub">${timeDisplay}</div>
-        </div>
-        <div class="td td-num" style="width:14%; color:var(--muted);">${toEnglishDigits(item.trip.invoice || '')}</div>
-        <div class="td td-num" style="width:18%; color:var(--green); font-weight:bold;">${money(item.trip.cost)}</div>
-        <div class="td" style="width:12%;">
-          <button type="button" class="detail-btn" onclick="openDetailsModal(event, ${item.originalIndex})">👁</button>
-        </div>
+        <div class="td" style="width:21%;"><span class="badge-type ${getBadgeClass(src)}">${src}${hasDesc ? ' *' : ''}</span></div>
+        <div class="td td-num" style="width:24%;color:var(--muted);font-size:10.5px;line-height:1.25;"><div>${toEnglishDigits(item.trip.date)}</div><div class="td-time-sub">${toEnglishDigits(item.trip.time || '--:--')}</div></div>
+        <div class="td td-num" style="width:17%;color:var(--muted);">${toEnglishDigits(item.trip.invoice || '')}</div>
+        <div class="td td-num" style="width:23%;color:var(--green);font-weight:bold;">${money(item.trip.cost)}</div>
+        <div class="td" style="width:15%;"><button type="button" class="detail-btn" onclick="openDetailsModal(event, ${item.originalIndex})">👁</button></div>
       `;
       row.onclick = () => {
-        if (selectedIndices.has(item.originalIndex)) {
-          selectedIndices.delete(item.originalIndex);
-          row.classList.remove('row-selected');
-        } else {
-          selectedIndices.add(item.originalIndex);
-          row.classList.add('row-selected');
-        }
+        if (selectedIndices.has(item.originalIndex)) { selectedIndices.delete(item.originalIndex); row.classList.remove('row-selected'); }
+        else { selectedIndices.add(item.originalIndex); row.classList.add('row-selected'); }
         updateDeleteButton();
       };
       container.appendChild(row);
@@ -1773,950 +1138,272 @@
 
   function renderDetailsViewBox(t) {
     const src = t.source || 'اسنپ';
-    const timeText = t.time ? toEnglishDigits(t.time) : '--:--';
-    const descHtml = (t.desc && t.desc.trim() !== '')
-      ? `<br>• توضیحات / آدرس: <b style="color:var(--gold);">${t.desc}</b>`
-      : `<br>• توضیحات: <span style="color:var(--muted);">ثبت نشده</span>`;
-
+    const descHtml = (t.desc && t.desc.trim() !== '') ? `<br>• توضیحات / آدرس: <b style="color:var(--gold);">${t.desc}</b>` : `<br>• توضیحات: <span style="color:var(--muted);">ثبت نشده</span>`;
     const viewBox = document.getElementById('detailsViewBox');
-    viewBox.innerHTML = `
-      • نام راننده: <b>${t.name}</b><br>
-      • نوع سرویس: <b>${src}</b><br>
-      • تاریخ ثبت: <b class="td-num">${normDate(t.date)}</b><br>
-      • ساعت ثبت: <b id="secretTimeTrigger" class="td-num" style="padding: 2px 4px;">${timeText}</b><br>
-      • شماره فاکتور: <b class="td-num">${toEnglishDigits(t.invoice)}</b><br>
-      • مبلغ کرایه: <b class="td-num" style="color:#4ade80;">${money(t.cost)} تومان</b>
-      ${descHtml}
-    `;
-
-    const trigger = document.getElementById('secretTimeTrigger');
-    if (trigger) {
-      trigger.addEventListener('click', function(ev) {
-        ev.stopPropagation();
-        const now = Date.now();
-        if (lastSecretTimeTap > 0 && (now - lastSecretTimeTap) < 400) {
-          lastSecretTimeTap = 0;
-          openSecretTimeEdit();
-        } else {
-          lastSecretTimeTap = now;
-        }
-      });
-    }
+    viewBox.innerHTML = `• نوع سرویس: <b>${src}</b><br>• تاریخ: <b class="td-num">${normDate(t.date)}</b><br>• ساعت: <b id="secretTimeTrigger" class="td-num">${toEnglishDigits(t.time || '--:--')}</b><br>• شماره فاکتور: <b class="td-num">${toEnglishDigits(t.invoice)}</b><br>• مبلغ: <b class="td-num" style="color:#4ade80;">${money(t.cost)} تومان</b>${descHtml}`;
+    const trig = document.getElementById('secretTimeTrigger');
+    if (trig) trig.onclick = ev => { ev.stopPropagation(); const now = Date.now(); if (lastSecretTimeTap && now - lastSecretTimeTap < 400) { lastSecretTimeTap = 0; openSecretTimeEdit(); } else lastSecretTimeTap = now; };
   }
 
-  function openSecretTimeEdit() {
-    if (activeDetailIndex === null) return;
-    const t = trips[activeDetailIndex];
-    const input = document.getElementById('secretTimeInput');
-    input.value = (t && t.time && /^\d{2}:\d{2}$/.test(t.time)) ? t.time : getCurrentTime();
-    document.getElementById('secretTimeEditor').style.display = 'flex';
-    input.focus();
-  }
-
-  function closeSecretTimeEdit() {
-    document.getElementById('secretTimeEditor').style.display = 'none';
-  }
-
-  function saveSecretTime() {
-    if (activeDetailIndex === null) return;
-    const newTime = document.getElementById('secretTimeInput').value.trim();
-    if (!newTime) {
-      closeSecretTimeEdit();
-      return;
-    }
-    trips[activeDetailIndex].time = toEnglishDigits(newTime);
-    saveTrips();
-    closeSecretTimeEdit();
-    renderDetailsViewBox(trips[activeDetailIndex]);
-    refreshCurrentView();
-    setMessage("ساعت ثبت فیش ویرایش شد");
-  }
-
-  function openDetailsModal(e, index) {
-    e.stopPropagation();
-    const t = trips[index];
-    if (!t) return;
-    activeDetailIndex = index;
-    lastSecretTimeTap = 0;
-    renderDetailsViewBox(t);
-    closeSecretTimeEdit();
-    cancelEditTrip();
-    document.getElementById('detailsModal').style.display = 'flex';
-  }
-
-  function closeDetailsModal() {
-    activeDetailIndex = null;
-    lastSecretTimeTap = 0;
-    closeSecretTimeEdit();
-    document.getElementById('detailsModal').style.display = 'none';
-  }
-
-  function onEditSourceChange() {
-    const val = document.getElementById('editSource').value;
-    const descEl = document.getElementById('editDesc');
-    descEl.style.display = (val === 'مغازه' || val === 'سایت') ? 'block' : 'none';
-    updateInvoiceKeyboard('editSource', 'editInvoice');
-  }
-
-  function enableEditTrip() {
-    if (activeDetailIndex === null) return;
-    closeSecretTimeEdit();
-    const t = trips[activeDetailIndex];
-    document.getElementById('editName').value = t.name;
-    document.getElementById('editSource').value = t.source || 'اسنپ';
-    document.getElementById('editInvoice').value = toEnglishDigits(t.invoice);
-    document.getElementById('editDate').value = normDate(t.date);
-    document.getElementById('editCost').value = money(t.cost);
-    document.getElementById('editDesc').value = t.desc || '';
-    onEditSourceChange();
-
-    document.getElementById('detailsViewBox').style.display = 'none';
-    document.getElementById('detailsFooterBtns').style.display = 'none';
-    document.getElementById('detailsEditBox').style.display = 'flex';
-    document.getElementById('editFooterBtns').style.display = 'flex';
-  }
-
-  function cancelEditTrip() {
-    document.getElementById('detailsViewBox').style.display = 'block';
-    document.getElementById('detailsFooterBtns').style.display = 'flex';
-    document.getElementById('detailsEditBox').style.display = 'none';
-    document.getElementById('editFooterBtns').style.display = 'none';
-  }
+  function openSecretTimeEdit() { if (activeDetailIndex === null) return; const t = trips[activeDetailIndex]; const inp = document.getElementById('secretTimeInput'); inp.value = (t && /^\d{2}:\d{2}$/.test(t.time)) ? t.time : getCurrentTime(); document.getElementById('secretTimeEditor').style.display = 'flex'; inp.focus(); }
+  function closeSecretTimeEdit() { document.getElementById('secretTimeEditor').style.display = 'none'; }
+  function saveSecretTime() { if (activeDetailIndex === null) return; const v = document.getElementById('secretTimeInput').value.trim(); if (!v) return closeSecretTimeEdit(); trips[activeDetailIndex].time = toEnglishDigits(v); saveTrips(); closeSecretTimeEdit(); renderDetailsViewBox(trips[activeDetailIndex]); refreshCurrentView(); setMessage("ساعت ویرایش شد"); }
+  function openDetailsModal(e, index) { e.stopPropagation(); const t = trips[index]; if (!t) return; activeDetailIndex = index; lastSecretTimeTap = 0; renderDetailsViewBox(t); closeSecretTimeEdit(); cancelEditTrip(); document.getElementById('detailsModal').style.display = 'flex'; }
+  function closeDetailsModal() { activeDetailIndex = null; closeSecretTimeEdit(); document.getElementById('detailsModal').style.display = 'none'; }
+  function onEditSourceChange() { const v = document.getElementById('editSource').value; document.getElementById('editDesc').style.display = (v === 'مغازه' || v === 'سایت') ? 'block' : 'none'; updateInvoiceKeyboard('editSource', 'editInvoice'); }
+  function enableEditTrip() { if (activeDetailIndex === null) return; closeSecretTimeEdit(); const t = trips[activeDetailIndex]; document.getElementById('editSource').value = t.source || 'اسنپ'; document.getElementById('editInvoice').value = toEnglishDigits(t.invoice); document.getElementById('editDate').value = normDate(t.date); document.getElementById('editCost').value = money(t.cost); document.getElementById('editDesc').value = t.desc || ''; onEditSourceChange(); document.getElementById('detailsViewBox').style.display = 'none'; document.getElementById('detailsFooterBtns').style.display = 'none'; document.getElementById('detailsEditBox').style.display = 'flex'; document.getElementById('editFooterBtns').style.display = 'flex'; }
+  function cancelEditTrip() { document.getElementById('detailsViewBox').style.display = 'block'; document.getElementById('detailsFooterBtns').style.display = 'flex'; document.getElementById('detailsEditBox').style.display = 'none'; document.getElementById('editFooterBtns').style.display = 'none'; }
 
   function saveEditedTrip() {
     if (activeDetailIndex === null) return;
-    const name = document.getElementById('editName').value.trim();
     const source = document.getElementById('editSource').value;
     const invoice = toEnglishDigits(document.getElementById('editInvoice').value.trim());
     const date = normDate(document.getElementById('editDate').value);
     const costRaw = toEnglishDigits(document.getElementById('editCost').value).replace(/,/g, '').trim();
     const desc = (source === 'مغازه' || source === 'سایت') ? document.getElementById('editDesc').value.trim() : '';
-
-    if (!name || !invoice || date.length !== 10 || !costRaw) {
-      setMessage("اطلاعات ویرایش کامل نیست", true);
-      return;
-    }
-
-    const preservedTime = trips[activeDetailIndex].time || '';
-    trips[activeDetailIndex] = {
-      name,
-      source,
-      invoice,
-      date,
-      time: preservedTime,
-      cost: parseInt(costRaw, 10),
-      desc
-    };
-
-    saveTrips();
-    closeDetailsModal();
-    refreshCurrentView();
-    setMessage("تغییرات فیش با موفقیت ذخیره شد");
+    if (!invoice || date.length !== 10 || !costRaw) { setMessage("اطلاعات ویرایش کامل نیست", true); return; }
+    trips[activeDetailIndex] = { source, invoice, date, time: trips[activeDetailIndex].time || '', cost: parseInt(costRaw, 10), desc };
+    saveTrips(); closeDetailsModal(); refreshCurrentView(); setMessage("تغییرات ذخیره شد");
   }
 
   function showDaily() {
     currentMode = 'daily';
     const days = {};
-    trips.forEach(t => {
-      if (!matchFilter(t)) return;
-      const d = normDate(t.date);
-      if (!days[d]) days[d] = [0, 0];
-      days[d][0] += 1;
-      days[d][1] += t.cost;
-    });
-
-    const container = document.getElementById('rowsContainer');
-    container.innerHTML = '';
-    selectedIndices.clear();
-    updateDeleteButton();
-    setHeader(DAY_COLS);
-
-    const filterTitle = currentFilter === "همه" ? "همه روزها" : `روزانه (${currentFilter})`;
-    const sortedDates = Object.keys(days).sort().reverse();
-    if (sortedDates.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'empty-msg';
-      empty.textContent = "موردی برای نمایش وجود ندارد";
-      container.appendChild(empty);
-      setMessage(`موردی برای ${filterTitle} یافت نشد`, true);
-      return;
-    }
-
+    const filtered = trips.filter(matchFilter);
+    updateDonutChart(filtered);
+    filtered.forEach(t => { const d = normDate(t.date); if (!days[d]) days[d] = [0, 0]; days[d][0] += 1; days[d][1] += t.cost; });
+    const container = document.getElementById('rowsContainer'); container.innerHTML = ''; selectedIndices.clear(); updateDeleteButton(); setHeader(DAY_COLS);
+    const sorted = Object.keys(days).sort().reverse();
+    if (!sorted.length) { container.innerHTML = '<div class="empty-msg">موردی وجود ندارد</div>'; return; }
     let grand = 0;
-    sortedDates.forEach((d, i) => {
-      const [count, total] = days[d];
-      grand += total;
-      const row = document.createElement('div');
-      row.className = 't-row ' + (i % 2 === 0 ? 'row-a' : 'row-b');
-      row.innerHTML = `
-        <div class="td td-num" style="width:32%; color:var(--gold); font-weight:bold;">${d}</div>
-        <div class="td td-num" style="width:22%; font-size:13px; color:var(--white);">${count} فیش</div>
-        <div class="td td-num" style="width:34%; font-size:13px; color:var(--green); font-weight:bold;">${money(total)}</div>
-        <div class="td" style="width:12%;">
-          <button type="button" class="row-del-btn" onclick="askDeleteDay(event, '${d}')">🗑</button>
-        </div>
-      `;
-      row.onclick = () => showDate(d);
-      container.appendChild(row);
+    sorted.forEach((d, i) => {
+      const [cnt, tot] = days[d]; grand += tot;
+      const row = document.createElement('div'); row.className = 't-row ' + (i % 2 === 0 ? 'row-a' : 'row-b');
+      row.innerHTML = `<div class="td td-num" style="width:34%;color:var(--gold);font-weight:bold;">${d}</div><div class="td td-num" style="width:20%;">${cnt}</div><div class="td td-num" style="width:34%;color:var(--green);font-weight:bold;">${money(tot)}</div><div class="td" style="width:12%;"><button type="button" class="row-del-btn" onclick="askDeleteDay(event,'${d}')">🗑</button></div>`;
+      row.onclick = () => showDate(d); container.appendChild(row);
     });
-
-    setMessage(`جمع ${filterTitle}: ${money(grand)} (${sortedDates.length} روز)`);
+    setMessage(`جمع روزانه: ${money(grand)} (${sorted.length} روز)`);
   }
 
   function addTrip() {
-    const name = document.getElementById('nameInput').value.trim();
     const source = document.getElementById('sourceSelect').value;
     const custName = document.getElementById('siteCustNameInput').value.trim();
     const custAddr = document.getElementById('siteCustAddrInput').value.trim();
-
-    let desc = '';
-    if (source === 'مغازه') {
-      desc = document.getElementById('shopDescInput').value.trim();
-    } else if (source === 'سایت') {
-      if (custName && custAddr) desc = `مشتری: ${custName} | آدرس: ${custAddr}`;
-      else if (custName) desc = `مشتری: ${custName}`;
-      else if (custAddr) desc = `آدرس: ${custAddr}`;
-    }
-
+    let desc = source === 'مغازه' ? document.getElementById('shopDescInput').value.trim() : (source === 'سایت' ? (custName && custAddr ? `مشتری: ${custName} | آدرس: ${custAddr}` : (custName || custAddr)) : '');
     const date = normDate(document.getElementById('dateInput').value);
     const invoice = toEnglishDigits(document.getElementById('invoiceInput').value.trim());
     const costText = toEnglishDigits(document.getElementById('costInput').value).replace(/,/g, '').trim();
+    if (!date || !invoice || !costText) { setMessage("تاریخ، شماره فاکتور و هزینه را وارد کنید", true); return; }
+    if (date.length !== 10) { setMessage("فرمت تاریخ: 1405/08/23", true); return; }
 
-    if (!name || !date || !invoice || !costText) {
-      setMessage("لطفاً نام، تاریخ، شماره فاکتور و هزینه را وارد کنید", true);
-      return;
-    }
-    if (date.length !== 10) {
-      setMessage("فرمت تاریخ باید مثل 1405/08/23 باشد", true);
-      return;
-    }
-
-    const newTrip = {
-      name: name,
-      source: source,
-      desc: desc,
-      date: date,
-      time: getCurrentTime(),
-      invoice: invoice,
-      cost: parseInt(costText, 10)
-    };
-
-    const existingSameDayTrip = trips.find(
-      t => normDate(t.date) === date && toEnglishDigits(String(t.invoice)).trim() === invoice
-    );
-
-    if (existingSameDayTrip) {
+    const newTrip = { source, desc, date, time: getCurrentTime(), invoice, cost: parseInt(costText, 10) };
+    const dup = trips.find(t => normDate(t.date) === date && toEnglishDigits(String(t.invoice)).trim() === invoice);
+    if (dup) {
       pendingTrip = newTrip;
-      const existTime = existingSameDayTrip.time ? ` | ساعت: ${toEnglishDigits(existingSameDayTrip.time)}` : '';
-      document.getElementById('duplicateInfo').innerHTML = `
-        <b>مشخصات فیش ثبت‌شده در تاریخ ${date}${existTime}:</b><br>
-        • شماره فاکتور: <b class="td-num">${invoice}</b><br>
-        • راننده: ${existingSameDayTrip.name} | نوع: ${existingSameDayTrip.source || 'اسنپ'}<br>
-        • هزینه: <span class="td-num" style="color:#4ade80;">${money(existingSameDayTrip.cost)}</span>
-        ${existingSameDayTrip.desc ? `<br>• توضیحات: ${existingSameDayTrip.desc}` : ''}
-      `;
-      document.getElementById('duplicateModal').style.display = 'flex';
-      return;
+      document.getElementById('duplicateInfo').innerHTML = `• فاکتور: <b>${invoice}</b> | نوع: ${dup.source || 'اسنپ'}<br>• هزینه: <span style="color:#4ade80;">${money(dup.cost)}</span>`;
+      document.getElementById('duplicateModal').style.display = 'flex'; return;
     }
 
-    // پیشنهاد خودکار برای مشتری سایت (ثبت سفر و ذخیره آدرس مشتری)
     if (source === 'سایت' && (custName || custAddr)) {
-      const matchedCust = siteCustomers.find(
-        c => (custName && c.name.trim().toLowerCase() === custName.toLowerCase()) ||
-             (custAddr && c.address.trim() === custAddr)
-      );
-
-      if (!matchedCust && custName && custAddr) {
-        showSiteConfirm(
-          `این مشتری جدید است. آیا این سفر ثبت و مشتری در لیست سایت ذخیره شود؟`,
-          `• مشتری: <b>${custName}</b><br>• آدرس: <b>${custAddr}</b><br>• کرایه: <b class="td-num" style="color:#4ade80;">${money(newTrip.cost)} تومان</b>`,
-          [
-            {
-              label: "ذخیره مشتری و ثبت سفر",
-              cls: "btn-green",
-              onClick: () => {
-                siteCustomers.unshift({
-                  id: Date.now(),
-                  name: custName,
-                  phone: "",
-                  address: custAddr,
-                  defaultCost: newTrip.cost
-                });
-                saveCustomersStorage();
-                finalizeAddTrip(newTrip);
-              }
-            },
-            {
-              label: "فقط ثبت سفر",
-              cls: "btn-accent",
-              onClick: () => finalizeAddTrip(newTrip)
-            },
-            {
-              label: "انصراف",
-              cls: "btn-gray"
-            }
-          ]
-        );
+      const matched = siteCustomers.find(c => (custName && c.name.trim().toLowerCase() === custName.toLowerCase()) || (custAddr && c.address.trim() === custAddr));
+      if (!matched && custName && custAddr) {
+        showSiteConfirm("مشتری جدید است. ذخیره و ثبت سفر شود؟", `• مشتری: <b>${custName}</b><br>• آدرس: <b>${custAddr}</b><br>• کرایه: <b>${money(newTrip.cost)}</b>`, [
+          { label: "ذخیره و ثبت", cls: "btn-green", onClick: () => { siteCustomers.unshift({ id: Date.now(), name: custName, phone: "", address: custAddr, defaultCost: newTrip.cost }); saveCustomersStorage(); finalizeAddTrip(newTrip); } },
+          { label: "فقط ثبت", cls: "btn-accent", onClick: () => finalizeAddTrip(newTrip) },
+          { label: "لغو", cls: "btn-gray" }
+        ]);
         return;
-      } else if (matchedCust) {
-        showSiteConfirm(
-          `مشتری <b>${matchedCust.name}</b> در لیست سایت شناسایی شد. آیا این سفر ثبت شود؟`,
-          `• آدرس: <b>${matchedCust.address}</b><br>• فاکتور: <b class="td-num">${invoice}</b> | کرایه: <b class="td-num" style="color:#4ade80;">${money(newTrip.cost)} تومان</b>`,
-          [
-            {
-              label: "بله، ثبت سفر",
-              cls: "btn-green",
-              onClick: () => finalizeAddTrip(newTrip)
-            },
-            {
-              label: "انصراف",
-              cls: "btn-gray"
-            }
-          ]
-        );
+      } else if (matched) {
+        showSiteConfirm(`مشتری <b>${matched.name}</b> شناسایی شد. سفر ثبت شود؟`, `• آدرس: <b>${matched.address}</b><br>• کرایه: <b>${money(newTrip.cost)}</b>`, [
+          { label: "بله، ثبت", cls: "btn-green", onClick: () => finalizeAddTrip(newTrip) },
+          { label: "لغو", cls: "btn-gray" }
+        ]);
         return;
       }
     }
-
     finalizeAddTrip(newTrip);
   }
 
-  function closeDuplicateModal() {
-    pendingTrip = null;
-    document.getElementById('duplicateModal').style.display = 'none';
-  }
-
-  function confirmDuplicateAdd() {
-    if (!pendingTrip) return;
-    const tripToSave = pendingTrip;
-    closeDuplicateModal();
-    finalizeAddTrip(tripToSave);
-  }
+  function closeDuplicateModal() { pendingTrip = null; document.getElementById('duplicateModal').style.display = 'none'; }
+  function confirmDuplicateAdd() { if (!pendingTrip) return; const t = pendingTrip; closeDuplicateModal(); finalizeAddTrip(t); }
 
   function finalizeAddTrip(tripObj) {
-    try { localStorage.setItem('saved_driver_name', tripObj.name); } catch (e) {}
     trips.push(tripObj);
-
-    if (!saveTrips()) {
-      setMessage("خطا در ذخیره‌سازی اطلاعات", true);
-      return;
-    }
-
+    if (!saveTrips()) { setMessage("خطا در ذخیره‌سازی", true); return; }
     updateCount();
-    document.getElementById('invoiceInput').value = '';
-    document.getElementById('costInput').value = '';
-    document.getElementById('shopDescInput').value = '';
-    document.getElementById('siteCustNameInput').value = '';
-    document.getElementById('siteCustAddrInput').value = '';
+    ['invoiceInput','costInput','shopDescInput','siteCustNameInput','siteCustAddrInput'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('siteSuggestions').style.display = 'none';
-
-    if (currentFilter !== "همه" && currentFilter !== tripObj.source) {
-      currentFilter = "همه";
-      document.getElementById('filterSelect').value = "همه";
-    }
-
+    if (currentFilter !== "همه" && currentFilter !== tripObj.source) { currentFilter = "همه"; document.getElementById('filterSelect').value = "همه"; }
     showDate(tripObj.date);
   }
 
-  function goToToday() {
-    const today = getTodayJalali();
-    document.getElementById('dateInput').value = today;
-    document.getElementById('searchInput').value = '';
-    showDate(today);
-  }
-
-  function shiftViewDate(delta) {
-    const baseDate = viewDate || getTodayJalali();
-    showDate(addDaysJalali(baseDate, delta));
-  }
+  function goToToday() { const t = getTodayJalali(); document.getElementById('dateInput').value = t; document.getElementById('searchInput').value = ''; showDate(t); }
+  function shiftViewDate(delta) { showDate(addDaysJalali(viewDate || getTodayJalali(), delta)); }
 
   function smartSearch() {
     const q = toEnglishDigits(document.getElementById('searchInput').value).trim();
-    if (!q) {
-      goToToday();
-      return;
-    }
-
-    if (/^\d{4}[\/\-]\d{2}[\/\-]\d{2}$/.test(q)) {
-      showDate(normDate(q));
-      return;
-    }
-
+    if (!q) return goToToday();
+    if (/^\d{4}[\/\-]\d{2}[\/\-]\d{2}$/.test(q)) return showDate(normDate(q));
     viewDate = null;
-    const found = [];
-    let total = 0;
-    trips.forEach((t, idx) => {
-      if (!matchFilter(t)) return;
-      const inv = toEnglishDigits(t.invoice || '');
-      const d = normDate(t.date || '');
-      const desc = (t.desc || '');
-      const name = (t.name || '');
-      if (inv === q || inv.includes(q) || d.includes(q) || desc.includes(q) || name.includes(q)) {
-        found.push({ trip: t, originalIndex: idx });
-        total += t.cost;
-      }
-    });
-
+    const found = []; let total = 0;
+    trips.forEach((t, idx) => { if (!matchFilter(t)) return; if (toEnglishDigits(t.invoice||'').includes(q) || normDate(t.date||'').includes(q) || (t.desc||'').includes(q)) { found.push({ trip: t, originalIndex: idx }); total += t.cost; } });
     showTable(found);
-    if (found.length === 0) {
-      setMessage(`موردی برای «${q}» یافت نشد`, true);
-    } else {
-      setMessage(`نتایج جستجو (${found.length} فیش) | جمع: ${money(total)}`);
-    }
+    setMessage(found.length ? `نتایج (${found.length}) | جمع: ${money(total)}` : `موردی برای «${q}» یافت نشد`, !found.length);
   }
 
   function showDate(date) {
     viewDate = date;
-    const found = [];
-    let total = 0;
-    trips.forEach((t, idx) => {
-      if (normDate(t.date) === date && matchFilter(t)) {
-        found.push({ trip: t, originalIndex: idx });
-        total += t.cost;
-      }
-    });
-
+    const found = []; let total = 0;
+    trips.forEach((t, idx) => { if (normDate(t.date) === date && matchFilter(t)) { found.push({ trip: t, originalIndex: idx }); total += t.cost; } });
     showTable(found);
-    const filterSuffix = currentFilter === "همه" ? "" : ` (${currentFilter})`;
-    const isToday = (date === getTodayJalali());
-    const dayLabel = isToday ? `امروز (${date})` : `تاریخ ${date}`;
-
-    if (found.length === 0) {
-      setMessage(`${dayLabel}${filterSuffix}: فیشی ثبت نشده (جمع: 0)`);
-    } else {
-      setMessage(`${dayLabel}${filterSuffix}: ${found.length} فیش | جمع: ${money(total)}`);
-    }
+    const label = date === getTodayJalali() ? `امروز (${date})` : `تاریخ ${date}`;
+    setMessage(found.length ? `${label}: ${found.length} فیش | جمع: ${money(total)}` : `${label}: فیشی ثبت نشده`);
   }
 
   function renderAllTrips() {
     viewDate = null;
-    const filteredItems = [];
-    let total = 0;
-    trips.forEach((t, idx) => {
-      if (matchFilter(t)) {
-        filteredItems.push({ trip: t, originalIndex: idx });
-        total += t.cost;
-      }
-    });
-    showTable(filteredItems);
-    const filterTitle = currentFilter === "همه" ? "همه روزها" : `همه روزها (${currentFilter})`;
-    setMessage(filteredItems.length > 0 ? `${filterTitle}: ${filteredItems.length} فیش | جمع: ${money(total)}` : `${filterTitle} (0 مورد)`);
+    const found = []; let total = 0;
+    trips.forEach((t, idx) => { if (matchFilter(t)) { found.push({ trip: t, originalIndex: idx }); total += t.cost; } });
+    showTable(found);
+    setMessage(`همه: ${found.length} فیش | جمع: ${money(total)}`);
   }
-
-  function showAll() {
-    document.getElementById('searchInput').value = '';
-    renderAllTrips();
-  }
+  function showAll() { document.getElementById('searchInput').value = ''; renderAllTrips(); }
 
   function askDelete() {
-    const n = selectedIndices.size;
-    if (n === 0) {
-      setMessage("ابتدا روی یک ردیف بزنید تا برای حذف انتخاب شود", true);
-      return;
-    }
+    if (!selectedIndices.size) { setMessage("ابتدا ردیفی را انتخاب کنید", true); return; }
     pendingDeleteAction = { type: 'selected' };
-    document.getElementById('confirmText').textContent = `آیا ${n} فیش انتخاب‌شده حذف شود؟`;
+    document.getElementById('confirmText').textContent = `آیا ${selectedIndices.size} فیش حذف شود؟`;
     document.getElementById('confirmModal').style.display = 'flex';
   }
-
-  function askDeleteDay(e, dateStr) {
-    if (e) e.stopPropagation();
-    const count = trips.filter(t => normDate(t.date) === dateStr).length;
-    if (count === 0) return;
-    pendingDeleteAction = { type: 'day', value: dateStr };
-    document.getElementById('confirmText').innerHTML = `آیا تمام اطلاعات تاریخ <b class="td-num">${dateStr}</b> (${count} فیش) برای همیشه حذف شود؟`;
-    document.getElementById('confirmModal').style.display = 'flex';
-  }
-
-  function askDeleteMonth(ym) {
-    const count = trips.filter(t => normDate(t.date).slice(0, 7) === ym).length;
-    if (count === 0) return;
-    pendingDeleteAction = { type: 'month', value: ym };
-    document.getElementById('confirmText').innerHTML = `آیا تمام اطلاعات ماه <b>${getMonthLabel(ym)}</b> (${count} فیش) برای همیشه حذف شود؟`;
-    document.getElementById('confirmModal').style.display = 'flex';
-  }
-
-  function askDeleteMonthFromSelect() {
-    const ym = document.getElementById('deleteMonthSelect').value;
-    if (!ym) return;
-    askDeleteMonth(ym);
-  }
-
-  function askDeleteDayFromSelect() {
-    const d = document.getElementById('deleteDaySelect').value;
-    if (!d) return;
-    askDeleteDay(null, d);
-  }
-
-  function closeModal() {
-    pendingDeleteAction = null;
-    document.getElementById('confirmModal').style.display = 'none';
-  }
+  function askDeleteDay(e, d) { if (e) e.stopPropagation(); pendingDeleteAction = { type: 'day', value: d }; document.getElementById('confirmText').textContent = `تمام فیش‌های ${d} حذف شود؟`; document.getElementById('confirmModal').style.display = 'flex'; }
+  function askDeleteMonth(ym) { pendingDeleteAction = { type: 'month', value: ym }; document.getElementById('confirmText').textContent = `تمام فیش‌های ${getMonthLabel(ym)} حذف شود؟`; document.getElementById('confirmModal').style.display = 'flex'; }
+  function askDeleteMonthFromSelect() { const v = document.getElementById('deleteMonthSelect').value; if (v) askDeleteMonth(v); }
+  function askDeleteDayFromSelect() { const v = document.getElementById('deleteDaySelect').value; if (v) askDeleteDay(null, v); }
+  function closeModal() { pendingDeleteAction = null; document.getElementById('confirmModal').style.display = 'none'; }
 
   function executePendingDelete() {
     if (!pendingDeleteAction) return;
-    const action = pendingDeleteAction;
-    let deletedCount = 0;
-    let successMsg = "";
-
-    if (action.type === 'selected') {
-      deletedCount = selectedIndices.size;
-      trips = trips.filter((_, idx) => !selectedIndices.has(idx));
-      successMsg = `${deletedCount} فیش حذف شد`;
-    } else if (action.type === 'day') {
-      const before = trips.length;
-      trips = trips.filter(t => normDate(t.date) !== action.value);
-      deletedCount = before - trips.length;
-      successMsg = `تمام فیش‌های تاریخ ${action.value} (${deletedCount} مورد) حذف شد`;
-    } else if (action.type === 'month') {
-      const before = trips.length;
-      trips = trips.filter(t => normDate(t.date).slice(0, 7) !== action.value);
-      deletedCount = before - trips.length;
-      successMsg = `تمام فیش‌های ${getMonthLabel(action.value)} (${deletedCount} مورد) حذف شد`;
-    }
-
-    closeModal();
-    const saved = saveTrips();
-    updateCount();
-    refreshCurrentView();
-
-    if (document.getElementById('moreModal').style.display === 'flex') {
-      renderMoreModalContent();
-    }
-
-    setMessage(saved ? successMsg : "خطا در ذخیره‌سازی اطلاعات", !saved);
+    const a = pendingDeleteAction;
+    if (a.type === 'selected') trips = trips.filter((_, i) => !selectedIndices.has(i));
+    else if (a.type === 'day') trips = trips.filter(t => normDate(t.date) !== a.value);
+    else if (a.type === 'month') trips = trips.filter(t => normDate(t.date).slice(0, 7) !== a.value);
+    closeModal(); saveTrips(); updateCount(); refreshCurrentView();
+    if (document.getElementById('moreModal').style.display === 'flex') renderMoreModalContent();
+    setMessage("حذف انجام شد");
   }
 
   function getMonthlyData() {
     const months = {};
     trips.forEach(t => {
-      const d = normDate(t.date);
-      const ym = d.length >= 7 ? d.slice(0, 7) : "نامشخص";
-      const src = t.source || "اسنپ";
+      const ym = normDate(t.date).slice(0, 7) || "نامشخص";
+      const s = t.source || "اسنپ";
       if (!months[ym]) months[ym] = { count: 0, total: 0, snapp: 0, site: 0, shop: 0 };
-      months[ym].count += 1;
-      months[ym].total += t.cost;
-      if (src === "اسنپ") months[ym].snapp += t.cost;
-      else if (src === "سایت") months[ym].site += t.cost;
-      else if (src === "مغازه") months[ym].shop += t.cost;
+      months[ym].count++; months[ym].total += t.cost;
+      if (s === "اسنپ") months[ym].snapp += t.cost; else if (s === "سایت") months[ym].site += t.cost; else months[ym].shop += t.cost;
     });
     return months;
   }
 
   function renderMoreModalContent() {
-    const container = document.getElementById('monthlyContainer');
-    const monthSelect = document.getElementById('deleteMonthSelect');
-    const daySelect = document.getElementById('deleteDaySelect');
-    container.innerHTML = '';
-    monthSelect.innerHTML = '';
-    daySelect.innerHTML = '';
-
-    const months = getMonthlyData();
-    const sortedMonths = Object.keys(months).sort().reverse();
-
-    if (sortedMonths.length === 0) {
-      container.innerHTML = '<div class="empty-msg">هنوز سفری ثبت نشده است</div>';
-      monthSelect.innerHTML = '<option value="">ماهی ثبت نشده</option>';
-    } else {
-      sortedMonths.forEach(ym => {
-        const m = months[ym];
-        const card = document.createElement('div');
-        card.className = 'month-card';
-        card.innerHTML = `
-          <div class="month-top">
-            <span class="month-name">${getMonthLabel(ym)} <span style="color:var(--muted); font-size:11px;">(${m.count} فیش)</span></span>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <span class="month-total td-num">${money(m.total)}</span>
-              <button type="button" class="month-del-btn" onclick="askDeleteMonth('${ym}')">حذف ماه</button>
-            </div>
-          </div>
-          <div class="month-sub">
-            <span>اسنپ: <b class="td-num" style="color:#4ade80;">${money(m.snapp)}</b></span>
-            <span>سایت: <b class="td-num" style="color:#60a5fa;">${money(m.site)}</b></span>
-            <span>مغازه: <b class="td-num" style="color:#fcd34d;">${money(m.shop)}</b></span>
-          </div>
-        `;
-        container.appendChild(card);
-
-        const opt = document.createElement('option');
-        opt.value = ym;
-        opt.textContent = `${getMonthLabel(ym)} (${m.count} فیش)`;
-        monthSelect.appendChild(opt);
-      });
-    }
-
-    const dayCounts = {};
-    trips.forEach(t => {
-      const d = normDate(t.date);
-      dayCounts[d] = (dayCounts[d] || 0) + 1;
+    const c = document.getElementById('monthlyContainer'), ms = document.getElementById('deleteMonthSelect'), ds = document.getElementById('deleteDaySelect');
+    c.innerHTML = ms.innerHTML = ds.innerHTML = '';
+    const months = getMonthlyData(), sortedM = Object.keys(months).sort().reverse();
+    if (!sortedM.length) { c.innerHTML = '<div class="empty-msg">سفری ثبت نشده</div>'; ms.innerHTML = '<option value="">-</option>'; }
+    else sortedM.forEach(ym => {
+      const m = months[ym];
+      c.innerHTML += `<div class="month-card"><div class="month-top"><span class="month-name">${getMonthLabel(ym)} (${m.count})</span><div style="display:flex;gap:6px;align-items:center;"><span class="month-total td-num">${money(m.total)}</span><button class="month-del-btn" onclick="askDeleteMonth('${ym}')">حذف</button></div></div><div class="month-sub"><span>اسنپ: ${money(m.snapp)}</span><span>سایت: ${money(m.site)}</span><span>مغازه: ${money(m.shop)}</span></div></div>`;
+      ms.innerHTML += `<option value="${ym}">${getMonthLabel(ym)} (${m.count})</option>`;
     });
-    const sortedDays = Object.keys(dayCounts).sort().reverse();
-    if (sortedDays.length === 0) {
-      daySelect.innerHTML = '<option value="">روزی ثبت نشده</option>';
-    } else {
-      sortedDays.forEach(d => {
-        const opt = document.createElement('option');
-        opt.value = d;
-        opt.textContent = `${d} (${dayCounts[d]} فیش)`;
-        daySelect.appendChild(opt);
-      });
-    }
+    const days = {}; trips.forEach(t => { const d = normDate(t.date); days[d] = (days[d]||0)+1; });
+    const sortedD = Object.keys(days).sort().reverse();
+    if (!sortedD.length) ds.innerHTML = '<option value="">-</option>';
+    else sortedD.forEach(d => ds.innerHTML += `<option value="${d}">${d} (${days[d]})</option>`);
   }
 
-  function openMoreModal() {
-    renderMoreModalContent();
-    document.getElementById('moreModal').style.display = 'flex';
-  }
+  function openMoreModal() { renderMoreModalContent(); document.getElementById('moreModal').style.display = 'flex'; }
+  function closeMoreModal() { document.getElementById('moreModal').style.display = 'none'; }
 
-  function closeMoreModal() {
-    document.getElementById('moreModal').style.display = 'none';
-  }
-
-  // =========================================================
-  // بخش پشتیبان‌گیری و بازیابی (Files و Notes)
-  // =========================================================
-  function buildBackupPayload() {
-    return {
-      app: "modiriat-safarha",
-      version: 5,
-      date: getTodayJalali(),
-      time: getCurrentTime(),
-      driverName: document.getElementById('nameInput').value.trim(),
-      quickPrices: quickPrices,
-      siteCustomers: siteCustomers,
-      trips: trips
-    };
-  }
+  function buildBackupPayload() { return { app: "modiriat-safarha", version: 6, date: getTodayJalali(), time: getCurrentTime(), quickPrices, siteCustomers, trips }; }
 
   async function saveBackupToFiles() {
-    if (trips.length === 0 && siteCustomers.length === 0) {
-      closeMoreModal();
-      setMessage("اطلاعاتی برای پشتیبان‌گیری وجود ندارد", true);
-      return;
-    }
-
-    const payload = buildBackupPayload();
-    const jsonStr = JSON.stringify(payload, null, 2);
+    const jsonStr = JSON.stringify(buildBackupPayload(), null, 2);
     const fileName = `trips-backup-${getTodayJalali().replace(/\//g, '-')}.json`;
-
-    try {
-      const file = new File([jsonStr], fileName, { type: "application/json" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: "پشتیبان مدیریت سفرها" });
-        closeMoreModal();
-        setMessage("فایل پشتیبان آماده ذخیره در Files شد");
-        return;
-      }
-    } catch (err) {
-      if (err && err.name === 'AbortError') return;
-    }
-
-    const blob = new Blob([jsonStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = fileName;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    closeMoreModal();
-    setMessage("فایل پشتیبان ذخیره شد");
+    try { const file = new File([jsonStr], fileName, { type: "application/json" }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "پشتیبان سفرها" }); closeMoreModal(); return; } } catch (e) {}
+    const blob = new Blob([jsonStr], { type: "application/json" }); const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = fileName; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); closeMoreModal();
   }
 
   async function backupToNotes() {
-    const payload = buildBackupPayload();
-    const jsonStr = JSON.stringify(payload);
-    const base64Data = btoa(unescape(encodeURIComponent(jsonStr)));
-
-    const noteContent =
-      `📦 پشتیبان کامل برنامه مدیریت سفرها\n` +
-      `📅 تاریخ: ${payload.date} | ساعت: ${payload.time}\n` +
-      `📊 تعداد فیش‌ها: ${trips.length} | مشتریان سایت: ${siteCustomers.length}\n` +
-      `⚠️ برای بازیابی، کل این متن را در بخش «بازیابی از نوت» Paste کنید:\n` +
-      `===SAFAR_BACKUP_START===\n` +
-      `${base64Data}\n` +
-      `===SAFAR_BACKUP_END===`;
-
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(buildBackupPayload()))));
     closeMoreModal();
-    await shareOrCopyText(noteContent, `پشتیبان سفرها (${payload.date})`);
+    await shareOrCopyText(`===SAFAR_BACKUP_START===\n${b64}\n===SAFAR_BACKUP_END===`, "پشتیبان سفرها");
   }
 
-  function openNoteRestoreModal() {
-    closeMoreModal();
-    document.getElementById('notePasteTextarea').value = '';
-    setRestoreMode('merge');
-    document.getElementById('noteRestoreModal').style.display = 'flex';
-  }
-
-  function closeNoteRestoreModal() {
-    document.getElementById('noteRestoreModal').style.display = 'none';
-  }
-
-  function setRestoreMode(mode) {
-    restoreMode = mode;
-    document.getElementById('modeMergeBtn').classList.toggle('active', mode === 'merge');
-    document.getElementById('modeReplaceBtn').classList.toggle('active', mode === 'replace');
-  }
+  function openNoteRestoreModal() { closeMoreModal(); document.getElementById('notePasteTextarea').value = ''; setRestoreMode('merge'); document.getElementById('noteRestoreModal').style.display = 'flex'; }
+  function closeNoteRestoreModal() { document.getElementById('noteRestoreModal').style.display = 'none'; }
+  function setRestoreMode(m) { restoreMode = m; document.getElementById('modeMergeBtn').classList.toggle('active', m==='merge'); document.getElementById('modeReplaceBtn').classList.toggle('active', m==='replace'); }
 
   async function pasteFromClipboardToBox() {
-    try {
-      if (navigator.clipboard && navigator.clipboard.readText) {
-        const text = await navigator.clipboard.readText();
-        if (text) {
-          document.getElementById('notePasteTextarea').value = text;
-          return;
-        }
-      }
-    } catch (e) {}
+    try { if (navigator.clipboard?.readText) { const t = await navigator.clipboard.readText(); if (t) { document.getElementById('notePasteTextarea').value = t; return; } } } catch (e) {}
     document.getElementById('notePasteTextarea').focus();
-    setMessage("انگشت خود را در کادر نگه دارید و Paste را بزنید");
   }
 
   function applyRestoredData(parsed) {
-    const restoredTrips = Array.isArray(parsed) ? parsed : (parsed.trips || []);
-    const driverName = Array.isArray(parsed) ? '' : parsed.driverName;
-
-    if (!Array.isArray(parsed)) {
-      if (parsed.quickPrices && Array.isArray(parsed.quickPrices.presets)) {
-        quickPrices = parsed.quickPrices;
-        try { localStorage.setItem('quick_prices_config', JSON.stringify(quickPrices)); } catch (e) {}
-        renderQuickPrices();
-      }
-      if (Array.isArray(parsed.siteCustomers) && parsed.siteCustomers.length > 0) {
-        if (restoreMode === 'replace') {
-          siteCustomers = parsed.siteCustomers;
-        } else {
-          parsed.siteCustomers.forEach(nc => {
-            if (!siteCustomers.some(ec => ec.name === nc.name && ec.address === nc.address)) {
-              siteCustomers.push(nc);
-            }
-          });
-        }
-        saveCustomersStorage();
-      }
-    }
-
-    const validTrips = restoredTrips
-      .filter(t => t && t.date && t.cost !== undefined)
-      .map(t => ({
-        name: String(t.name || driverName || document.getElementById('nameInput').value || 'راننده').trim(),
-        source: String(t.source || 'اسنپ').trim(),
-        desc: String(t.desc || '').trim(),
-        date: normDate(t.date),
-        time: t.time ? toEnglishDigits(String(t.time)).trim() : '',
-        invoice: toEnglishDigits(String(t.invoice || '')).trim(),
-        cost: parseInt(toEnglishDigits(String(t.cost)).replace(/[^0-9]/g, ''), 10) || 0
-      }));
-
-    if (driverName && !document.getElementById('nameInput').value.trim()) {
-      document.getElementById('nameInput').value = driverName;
-      try { localStorage.setItem('saved_driver_name', driverName); } catch (e) {}
-    }
-
-    if (restoreMode === 'replace') {
-      trips = validTrips;
-      saveTrips();
-      updateCount();
-      return validTrips.length;
-    } else {
-      let addedCount = 0;
-      validTrips.forEach(nt => {
-        const isExactDuplicate = trips.some(
-          et => normDate(et.date) === nt.date &&
-                toEnglishDigits(String(et.invoice)) === nt.invoice &&
-                Number(et.cost) === Number(nt.cost) &&
-                (et.source || 'اسنپ') === nt.source
-        );
-        if (!isExactDuplicate) {
-          trips.push(nt);
-          addedCount++;
-        }
-      });
-      saveTrips();
-      updateCount();
-      return addedCount;
-    }
+    const list = Array.isArray(parsed) ? parsed : (parsed.trips || []);
+    if (!Array.isArray(parsed) && parsed.quickPrices?.presets) { quickPrices = parsed.quickPrices; localStorage.setItem('quick_prices_config', JSON.stringify(quickPrices)); renderQuickPrices(); }
+    if (!Array.isArray(parsed) && Array.isArray(parsed.siteCustomers)) { siteCustomers = restoreMode === 'replace' ? parsed.siteCustomers : [...parsed.siteCustomers, ...siteCustomers]; saveCustomersStorage(); }
+    const valid = list.filter(t => t && t.date).map(t => ({ source: t.source || 'اسنپ', desc: t.desc || '', date: normDate(t.date), time: t.time || '', invoice: toEnglishDigits(t.invoice || ''), cost: parseInt(toEnglishDigits(t.cost).replace(/[^0-9]/g, ''), 10) || 0 }));
+    trips = restoreMode === 'replace' ? valid : [...trips, ...valid];
+    saveTrips(); updateCount(); return valid.length;
   }
 
   function processNoteRestore() {
-    const rawText = document.getElementById('notePasteTextarea').value.trim();
-    if (!rawText) {
-      setMessage("کادر متن خالی است!", true);
-      return;
-    }
-
+    const raw = document.getElementById('notePasteTextarea').value.trim(); if (!raw) return;
     try {
-      const backupMatch = rawText.match(/===SAFAR_BACKUP_START===\s*([\s\S]*?)\s*===SAFAR_BACKUP_END===/);
-      if (backupMatch && backupMatch[1]) {
-        const decodedJson = decodeURIComponent(escape(atob(backupMatch[1].replace(/\s+/g, ''))));
-        const parsed = JSON.parse(decodedJson);
-        const count = applyRestoredData(parsed);
-        closeNoteRestoreModal();
-        goToToday();
-        setMessage(`${count} فیش با موفقیت بازیابی شد`);
-        return;
-      }
-
-      if (rawText.startsWith('{') || rawText.startsWith('[')) {
-        const parsed = JSON.parse(rawText);
-        const count = applyRestoredData(parsed);
-        closeNoteRestoreModal();
-        goToToday();
-        setMessage(`${count} فیش با موفقیت بازیابی شد`);
-        return;
-      }
-
-      throw new Error("Unrecognized format");
-    } catch (err) {
-      closeNoteRestoreModal();
-      setMessage("متن وارد شده معتبر نیست", true);
-    }
+      const m = raw.match(/===SAFAR_BACKUP_START===\s*([\s\S]*?)\s*===SAFAR_BACKUP_END===/);
+      const parsed = JSON.parse(m ? decodeURIComponent(escape(atob(m[1].replace(/\s+/g, '')))) : raw);
+      const cnt = applyRestoredData(parsed); closeNoteRestoreModal(); goToToday(); setMessage(`${cnt} فیش بازیابی شد`);
+    } catch (e) { closeNoteRestoreModal(); setMessage("متن معتبر نیست", true); }
   }
 
-  function restoreBackupFromFile(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e) {
+  function restoreBackupFromFile(ev) {
+    const f = ev.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = e => {
       try {
-        const content = e.target.result.trim();
-        const backupMatch = content.match(/===SAFAR_BACKUP_START===\s*([\s\S]*?)\s*===SAFAR_BACKUP_END===/);
-        const parsed = (backupMatch && backupMatch[1])
-          ? JSON.parse(decodeURIComponent(escape(atob(backupMatch[1].replace(/\s+/g, '')))))
-          : JSON.parse(content);
-
-        restoreMode = 'replace';
-        const count = applyRestoredData(parsed);
-        closeMoreModal();
-        goToToday();
-        setMessage(`${count} فیش از فایل بازیابی شد`);
-      } catch (err) {
-        closeMoreModal();
-        setMessage("فایل پشتیبان معتبر نیست", true);
-      }
+        const raw = e.target.result.trim();
+        const m = raw.match(/===SAFAR_BACKUP_START===\s*([\s\S]*?)\s*===SAFAR_BACKUP_END===/);
+        const parsed = JSON.parse(m ? decodeURIComponent(escape(atob(m[1].replace(/\s+/g, '')))) : raw);
+        restoreMode = 'replace'; const cnt = applyRestoredData(parsed); closeMoreModal(); goToToday(); setMessage(`${cnt} فیش بازیابی شد`);
+      } catch (err) { closeMoreModal(); setMessage("فایل معتبر نیست", true); }
     };
-    reader.readAsText(file);
-    event.target.value = '';
+    r.readAsText(f); ev.target.value = '';
   }
 
   async function shareOrCopyText(text, title) {
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: title, text: text });
-        setMessage("آماده ذخیره در برنامه نوت شد");
-        return;
-      } catch (err) {
-        if (err.name === 'AbortError') return;
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(text);
-      setMessage("متن کپی شد؛ در نوت Paste کنید");
-    } catch (e) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      setMessage("متن کپی شد؛ در نوت Paste کنید");
-    }
+    if (navigator.share) { try { await navigator.share({ title, text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(text); setMessage("کپی شد؛ در نوت Paste کنید"); } catch (e) {}
   }
 
   async function exportMonthlyToNotes() {
-    const months = getMonthlyData();
-    const sortedMonths = Object.keys(months).sort().reverse();
-    if (sortedMonths.length === 0) return;
-
-    let text = "📊 گزارش جمع ماهانه سفرها\n━━━━━━━━━━━━━━━\n";
-    let grand = 0;
-    sortedMonths.forEach(ym => {
-      const m = months[ym];
-      grand += m.total;
-      text += `🗓 ${getMonthLabel(ym)} (${m.count} سفر) ⬅️ جمع: ${money(m.total)}\n`;
-      text += `   ▫️ اسنپ: ${money(m.snapp)} | سایت: ${money(m.site)} | مغازه: ${money(m.shop)}\n`;
-      text += "───────────────\n";
-    });
-    text += `💰 جمع کل تمام ماه‌ها: ${money(grand)}`;
-    closeMoreModal();
-    await shareOrCopyText(text, "گزارش ماهانه سفرها");
+    const months = getMonthlyData(); let text = "📊 آمار ماهانه\n";
+    Object.keys(months).sort().reverse().forEach(ym => { const m = months[ym]; text += `${getMonthLabel(ym)}: ${money(m.total)} (${m.count})\n`; });
+    closeMoreModal(); await shareOrCopyText(text, "آمار ماهانه");
   }
 
   async function exportToNotes() {
-    if (trips.length === 0) {
-      setMessage("اطلاعاتی برای خروجی گرفتن وجود ندارد", true);
-      return;
-    }
-
-    const filterSuffix = currentFilter === "همه" ? "" : ` - فقط ${currentFilter}`;
-    let text = "";
-
-    if (currentMode === 'daily') {
-      const days = {};
-      trips.forEach(t => {
-        if (!matchFilter(t)) return;
-        const d = normDate(t.date);
-        if (!days[d]) days[d] = [0, 0];
-        days[d][0] += 1;
-        days[d][1] += t.cost;
-      });
-      const sortedDates = Object.keys(days).sort().reverse();
-      if (sortedDates.length === 0) {
-        setMessage("موردی برای خروجی گرفتن وجود ندارد", true);
-        return;
-      }
-      let grand = 0;
-      text += `📊 گزارش جمع روزانه سفرها${filterSuffix}\n━━━━━━━━━━━━━━━\n`;
-      sortedDates.forEach(d => {
-        const [count, total] = days[d];
-        grand += total;
-        text += `📅 تاریخ: ${d} | تعداد: ${count} فیش | جمع: ${money(total)}\n`;
-      });
-      text += "━━━━━━━━━━━━━━━\n";
-      text += `💰 جمع کل: ${money(grand)} (${sortedDates.length} روز)`;
-    } else {
-      let listToExport = [];
-      let title = "";
-      if (selectedIndices.size > 0) {
-        listToExport = trips.filter((_, idx) => selectedIndices.has(idx));
-        title = `📋 گزارش فیش‌های انتخاب‌شده (${listToExport.length} مورد)`;
-      } else if (viewDate !== null) {
-        listToExport = trips.filter(t => normDate(t.date) === viewDate && matchFilter(t));
-        title = `📋 گزارش فیش‌های تاریخ ${viewDate}${filterSuffix}`;
-      } else {
-        listToExport = trips.filter(t => matchFilter(t));
-        title = `📋 گزارش کل فیش‌ها${filterSuffix} (${listToExport.length} مورد)`;
-      }
-
-      if (listToExport.length === 0) {
-        setMessage("فیشی برای خروجی گرفتن وجود ندارد", true);
-        return;
-      }
-
-      let total = 0;
-      text += title + "\n━━━━━━━━━━━━━━━\n";
-      listToExport.forEach((t, i) => {
-        total += t.cost;
-        const src = t.source || "اسنپ";
-        const descPart = (t.desc && t.desc.trim() !== '') ? ` | توضیحات: ${t.desc}` : '';
-        const timePart = t.time ? ` | ساعت: ${toEnglishDigits(t.time)}` : '';
-        text += `${i + 1}. راننده: ${t.name} | نوع: ${src}${descPart} | تاریخ: ${normDate(t.date)}${timePart} | فاکتور: ${toEnglishDigits(t.invoice)} | هزینه: ${money(t.cost)}\n`;
-      });
-      text += "━━━━━━━━━━━━━━━\n";
-      text += `💰 جمع کل هزینه: ${money(total)}`;
-    }
-
+    const list = selectedIndices.size ? trips.filter((_, i) => selectedIndices.has(i)) : (viewDate ? trips.filter(t => normDate(t.date) === viewDate && matchFilter(t)) : trips.filter(matchFilter));
+    if (!list.length) { setMessage("موردی برای خروجی نیست", true); return; }
+    let text = "📋 گزارش سفرها\n", sum = 0;
+    list.forEach((t, i) => { sum += t.cost; text += `${i+1}. ${t.source} | ${t.date} | فاکتور: ${t.invoice} | ${money(t.cost)}${t.desc ? ` | ${t.desc}` : ''}\n`; });
+    text += `جمع کل: ${money(sum)}`;
     await shareOrCopyText(text, "گزارش سفرها");
   }
 
   const todayDate = getTodayJalali();
   document.getElementById('dateInput').value = todayDate;
   updateInvoiceKeyboard('sourceSelect', 'invoiceInput');
-  loadAllData();
-  renderQuickPrices();
-  updateCount();
-  showDate(todayDate);
+  loadAllData(); renderQuickPrices(); updateCount(); showDate(todayDate);
 </script>
 </body>
 </html>
