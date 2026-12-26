@@ -227,6 +227,36 @@
     gap: 6px;
   }
 
+  /* انیمیشن گرافیکی موج و فنری برای همه دکمه‌ها */
+  .btn, .chip, .nav-btn, .more-btn, .detail-btn, .row-del-btn, .month-del-btn, .mode-pill, .mini-icon-btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease, box-shadow 0.18s ease;
+  }
+  .btn:active, .chip:active, .nav-btn:active, .more-btn:active, .detail-btn:active, .row-del-btn:active, .month-del-btn:active, .mini-icon-btn:active {
+    transform: scale(0.93);
+    filter: brightness(0.88);
+  }
+  .ripple-wave {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: rippleAnim 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    background: radial-gradient(circle, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.08) 65%, transparent 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+  @keyframes rippleAnim {
+    to {
+      transform: scale(2.8);
+      opacity: 0;
+    }
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.92); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
   /* سرصفحه */
   .header {
     min-height: 42px;
@@ -271,7 +301,6 @@
     gap: 4px;
     flex-shrink: 0;
   }
-  .more-btn:active { filter: brightness(0.75); }
   .app-logo-box {
     width: 58px;
     display: flex;
@@ -311,6 +340,11 @@
     caret-color: var(--accent);
     text-align: right;
   }
+  textarea {
+    height: auto;
+    resize: none;
+    line-height: 1.5;
+  }
   input[type="time"] {
     color-scheme: dark;
     direction: ltr;
@@ -349,6 +383,76 @@
   .row-inputs {
     display: flex;
     gap: 6px;
+    align-items: center;
+  }
+
+  /* بخش مشتریان سایت و پیشنهاد خودکار */
+  .site-customer-box {
+    background-color: rgba(64, 133, 245, 0.08);
+    border: 1px solid rgba(64, 133, 245, 0.28);
+    border-radius: 10px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: relative;
+  }
+  .site-suggestions {
+    position: absolute;
+    top: 42px;
+    left: 6px;
+    right: 6px;
+    background-color: #161d2b;
+    border: 1px solid var(--accent);
+    border-radius: 9px;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 50;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    display: none;
+  }
+  .site-sug-item {
+    padding: 7px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .site-sug-item:last-child { border-bottom: none; }
+  .site-sug-item:active, .site-sug-item:hover {
+    background-color: rgba(64, 133, 245, 0.2);
+  }
+  .site-sug-name {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--white);
+    display: flex;
+    justify-content: space-between;
+  }
+  .site-sug-addr {
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mini-icon-btn {
+    background-color: rgba(64, 133, 245, 0.18);
+    border: 1px solid rgba(64, 133, 245, 0.45);
+    color: #93c5fd;
+    border-radius: 8px;
+    height: 36px;
+    padding: 0 9px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
   }
 
   /* مبالغ سریع و دکمه‌های +۱۰ و -۱۰ */
@@ -399,7 +503,14 @@
     border-color: rgba(148, 163, 184, 0.35);
     color: var(--muted);
     flex: 0 0 auto;
-    padding: 3px 14px;
+    padding: 3px 12px;
+  }
+  .chip-edit {
+    background-color: rgba(255, 209, 89, 0.16);
+    border-color: rgba(255, 209, 89, 0.45);
+    color: var(--gold);
+    flex: 0 0 auto;
+    padding: 3px 10px;
   }
 
   /* دکمه‌ها */
@@ -416,9 +527,7 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
-    transition: filter 0.1s;
   }
-  .btn:active { filter: brightness(0.75); }
   .btn-green { background-color: var(--green); }
   .btn-accent { background-color: var(--accent); }
   .btn-purple { background-color: var(--purple); }
@@ -502,7 +611,9 @@
     cursor: pointer;
     flex-shrink: 0;
     padding: 2px 0;
+    transition: background-color 0.15s ease, transform 0.12s ease;
   }
+  .t-row:active { transform: scale(0.985); }
   .row-a { background-color: var(--row-a); }
   .row-b { background-color: var(--row-b); }
   .row-selected { background-color: var(--selected) !important; }
@@ -547,11 +658,6 @@
     font-weight: bold;
     cursor: pointer;
   }
-  .detail-btn:active {
-    background-color: var(--gold);
-    color: #000;
-  }
-
   .row-del-btn {
     background-color: rgba(204, 71, 82, 0.2);
     border: 1px solid rgba(255, 115, 115, 0.4);
@@ -560,10 +666,6 @@
     padding: 3px 7px;
     font-size: 11px;
     cursor: pointer;
-  }
-  .row-del-btn:active {
-    background-color: var(--red-btn);
-    color: var(--white);
   }
 
   .empty-msg {
@@ -609,28 +711,29 @@
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(0, 0, 0, 0.78);
     display: none;
     align-items: center;
     justify-content: center;
     z-index: 999;
     padding: 14px;
   }
-  #confirmModal {
-    z-index: 1100;
-  }
+  #confirmModal { z-index: 1150; }
+  #siteConfirmModal { z-index: 1100; }
+  #noteRestoreModal { z-index: 1050; }
   .modal-box {
     background-color: var(--card);
     border: 1px solid var(--gray);
     border-radius: 16px;
     width: 100%;
-    max-width: 375px;
-    max-height: 86vh;
+    max-width: 390px;
+    max-height: 88vh;
     padding: 14px;
     display: flex;
     flex-direction: column;
     gap: 10px;
     overflow-y: auto;
+    animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .modal-title {
     font-size: 15px;
@@ -678,22 +781,23 @@
     align-items: center;
   }
 
-  .monthly-list {
+  .monthly-list, .customer-list {
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    max-height: 34vh;
+    gap: 7px;
+    max-height: 30vh;
   }
-  .month-card {
+  .month-card, .cust-card {
     background-color: var(--row-a);
     border-radius: 10px;
-    padding: 9px 11px;
+    padding: 8px 10px;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     border-right: 3px solid var(--accent);
   }
+  .cust-card { border-right-color: var(--green); }
   .month-top {
     display: flex;
     justify-content: space-between;
@@ -721,19 +825,25 @@
     cursor: pointer;
     flex-shrink: 0;
   }
-  .month-del-btn:active {
-    background-color: var(--red-btn);
-    color: var(--white);
-  }
 
   .backup-section {
     background-color: var(--row-b);
     border-radius: 10px;
-    padding: 8px;
+    padding: 9px;
     display: flex;
     flex-direction: column;
+    gap: 7px;
+    border: 1px dashed var(--accent);
+  }
+  .backup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 6px;
-    border: 1px dashed var(--gray);
+  }
+  .backup-grid .btn {
+    font-size: 11.5px;
+    height: 36px;
+    padding: 0 6px;
   }
   .delete-section {
     background-color: rgba(204, 71, 82, 0.08);
@@ -773,13 +883,39 @@
     font-size: 11px;
     flex-shrink: 0;
   }
+
+  /* حالت ادغام یا جایگزینی در بازیابی */
+  .restore-mode-row {
+    display: flex;
+    gap: 6px;
+    background-color: var(--row-b);
+    padding: 6px;
+    border-radius: 9px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .mode-pill {
+    flex: 1;
+    padding: 6px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    color: var(--muted);
+  }
+  .mode-pill.active {
+    background-color: rgba(64, 133, 245, 0.22);
+    border-color: var(--accent);
+    color: var(--white);
+  }
 </style>
 </head>
 <body>
 
   <!-- سرصفحه -->
   <div class="header">
-    <button class="more-btn" onclick="openMoreModal()">☰ بیشتر و پشتیبان</button>
+    <button class="more-btn" onclick="openMoreModal()">☰ بیشتر</button>
     <div class="header-titles">
       <h1>مدیریت سفرهای راننده</h1>
       <p id="countLabel">کل سفرهای ثبت‌شده: 0</p>
@@ -805,23 +941,29 @@
       <input type="text" id="shopDescInput" placeholder="توضیحات مغازه (نام مغازه، کالا، مقصد یا...)">
     </div>
 
+    <!-- فیلد مشتری و آدرس مخصوص گزینه سایت -->
+    <div id="siteCustomerContainer" class="site-customer-box" style="display: none;">
+      <div class="row-inputs">
+        <input type="text" id="siteCustNameInput" placeholder="نام یا شماره مشتری سایت..." oninput="onSiteCustSearch()" onfocus="onSiteCustSearch()" autocomplete="off" style="flex:1; height:34px;">
+        <button type="button" class="mini-icon-btn" style="height:34px;" onclick="openCustomersModal()">👥 مشتریان</button>
+      </div>
+      <div id="siteSuggestions" class="site-suggestions"></div>
+      <input type="text" id="siteCustAddrInput" placeholder="آدرس مشتری سایت (برای ذخیره و نمایش)" style="height:34px;">
+    </div>
+
     <div class="row-inputs">
       <input type="text" id="dateInput" class="num-input" inputmode="numeric" placeholder="تاریخ (1405/08/23)" style="width: 52%;">
       <input type="text" id="invoiceInput" class="num-input" inputmode="numeric" pattern="[0-9]*" placeholder="شماره فاکتور" style="width: 48%;">
     </div>
 
-    <!-- دکمه‌های مبلغ سریع -->
-    <div class="quick-chips">
-      <button type="button" class="chip" onclick="adjustCost(50000)">+۵۰ هزار</button>
-      <button type="button" class="chip" onclick="adjustCost(100000)">+۱۰۰ هزار</button>
-      <button type="button" class="chip" onclick="adjustCost(150000)">+۱۵۰ هزار</button>
-      <button type="button" class="chip" onclick="adjustCost(200000)">+۲۰۰ هزار</button>
-    </div>
+    <!-- دکمه‌های مبلغ سریع (قابل ویرایش) -->
+    <div class="quick-chips" id="quickChipsRow"></div>
 
-    <!-- دکمه‌های افزایش و کاهش ۱۰ هزار تومانی + پاک -->
+    <!-- دکمه‌های افزایش و کاهش + پاک + ویرایش قیمت‌های آماده -->
     <div class="quick-chips">
-      <button type="button" class="chip chip-plus" onclick="adjustCost(10000)">+ ۱۰,۰۰۰</button>
-      <button type="button" class="chip chip-minus" onclick="adjustCost(-10000)">− ۱۰,۰۰۰</button>
+      <button type="button" class="chip chip-plus" id="stepPlusBtn" onclick="adjustCost(quickPrices.step)">+ ۱۰,۰۰۰</button>
+      <button type="button" class="chip chip-minus" id="stepMinusBtn" onclick="adjustCost(-quickPrices.step)">− ۱۰,۰۰۰</button>
+      <button type="button" class="chip chip-edit" onclick="openQuickPricesModal()">✏️ قیمت‌ها</button>
       <button type="button" class="chip chip-clear" onclick="clearCost()">پاک</button>
     </div>
 
@@ -846,7 +988,7 @@
     </div>
 
     <div class="search-row">
-      <input type="text" id="searchInput" placeholder="جستجوی تاریخ (1405/08/23) یا شماره فاکتور...">
+      <input type="text" id="searchInput" placeholder="جستجوی تاریخ، فاکتور، مشتری یا آدرس...">
       <button class="btn btn-accent" onclick="smartSearch()">بیاب</button>
       <button class="btn btn-gray" onclick="showAll()">همه روزها</button>
     </div>
@@ -876,14 +1018,14 @@
       </div>
       <div id="detailsViewBox" class="dup-details"></div>
 
-      <!-- کادر مخفی ویرایش ساعت (با دو بار ضربه روی ساعت باز می‌شود) -->
+      <!-- کادر مخفی ویرایش ساعت -->
       <div id="secretTimeEditor" class="secret-time-box">
         <input type="time" id="secretTimeInput" style="flex: 1; height: 34px;">
         <button type="button" class="btn btn-green" style="height: 34px; padding: 0 12px; font-size: 12px;" onclick="saveSecretTime()">ثبت</button>
         <button type="button" class="btn btn-gray" style="height: 34px; padding: 0 10px; font-size: 12px;" onclick="closeSecretTimeEdit()">لغو</button>
       </div>
 
-      <!-- بخش ویرایش در صورت زدن دکمه ویرایش -->
+      <!-- بخش ویرایش -->
       <div id="detailsEditBox" style="display: none; flex-direction: column; gap: 7px;">
         <input type="text" id="editName" placeholder="نام راننده">
         <div class="row-inputs">
@@ -894,7 +1036,7 @@
           </select>
           <input type="text" id="editInvoice" class="num-input" placeholder="شماره فاکتور" style="width: 50%;">
         </div>
-        <input type="text" id="editDesc" placeholder="توضیحات (مخصوص مغازه یا یادداشت)" style="display: none;">
+        <input type="text" id="editDesc" placeholder="توضیحات / آدرس مشتری" style="display: none;">
         <div class="row-inputs">
           <input type="text" id="editDate" class="num-input" inputmode="numeric" placeholder="تاریخ" style="width: 50%;">
           <input type="text" id="editCost" class="num-input" inputmode="numeric" placeholder="هزینه" style="width: 50%;">
@@ -909,6 +1051,66 @@
         <button class="btn btn-green" onclick="saveEditedTrip()">ذخیره تغییرات</button>
         <button class="btn btn-gray" onclick="cancelEditTrip()">انصراف</button>
       </div>
+    </div>
+  </div>
+
+  <!-- پنجره ویرایش قیمت‌های آماده -->
+  <div class="modal-overlay" id="quickPricesModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>✏️ ویرایش قیمت‌های آماده (تومان)</span>
+      </div>
+      <div style="font-size: 12px; color: var(--muted); line-height: 1.5;">
+        مبلغ هر ۴ دکمه سریع و گام افزایش/کاهش را به دلخواه تغییر دهید:
+      </div>
+      <div class="row-inputs">
+        <input type="text" id="qp1" class="num-input" inputmode="numeric" placeholder="دکمه ۱">
+        <input type="text" id="qp2" class="num-input" inputmode="numeric" placeholder="دکمه ۲">
+      </div>
+      <div class="row-inputs">
+        <input type="text" id="qp3" class="num-input" inputmode="numeric" placeholder="دکمه ۳">
+        <input type="text" id="qp4" class="num-input" inputmode="numeric" placeholder="دکمه ۴">
+      </div>
+      <div>
+        <div style="font-size: 11px; color: var(--gold); margin-bottom: 4px;">گام دکمه‌های + و − :</div>
+        <input type="text" id="qpStep" class="num-input" inputmode="numeric" placeholder="مثلاً 10,000">
+      </div>
+      <div class="modal-buttons">
+        <button class="btn btn-green" onclick="saveQuickPrices()">ذخیره قیمت‌ها</button>
+        <button class="btn btn-gray" onclick="closeQuickPricesModal()">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- پنجره مدیریت مشتریان سایت -->
+  <div class="modal-overlay" id="customersModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>👥 مشتریان و آدرس‌های سایت</span>
+      </div>
+      <div class="backup-section" style="border-color: var(--green);">
+        <input type="text" id="newCustName" placeholder="نام مشتری *">
+        <div class="row-inputs">
+          <input type="text" id="newCustPhone" class="num-input" inputmode="tel" placeholder="شماره تماس" style="width:50%;">
+          <input type="text" id="newCustCost" class="num-input" inputmode="numeric" placeholder="کرایه پیش‌فرض" style="width:50%;">
+        </div>
+        <input type="text" id="newCustAddr" placeholder="آدرس کامل مشتری *">
+        <button type="button" class="btn btn-green" onclick="saveSiteCustomerFromModal()">+ ذخیره مشتری</button>
+      </div>
+
+      <div class="customer-list" id="customersListContainer"></div>
+
+      <button class="btn btn-gray" onclick="closeCustomersModal()">بستن</button>
+    </div>
+  </div>
+
+  <!-- پنجره پیشنهاد خودکار ثبت سفر / ذخیره مشتری سایت -->
+  <div class="modal-overlay" id="siteConfirmModal">
+    <div class="modal-box">
+      <div class="modal-title">🌐 مشتری سفارش سایت</div>
+      <div class="modal-text" id="siteConfirmText"></div>
+      <div class="dup-details" id="siteConfirmDetails"></div>
+      <div class="modal-buttons" id="siteConfirmButtons"></div>
     </div>
   </div>
 
@@ -937,15 +1139,58 @@
     </div>
   </div>
 
-  <!-- پنجره بیشتر (آمار ماهانه + حذف روز/ماه + پشتیبان‌گیری) -->
+  <!-- پنجره بازیابی از نوت / متن -->
+  <div class="modal-overlay" id="noteRestoreModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>📝 بازیابی از نوت (Notes)</span>
+      </div>
+      <div style="font-size: 12px; color: var(--muted); line-height: 1.6; text-align: right;">
+        متن پشتیبان را از برنامه Notes کپی کرده و در کادر زیر <b>Paste</b> کنید:
+      </div>
+
+      <div class="restore-mode-row">
+        <div class="mode-pill active" id="modeMergeBtn" onclick="setRestoreMode('merge')">➕ افزودن به فعلی‌ها</div>
+        <div class="mode-pill" id="modeReplaceBtn" onclick="setRestoreMode('replace')">♻️ جایگزینی کامل</div>
+      </div>
+
+      <textarea id="notePasteTextarea" rows="6" placeholder="اینجا بزنید و Paste را انتخاب کنید..."></textarea>
+
+      <div class="modal-buttons">
+        <button class="btn btn-purple" style="flex: 0.9;" onclick="pasteFromClipboardToBox()">📋 چسباندن</button>
+        <button class="btn btn-green" style="flex: 1.1;" onclick="processNoteRestore()">✅ بازیابی اطلاعات</button>
+      </div>
+      <button class="btn btn-gray" style="height: 36px;" onclick="closeNoteRestoreModal()">انصراف و بستن</button>
+    </div>
+  </div>
+
+  <!-- پنجره بیشتر -->
   <div class="modal-overlay" id="moreModal">
     <div class="modal-box">
       <div class="modal-title">
-        <span>📊 گزارش ماهانه و امکانات</span>
+        <span>📊 گزارش ماهانه و تنظیمات</span>
       </div>
       <div class="monthly-list" id="monthlyContainer"></div>
 
-      <!-- بخش حذف گروهی یک روز کامل یا یک ماه کامل -->
+      <!-- میانبر مدیریت مشتریان سایت و قیمت‌ها -->
+      <div class="backup-grid">
+        <button type="button" class="btn btn-accent" onclick="closeMoreModal(); openCustomersModal();">👥 مشتریان سایت</button>
+        <button type="button" class="btn btn-gold" onclick="closeMoreModal(); openQuickPricesModal();">✏️ قیمت‌های آماده</button>
+      </div>
+
+      <!-- بخش پشتیبان‌گیری و بازیابی -->
+      <div class="backup-section">
+        <div class="backup-title">💾 پشتیبان‌گیری و بازیابی (فایل‌ها و نوت)</div>
+        <div class="backup-grid">
+          <button type="button" class="btn btn-green" onclick="saveBackupToFiles()">📁 ذخیره در فایل‌ها</button>
+          <button type="button" class="btn btn-accent" onclick="document.getElementById('restoreFileInput').click()">📂 بازیابی از فایل‌ها</button>
+          <button type="button" class="btn btn-purple" onclick="backupToNotes()">📝 پشتیبان در نوت</button>
+          <button type="button" class="btn btn-gold" onclick="openNoteRestoreModal()">📥 بازیابی از نوت</button>
+        </div>
+        <input type="file" id="restoreFileInput" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="restoreBackupFromFile(event)">
+      </div>
+
+      <!-- بخش حذف گروهی -->
       <div class="delete-section">
         <div class="delete-title">🗑 حذف کامل یک روز یا یک ماه</div>
         <div class="del-control-row">
@@ -958,17 +1203,8 @@
         </div>
       </div>
 
-      <div class="backup-section">
-        <div class="backup-title">💾 پشتیبان‌گیری و حفظ اطلاعات</div>
-        <div class="modal-buttons">
-          <button class="btn btn-green" style="font-size: 12px; height: 34px;" onclick="downloadBackup()">دانلود فایل پشتیبان</button>
-          <button class="btn btn-accent" style="font-size: 12px; height: 34px;" onclick="document.getElementById('restoreFileInput').click()">بازگردانی پشتیبان</button>
-          <input type="file" id="restoreFileInput" accept=".json" style="display:none" onchange="restoreBackup(event)">
-        </div>
-      </div>
-
       <div class="modal-buttons">
-        <button class="btn btn-purple" onclick="exportMonthlyToNotes()">خروجی ماهانه به نوت</button>
+        <button class="btn btn-purple" onclick="exportMonthlyToNotes()">خروجی آمار ماهانه</button>
         <button class="btn btn-gray" onclick="closeMoreModal()">بستن</button>
       </div>
     </div>
@@ -978,6 +1214,23 @@
   if (window.APP_ICON_DATA) {
     document.getElementById('appHeaderLogo').src = window.APP_ICON_DATA;
   }
+
+  // ==========================================
+  // انیمیشن موج لمسی (Ripple) برای تمام دکمه‌ها
+  // ==========================================
+  document.addEventListener('pointerdown', function(e) {
+    const target = e.target.closest('.btn, .chip, .nav-btn, .more-btn, .detail-btn, .row-del-btn, .month-del-btn, .mode-pill, .mini-icon-btn');
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const wave = document.createElement('span');
+    wave.className = 'ripple-wave';
+    wave.style.width = wave.style.height = size + 'px';
+    wave.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    wave.style.top = (e.clientY - rect.top - size / 2) + 'px';
+    target.appendChild(wave);
+    setTimeout(() => wave.remove(), 500);
+  });
 
   const THOUSAND_SEP = ",";
   const DIGITS_MAP = {
@@ -994,23 +1247,22 @@
 
   let currentFilter = "همه";
   let pendingTrip = null;
-  let pendingDeleteAction = null; // { type: 'selected' | 'day' | 'month', value?: string }
+  let pendingDeleteAction = null;
   let trips = [];
+  let siteCustomers = []; // { id, name, phone, address, defaultCost }
+  let quickPrices = { presets: [50000, 100000, 150000, 200000], step: 10000 };
   let selectedIndices = new Set();
   let viewDate = null;
   let currentMode = 'trips';
   let activeDetailIndex = null;
   let lastSecretTimeTap = 0;
+  let restoreMode = 'merge';
 
-  // گرفتن ساعت فعلی سیستم به فرمت HH:MM
   function getCurrentTime() {
     const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    return `${hh}:${mm}`;
+    return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
   }
 
-  // تبدیل تاریخ میلادی به شمسی
   function gregorianToJalali(gy, gm, gd) {
     const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
     let gy2 = (gm > 2) ? (gy + 1) : gy;
@@ -1033,7 +1285,6 @@
     return gregorianToJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
   }
 
-  // جابه‌جایی تاریخ شمسی به روز قبل یا بعد
   function addDaysJalali(jalaliStr, delta) {
     const parts = normDate(jalaliStr).split('/').map(Number);
     if (parts.length !== 3 || isNaN(parts[0])) return getTodayJalali();
@@ -1054,7 +1305,75 @@
     return `${jy}/${String(jm).padStart(2, '0')}/${String(jd).padStart(2, '0')}`;
   }
 
-  // تنظیم نوع کیبورد شماره فاکتور (فقط در حالت اسنپ، کیبورد عددی)
+  function toEnglishDigits(str) {
+    return String(str || '').replace(/[۰-۹٠-٩]/g, d => DIGITS_MAP[d]);
+  }
+
+  function normDate(text) {
+    return toEnglishDigits(text).trim().replace(/-/g, "/");
+  }
+
+  function money(n) {
+    return Number(n || 0).toLocaleString('en-US').replace(/,/g, THOUSAND_SEP);
+  }
+
+  function formatShortPrice(n) {
+    const num = Number(n || 0);
+    if (num >= 1000 && num % 1000 === 0) {
+      return `+${(num / 1000)} هزار`;
+    }
+    return `+${money(num)}`;
+  }
+
+  function renderQuickPrices() {
+    const row = document.getElementById('quickChipsRow');
+    row.innerHTML = '';
+    quickPrices.presets.forEach(p => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.textContent = formatShortPrice(p);
+      btn.onclick = () => adjustCost(p);
+      row.appendChild(btn);
+    });
+    document.getElementById('stepPlusBtn').textContent = `+ ${money(quickPrices.step)}`;
+    document.getElementById('stepMinusBtn').textContent = `− ${money(quickPrices.step)}`;
+  }
+
+  function openQuickPricesModal() {
+    document.getElementById('qp1').value = money(quickPrices.presets[0] || 50000);
+    document.getElementById('qp2').value = money(quickPrices.presets[1] || 100000);
+    document.getElementById('qp3').value = money(quickPrices.presets[2] || 150000);
+    document.getElementById('qp4').value = money(quickPrices.presets[3] || 200000);
+    document.getElementById('qpStep').value = money(quickPrices.step || 10000);
+    document.getElementById('quickPricesModal').style.display = 'flex';
+  }
+
+  function closeQuickPricesModal() {
+    document.getElementById('quickPricesModal').style.display = 'none';
+  }
+
+  function parseMoneyInput(id, fallback) {
+    const raw = toEnglishDigits(document.getElementById(id).value).replace(/[^0-9]/g, '');
+    return raw ? parseInt(raw, 10) : fallback;
+  }
+
+  function saveQuickPrices() {
+    quickPrices = {
+      presets: [
+        parseMoneyInput('qp1', 50000),
+        parseMoneyInput('qp2', 100000),
+        parseMoneyInput('qp3', 150000),
+        parseMoneyInput('qp4', 200000)
+      ],
+      step: parseMoneyInput('qpStep', 10000)
+    };
+    try { localStorage.setItem('quick_prices_config', JSON.stringify(quickPrices)); } catch (e) {}
+    renderQuickPrices();
+    closeQuickPricesModal();
+    setMessage("قیمت‌های آماده ذخیره شد");
+  }
+
   function updateInvoiceKeyboard(selectId, inputId) {
     const val = document.getElementById(selectId).value;
     const invInput = document.getElementById(inputId);
@@ -1068,20 +1387,179 @@
     }
   }
 
-  // نمایش یا مخفی کردن فیلد توضیحات مغازه + تنظیم کیبورد شماره فاکتور
   function onSourceChange() {
     const val = document.getElementById('sourceSelect').value;
     const descBox = document.getElementById('shopDescContainer');
+    const siteBox = document.getElementById('siteCustomerContainer');
     if (val === 'مغازه') {
       descBox.style.display = 'block';
+      siteBox.style.display = 'none';
+    } else if (val === 'سایت') {
+      descBox.style.display = 'none';
+      document.getElementById('shopDescInput').value = '';
+      siteBox.style.display = 'flex';
     } else {
       descBox.style.display = 'none';
       document.getElementById('shopDescInput').value = '';
+      siteBox.style.display = 'none';
+      document.getElementById('siteSuggestions').style.display = 'none';
     }
     updateInvoiceKeyboard('sourceSelect', 'invoiceInput');
   }
 
-  // دکمه‌های مبلغ سریع و افزایش/کاهش ۱۰ هزار تومانی
+  // ==========================================
+  // مدیریت مشتریان سایت و پیشنهاد خودکار
+  // ==========================================
+  function saveCustomersStorage() {
+    try { localStorage.setItem('site_customers_data', JSON.stringify(siteCustomers)); } catch (e) {}
+  }
+
+  function onSiteCustSearch() {
+    const q = toEnglishDigits(document.getElementById('siteCustNameInput').value).trim().toLowerCase();
+    const sugBox = document.getElementById('siteSuggestions');
+    if (siteCustomers.length === 0) {
+      sugBox.style.display = 'none';
+      return;
+    }
+
+    const matches = siteCustomers.filter(c => {
+      if (!q) return true;
+      return (c.name || '').toLowerCase().includes(q) ||
+             toEnglishDigits(c.phone || '').includes(q) ||
+             (c.address || '').toLowerCase().includes(q);
+    }).slice(0, 6);
+
+    if (matches.length === 0) {
+      sugBox.style.display = 'none';
+      return;
+    }
+
+    sugBox.innerHTML = '';
+    matches.forEach(c => {
+      const item = document.createElement('div');
+      item.className = 'site-sug-item';
+      item.innerHTML = `
+        <div class="site-sug-name">
+          <span>${c.name} ${c.phone ? `(${c.phone})` : ''}</span>
+          ${c.defaultCost ? `<span class="td-num" style="color:var(--green); font-size:11px;">${money(c.defaultCost)}</span>` : ''}
+        </div>
+        <div class="site-sug-addr">📍 ${c.address}</div>
+      `;
+      item.onclick = () => {
+        document.getElementById('siteCustNameInput').value = c.name;
+        document.getElementById('siteCustAddrInput').value = c.address;
+        if (c.defaultCost && !document.getElementById('costInput').value.trim()) {
+          document.getElementById('costInput').value = money(c.defaultCost);
+        }
+        sugBox.style.display = 'none';
+      };
+      sugBox.appendChild(item);
+    });
+    sugBox.style.display = 'block';
+  }
+
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#siteCustomerContainer')) {
+      const sug = document.getElementById('siteSuggestions');
+      if (sug) sug.style.display = 'none';
+    }
+  });
+
+  function openCustomersModal() {
+    renderCustomersList();
+    document.getElementById('customersModal').style.display = 'flex';
+  }
+
+  function closeCustomersModal() {
+    document.getElementById('customersModal').style.display = 'none';
+  }
+
+  function renderCustomersList() {
+    const container = document.getElementById('customersListContainer');
+    container.innerHTML = '';
+    if (siteCustomers.length === 0) {
+      container.innerHTML = '<div class="empty-msg">هنوز مشتری سایتی ذخیره نشده</div>';
+      return;
+    }
+    siteCustomers.forEach((c, idx) => {
+      const card = document.createElement('div');
+      card.className = 'cust-card';
+      card.innerHTML = `
+        <div class="month-top">
+          <span class="month-name">${c.name} ${c.phone ? `<span style="color:var(--muted); font-size:11px;">(${c.phone})</span>` : ''}</span>
+          <div style="display:flex; gap:4px; align-items:center;">
+            ${c.defaultCost ? `<span class="td-num" style="color:var(--green); font-size:11px; font-weight:bold;">${money(c.defaultCost)}</span>` : ''}
+            <button type="button" class="month-del-btn" onclick="deleteSiteCustomer(${idx})">حذف</button>
+          </div>
+        </div>
+        <div style="font-size:11px; color:var(--muted); line-height:1.4;">📍 ${c.address}</div>
+      `;
+      card.onclick = (e) => {
+        if (e.target.closest('button')) return;
+        document.getElementById('sourceSelect').value = 'سایت';
+        onSourceChange();
+        document.getElementById('siteCustNameInput').value = c.name;
+        document.getElementById('siteCustAddrInput').value = c.address;
+        if (c.defaultCost) document.getElementById('costInput').value = money(c.defaultCost);
+        closeCustomersModal();
+        setMessage(`مشتری «${c.name}» انتخاب شد`);
+      };
+      container.appendChild(card);
+    });
+  }
+
+  function saveSiteCustomerFromModal() {
+    const name = document.getElementById('newCustName').value.trim();
+    const phone = toEnglishDigits(document.getElementById('newCustPhone').value.trim());
+    const address = document.getElementById('newCustAddr').value.trim();
+    const costRaw = toEnglishDigits(document.getElementById('newCustCost').value).replace(/[^0-9]/g, '');
+
+    if (!name || !address) {
+      setMessage("نام و آدرس مشتری سایت الزامی است", true);
+      return;
+    }
+
+    siteCustomers.unshift({
+      id: Date.now(),
+      name,
+      phone,
+      address,
+      defaultCost: costRaw ? parseInt(costRaw, 10) : 0
+    });
+    saveCustomersStorage();
+    document.getElementById('newCustName').value = '';
+    document.getElementById('newCustPhone').value = '';
+    document.getElementById('newCustAddr').value = '';
+    document.getElementById('newCustCost').value = '';
+    renderCustomersList();
+    setMessage(`مشتری «${name}» ذخیره شد`);
+  }
+
+  function deleteSiteCustomer(idx) {
+    siteCustomers.splice(idx, 1);
+    saveCustomersStorage();
+    renderCustomersList();
+  }
+
+  function showSiteConfirm(textHtml, detailsHtml, buttons) {
+    document.getElementById('siteConfirmText').innerHTML = textHtml;
+    document.getElementById('siteConfirmDetails').innerHTML = detailsHtml;
+    const btnRow = document.getElementById('siteConfirmButtons');
+    btnRow.innerHTML = '';
+    buttons.forEach(b => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = `btn ${b.cls}`;
+      el.textContent = b.label;
+      el.onclick = () => {
+        document.getElementById('siteConfirmModal').style.display = 'none';
+        if (b.onClick) b.onClick();
+      };
+      btnRow.appendChild(el);
+    });
+    document.getElementById('siteConfirmModal').style.display = 'flex';
+  }
+
   function adjustCost(delta) {
     const el = document.getElementById('costInput');
     let raw = toEnglishDigits(el.value).replace(/[^0-9]/g, '');
@@ -1116,18 +1594,6 @@
     } else {
       renderAllTrips();
     }
-  }
-
-  function toEnglishDigits(str) {
-    return String(str || '').replace(/[۰-۹٠-٩]/g, d => DIGITS_MAP[d]);
-  }
-
-  function normDate(text) {
-    return toEnglishDigits(text).trim().replace(/-/g, "/");
-  }
-
-  function money(n) {
-    return Number(n || 0).toLocaleString('en-US').replace(/,/g, THOUSAND_SEP);
   }
 
   function getMonthLabel(ym) {
@@ -1167,6 +1633,8 @@
   setupDateInput(document.getElementById('editDate'));
   setupMoneyInput(document.getElementById('costInput'));
   setupMoneyInput(document.getElementById('editCost'));
+  setupMoneyInput(document.getElementById('newCustCost'));
+  ['qp1','qp2','qp3','qp4','qpStep'].forEach(id => setupMoneyInput(document.getElementById(id)));
 
   document.getElementById('invoiceInput').addEventListener('input', function() {
     let val = toEnglishDigits(this.value);
@@ -1188,18 +1656,20 @@
     try { localStorage.setItem('saved_driver_name', this.value); } catch (e) {}
   });
 
-  function loadTrips() {
+  function loadAllData() {
     try {
       const data = localStorage.getItem('driver_trips_data');
       if (data) trips = JSON.parse(data);
 
+      const custs = localStorage.getItem('site_customers_data');
+      if (custs) siteCustomers = JSON.parse(custs);
+
+      const qp = localStorage.getItem('quick_prices_config');
+      if (qp) quickPrices = JSON.parse(qp);
+
       const savedName = localStorage.getItem('saved_driver_name');
-      if (savedName) {
-        document.getElementById('nameInput').value = savedName;
-      }
-    } catch (e) {
-      trips = [];
-    }
+      if (savedName) document.getElementById('nameInput').value = savedName;
+    } catch (e) {}
   }
 
   function saveTrips() {
@@ -1301,12 +1771,11 @@
     });
   }
 
-  // رندر محتوای باکس جزئیات فیش + کلید مخفی دو بار ضربه روی ساعت
   function renderDetailsViewBox(t) {
     const src = t.source || 'اسنپ';
     const timeText = t.time ? toEnglishDigits(t.time) : '--:--';
     const descHtml = (t.desc && t.desc.trim() !== '')
-      ? `<br>• توضیحات: <b style="color:var(--gold);">${t.desc}</b>`
+      ? `<br>• توضیحات / آدرس: <b style="color:var(--gold);">${t.desc}</b>`
       : `<br>• توضیحات: <span style="color:var(--muted);">ثبت نشده</span>`;
 
     const viewBox = document.getElementById('detailsViewBox');
@@ -1320,7 +1789,6 @@
       ${descHtml}
     `;
 
-    // کلید مخفی: دو بار ضربه پشت‌سرهم روی ساعت برای باز کردن ویرایش ساعت
     const trigger = document.getElementById('secretTimeTrigger');
     if (trigger) {
       trigger.addEventListener('click', function(ev) {
@@ -1364,14 +1832,12 @@
     setMessage("ساعت ثبت فیش ویرایش شد");
   }
 
-  // پنجره جزئیات و ویرایش
   function openDetailsModal(e, index) {
     e.stopPropagation();
     const t = trips[index];
     if (!t) return;
     activeDetailIndex = index;
     lastSecretTimeTap = 0;
-
     renderDetailsViewBox(t);
     closeSecretTimeEdit();
     cancelEditTrip();
@@ -1388,7 +1854,7 @@
   function onEditSourceChange() {
     const val = document.getElementById('editSource').value;
     const descEl = document.getElementById('editDesc');
-    descEl.style.display = (val === 'مغازه') ? 'block' : 'none';
+    descEl.style.display = (val === 'مغازه' || val === 'سایت') ? 'block' : 'none';
     updateInvoiceKeyboard('editSource', 'editInvoice');
   }
 
@@ -1424,7 +1890,7 @@
     const invoice = toEnglishDigits(document.getElementById('editInvoice').value.trim());
     const date = normDate(document.getElementById('editDate').value);
     const costRaw = toEnglishDigits(document.getElementById('editCost').value).replace(/,/g, '').trim();
-    const desc = (source === 'مغازه') ? document.getElementById('editDesc').value.trim() : '';
+    const desc = (source === 'مغازه' || source === 'سایت') ? document.getElementById('editDesc').value.trim() : '';
 
     if (!name || !invoice || date.length !== 10 || !costRaw) {
       setMessage("اطلاعات ویرایش کامل نیست", true);
@@ -1448,7 +1914,6 @@
     setMessage("تغییرات فیش با موفقیت ذخیره شد");
   }
 
-  // نمایش جمع روزها (با دکمه حذف کل هر روز)
   function showDaily() {
     currentMode = 'daily';
     const days = {};
@@ -1491,9 +1956,7 @@
           <button type="button" class="row-del-btn" onclick="askDeleteDay(event, '${d}')">🗑</button>
         </div>
       `;
-      row.onclick = () => {
-        showDate(d);
-      };
+      row.onclick = () => showDate(d);
       container.appendChild(row);
     });
 
@@ -1503,7 +1966,18 @@
   function addTrip() {
     const name = document.getElementById('nameInput').value.trim();
     const source = document.getElementById('sourceSelect').value;
-    const desc = (source === 'مغازه') ? document.getElementById('shopDescInput').value.trim() : '';
+    const custName = document.getElementById('siteCustNameInput').value.trim();
+    const custAddr = document.getElementById('siteCustAddrInput').value.trim();
+
+    let desc = '';
+    if (source === 'مغازه') {
+      desc = document.getElementById('shopDescInput').value.trim();
+    } else if (source === 'سایت') {
+      if (custName && custAddr) desc = `مشتری: ${custName} | آدرس: ${custAddr}`;
+      else if (custName) desc = `مشتری: ${custName}`;
+      else if (custAddr) desc = `آدرس: ${custAddr}`;
+    }
+
     const date = normDate(document.getElementById('dateInput').value);
     const invoice = toEnglishDigits(document.getElementById('invoiceInput').value.trim());
     const costText = toEnglishDigits(document.getElementById('costInput').value).replace(/,/g, '').trim();
@@ -1527,7 +2001,6 @@
       cost: parseInt(costText, 10)
     };
 
-    // بررسی تکراری بودن شماره فاکتور *فقط در همان تاریخ*
     const existingSameDayTrip = trips.find(
       t => normDate(t.date) === date && toEnglishDigits(String(t.invoice)).trim() === invoice
     );
@@ -1544,6 +2017,65 @@
       `;
       document.getElementById('duplicateModal').style.display = 'flex';
       return;
+    }
+
+    // پیشنهاد خودکار برای مشتری سایت (ثبت سفر و ذخیره آدرس مشتری)
+    if (source === 'سایت' && (custName || custAddr)) {
+      const matchedCust = siteCustomers.find(
+        c => (custName && c.name.trim().toLowerCase() === custName.toLowerCase()) ||
+             (custAddr && c.address.trim() === custAddr)
+      );
+
+      if (!matchedCust && custName && custAddr) {
+        showSiteConfirm(
+          `این مشتری جدید است. آیا این سفر ثبت و مشتری در لیست سایت ذخیره شود؟`,
+          `• مشتری: <b>${custName}</b><br>• آدرس: <b>${custAddr}</b><br>• کرایه: <b class="td-num" style="color:#4ade80;">${money(newTrip.cost)} تومان</b>`,
+          [
+            {
+              label: "ذخیره مشتری و ثبت سفر",
+              cls: "btn-green",
+              onClick: () => {
+                siteCustomers.unshift({
+                  id: Date.now(),
+                  name: custName,
+                  phone: "",
+                  address: custAddr,
+                  defaultCost: newTrip.cost
+                });
+                saveCustomersStorage();
+                finalizeAddTrip(newTrip);
+              }
+            },
+            {
+              label: "فقط ثبت سفر",
+              cls: "btn-accent",
+              onClick: () => finalizeAddTrip(newTrip)
+            },
+            {
+              label: "انصراف",
+              cls: "btn-gray"
+            }
+          ]
+        );
+        return;
+      } else if (matchedCust) {
+        showSiteConfirm(
+          `مشتری <b>${matchedCust.name}</b> در لیست سایت شناسایی شد. آیا این سفر ثبت شود؟`,
+          `• آدرس: <b>${matchedCust.address}</b><br>• فاکتور: <b class="td-num">${invoice}</b> | کرایه: <b class="td-num" style="color:#4ade80;">${money(newTrip.cost)} تومان</b>`,
+          [
+            {
+              label: "بله، ثبت سفر",
+              cls: "btn-green",
+              onClick: () => finalizeAddTrip(newTrip)
+            },
+            {
+              label: "انصراف",
+              cls: "btn-gray"
+            }
+          ]
+        );
+        return;
+      }
     }
 
     finalizeAddTrip(newTrip);
@@ -1563,7 +2095,6 @@
 
   function finalizeAddTrip(tripObj) {
     try { localStorage.setItem('saved_driver_name', tripObj.name); } catch (e) {}
-
     trips.push(tripObj);
 
     if (!saveTrips()) {
@@ -1575,6 +2106,9 @@
     document.getElementById('invoiceInput').value = '';
     document.getElementById('costInput').value = '';
     document.getElementById('shopDescInput').value = '';
+    document.getElementById('siteCustNameInput').value = '';
+    document.getElementById('siteCustAddrInput').value = '';
+    document.getElementById('siteSuggestions').style.display = 'none';
 
     if (currentFilter !== "همه" && currentFilter !== tripObj.source) {
       currentFilter = "همه";
@@ -1584,7 +2118,6 @@
     showDate(tripObj.date);
   }
 
-  // ناوبری سریع بین روزها
   function goToToday() {
     const today = getTodayJalali();
     document.getElementById('dateInput').value = today;
@@ -1594,11 +2127,9 @@
 
   function shiftViewDate(delta) {
     const baseDate = viewDate || getTodayJalali();
-    const nextDate = addDaysJalali(baseDate, delta);
-    showDate(nextDate);
+    showDate(addDaysJalali(baseDate, delta));
   }
 
-  // جستجوی هوشمند (هم تاریخ، هم شماره فاکتور، هم توضیحات)
   function smartSearch() {
     const q = toEnglishDigits(document.getElementById('searchInput').value).trim();
     if (!q) {
@@ -1677,7 +2208,6 @@
     renderAllTrips();
   }
 
-  // مدیریت یکپارچه حذف (ردیف انتخابی، کل یک روز، یا کل یک ماه)
   function askDelete() {
     const n = selectedIndices.size;
     if (n === 0) {
@@ -1750,28 +2280,20 @@
     updateCount();
     refreshCurrentView();
 
-    // اگر منوی بیشتر باز بود، لیست ماه‌ها و کشویی‌های حذف را به‌روزرسانی کن
     if (document.getElementById('moreModal').style.display === 'flex') {
       renderMoreModalContent();
     }
 
-    if (saved) {
-      setMessage(successMsg);
-    } else {
-      setMessage("خطا در ذخیره‌سازی اطلاعات", true);
-    }
+    setMessage(saved ? successMsg : "خطا در ذخیره‌سازی اطلاعات", !saved);
   }
 
-  // گزارش ماهانه و پر کردن کشویی‌های حذف روز/ماه
   function getMonthlyData() {
     const months = {};
     trips.forEach(t => {
       const d = normDate(t.date);
       const ym = d.length >= 7 ? d.slice(0, 7) : "نامشخص";
       const src = t.source || "اسنپ";
-      if (!months[ym]) {
-        months[ym] = { count: 0, total: 0, snapp: 0, site: 0, shop: 0 };
-      }
+      if (!months[ym]) months[ym] = { count: 0, total: 0, snapp: 0, site: 0, shop: 0 };
       months[ym].count += 1;
       months[ym].total += t.cost;
       if (src === "اسنپ") months[ym].snapp += t.cost;
@@ -1823,7 +2345,6 @@
       });
     }
 
-    // پر کردن لیست روزهای موجود برای حذف تکی روز
     const dayCounts = {};
     trips.forEach(t => {
       const d = normDate(t.date);
@@ -1851,46 +2372,227 @@
     document.getElementById('moreModal').style.display = 'none';
   }
 
-  // پشتیبان‌گیری و بازیابی
-  function downloadBackup() {
-    if (trips.length === 0) {
+  // =========================================================
+  // بخش پشتیبان‌گیری و بازیابی (Files و Notes)
+  // =========================================================
+  function buildBackupPayload() {
+    return {
+      app: "modiriat-safarha",
+      version: 5,
+      date: getTodayJalali(),
+      time: getCurrentTime(),
+      driverName: document.getElementById('nameInput').value.trim(),
+      quickPrices: quickPrices,
+      siteCustomers: siteCustomers,
+      trips: trips
+    };
+  }
+
+  async function saveBackupToFiles() {
+    if (trips.length === 0 && siteCustomers.length === 0) {
+      closeMoreModal();
       setMessage("اطلاعاتی برای پشتیبان‌گیری وجود ندارد", true);
       return;
     }
-    const backupObj = {
-      version: 3,
-      date: getTodayJalali(),
-      driverName: document.getElementById('nameInput').value,
-      trips: trips
-    };
-    const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: "application/json" });
+
+    const payload = buildBackupPayload();
+    const jsonStr = JSON.stringify(payload, null, 2);
+    const fileName = `trips-backup-${getTodayJalali().replace(/\//g, '-')}.json`;
+
+    try {
+      const file = new File([jsonStr], fileName, { type: "application/json" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: "پشتیبان مدیریت سفرها" });
+        closeMoreModal();
+        setMessage("فایل پشتیبان آماده ذخیره در Files شد");
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+
+    const blob = new Blob([jsonStr], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `trips-backup-${getTodayJalali().replace(/\//g, '-')}.json`;
+    a.download = fileName;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    setMessage("فایل پشتیبان دانلود شد");
+    closeMoreModal();
+    setMessage("فایل پشتیبان ذخیره شد");
   }
 
-  function restoreBackup(event) {
+  async function backupToNotes() {
+    const payload = buildBackupPayload();
+    const jsonStr = JSON.stringify(payload);
+    const base64Data = btoa(unescape(encodeURIComponent(jsonStr)));
+
+    const noteContent =
+      `📦 پشتیبان کامل برنامه مدیریت سفرها\n` +
+      `📅 تاریخ: ${payload.date} | ساعت: ${payload.time}\n` +
+      `📊 تعداد فیش‌ها: ${trips.length} | مشتریان سایت: ${siteCustomers.length}\n` +
+      `⚠️ برای بازیابی، کل این متن را در بخش «بازیابی از نوت» Paste کنید:\n` +
+      `===SAFAR_BACKUP_START===\n` +
+      `${base64Data}\n` +
+      `===SAFAR_BACKUP_END===`;
+
+    closeMoreModal();
+    await shareOrCopyText(noteContent, `پشتیبان سفرها (${payload.date})`);
+  }
+
+  function openNoteRestoreModal() {
+    closeMoreModal();
+    document.getElementById('notePasteTextarea').value = '';
+    setRestoreMode('merge');
+    document.getElementById('noteRestoreModal').style.display = 'flex';
+  }
+
+  function closeNoteRestoreModal() {
+    document.getElementById('noteRestoreModal').style.display = 'none';
+  }
+
+  function setRestoreMode(mode) {
+    restoreMode = mode;
+    document.getElementById('modeMergeBtn').classList.toggle('active', mode === 'merge');
+    document.getElementById('modeReplaceBtn').classList.toggle('active', mode === 'replace');
+  }
+
+  async function pasteFromClipboardToBox() {
+    try {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          document.getElementById('notePasteTextarea').value = text;
+          return;
+        }
+      }
+    } catch (e) {}
+    document.getElementById('notePasteTextarea').focus();
+    setMessage("انگشت خود را در کادر نگه دارید و Paste را بزنید");
+  }
+
+  function applyRestoredData(parsed) {
+    const restoredTrips = Array.isArray(parsed) ? parsed : (parsed.trips || []);
+    const driverName = Array.isArray(parsed) ? '' : parsed.driverName;
+
+    if (!Array.isArray(parsed)) {
+      if (parsed.quickPrices && Array.isArray(parsed.quickPrices.presets)) {
+        quickPrices = parsed.quickPrices;
+        try { localStorage.setItem('quick_prices_config', JSON.stringify(quickPrices)); } catch (e) {}
+        renderQuickPrices();
+      }
+      if (Array.isArray(parsed.siteCustomers) && parsed.siteCustomers.length > 0) {
+        if (restoreMode === 'replace') {
+          siteCustomers = parsed.siteCustomers;
+        } else {
+          parsed.siteCustomers.forEach(nc => {
+            if (!siteCustomers.some(ec => ec.name === nc.name && ec.address === nc.address)) {
+              siteCustomers.push(nc);
+            }
+          });
+        }
+        saveCustomersStorage();
+      }
+    }
+
+    const validTrips = restoredTrips
+      .filter(t => t && t.date && t.cost !== undefined)
+      .map(t => ({
+        name: String(t.name || driverName || document.getElementById('nameInput').value || 'راننده').trim(),
+        source: String(t.source || 'اسنپ').trim(),
+        desc: String(t.desc || '').trim(),
+        date: normDate(t.date),
+        time: t.time ? toEnglishDigits(String(t.time)).trim() : '',
+        invoice: toEnglishDigits(String(t.invoice || '')).trim(),
+        cost: parseInt(toEnglishDigits(String(t.cost)).replace(/[^0-9]/g, ''), 10) || 0
+      }));
+
+    if (driverName && !document.getElementById('nameInput').value.trim()) {
+      document.getElementById('nameInput').value = driverName;
+      try { localStorage.setItem('saved_driver_name', driverName); } catch (e) {}
+    }
+
+    if (restoreMode === 'replace') {
+      trips = validTrips;
+      saveTrips();
+      updateCount();
+      return validTrips.length;
+    } else {
+      let addedCount = 0;
+      validTrips.forEach(nt => {
+        const isExactDuplicate = trips.some(
+          et => normDate(et.date) === nt.date &&
+                toEnglishDigits(String(et.invoice)) === nt.invoice &&
+                Number(et.cost) === Number(nt.cost) &&
+                (et.source || 'اسنپ') === nt.source
+        );
+        if (!isExactDuplicate) {
+          trips.push(nt);
+          addedCount++;
+        }
+      });
+      saveTrips();
+      updateCount();
+      return addedCount;
+    }
+  }
+
+  function processNoteRestore() {
+    const rawText = document.getElementById('notePasteTextarea').value.trim();
+    if (!rawText) {
+      setMessage("کادر متن خالی است!", true);
+      return;
+    }
+
+    try {
+      const backupMatch = rawText.match(/===SAFAR_BACKUP_START===\s*([\s\S]*?)\s*===SAFAR_BACKUP_END===/);
+      if (backupMatch && backupMatch[1]) {
+        const decodedJson = decodeURIComponent(escape(atob(backupMatch[1].replace(/\s+/g, ''))));
+        const parsed = JSON.parse(decodedJson);
+        const count = applyRestoredData(parsed);
+        closeNoteRestoreModal();
+        goToToday();
+        setMessage(`${count} فیش با موفقیت بازیابی شد`);
+        return;
+      }
+
+      if (rawText.startsWith('{') || rawText.startsWith('[')) {
+        const parsed = JSON.parse(rawText);
+        const count = applyRestoredData(parsed);
+        closeNoteRestoreModal();
+        goToToday();
+        setMessage(`${count} فیش با موفقیت بازیابی شد`);
+        return;
+      }
+
+      throw new Error("Unrecognized format");
+    } catch (err) {
+      closeNoteRestoreModal();
+      setMessage("متن وارد شده معتبر نیست", true);
+    }
+  }
+
+  function restoreBackupFromFile(event) {
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = function(e) {
       try {
-        const parsed = JSON.parse(e.target.result);
-        const restoredTrips = Array.isArray(parsed) ? parsed : parsed.trips;
-        if (!Array.isArray(restoredTrips)) throw new Error("Invalid format");
-        trips = restoredTrips;
-        saveTrips();
-        updateCount();
+        const content = e.target.result.trim();
+        const backupMatch = content.match(/===SAFAR_BACKUP_START===\s*([\s\S]*?)\s*===SAFAR_BACKUP_END===/);
+        const parsed = (backupMatch && backupMatch[1])
+          ? JSON.parse(decodeURIComponent(escape(atob(backupMatch[1].replace(/\s+/g, '')))))
+          : JSON.parse(content);
+
+        restoreMode = 'replace';
+        const count = applyRestoredData(parsed);
         closeMoreModal();
         goToToday();
-        setMessage(`${trips.length} فیش با موفقیت بازیابی شد`);
+        setMessage(`${count} فیش از فایل بازیابی شد`);
       } catch (err) {
+        closeMoreModal();
         setMessage("فایل پشتیبان معتبر نیست", true);
       }
     };
@@ -1898,12 +2600,11 @@
     event.target.value = '';
   }
 
-  // خروجی به نوت
   async function shareOrCopyText(text, title) {
     if (navigator.share) {
       try {
         await navigator.share({ title: title, text: text });
-        setMessage("گزارش آماده ذخیره در نوت شد");
+        setMessage("آماده ذخیره در برنامه نوت شد");
         return;
       } catch (err) {
         if (err.name === 'AbortError') return;
@@ -1911,7 +2612,7 @@
     }
     try {
       await navigator.clipboard.writeText(text);
-      setMessage("متن گزارش کپی شد؛ در برنامه نوت Paste کنید");
+      setMessage("متن کپی شد؛ در نوت Paste کنید");
     } catch (e) {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -1919,7 +2620,7 @@
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      setMessage("متن گزارش کپی شد؛ در برنامه نوت Paste کنید");
+      setMessage("متن کپی شد؛ در نوت Paste کنید");
     }
   }
 
@@ -1977,7 +2678,6 @@
     } else {
       let listToExport = [];
       let title = "";
-
       if (selectedIndices.size > 0) {
         listToExport = trips.filter((_, idx) => selectedIndices.has(idx));
         title = `📋 گزارش فیش‌های انتخاب‌شده (${listToExport.length} مورد)`;
@@ -1990,7 +2690,7 @@
       }
 
       if (listToExport.length === 0) {
-        setMessage("در این بخش فیشی برای خروجی گرفتن وجود ندارد", true);
+        setMessage("فیشی برای خروجی گرفتن وجود ندارد", true);
         return;
       }
 
@@ -2010,11 +2710,11 @@
     await shareOrCopyText(text, "گزارش سفرها");
   }
 
-  // راه‌اندازی اولیه: تنظیم تاریخ امروز، کیبورد شماره فاکتور و نمایش فقط فیش‌های امروز
   const todayDate = getTodayJalali();
   document.getElementById('dateInput').value = todayDate;
   updateInvoiceKeyboard('sourceSelect', 'invoiceInput');
-  loadTrips();
+  loadAllData();
+  renderQuickPrices();
   updateCount();
   showDate(todayDate);
 </script>
